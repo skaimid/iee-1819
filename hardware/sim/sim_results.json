@@ -1,0 +1,38 @@
+{
+  "simulator": "OpenPE bundled ngspice-47",
+  "r_ext_ohm": 536.0,
+  "measured_peak_led_current_ma": 35.29,
+  "measured_led_vf_v": 2.709,
+  "measured_tm5020a_headroom_v": 2.286,
+  "vcc_min_v": 4.9888,
+  "vcc_ripple_mv": 12.47,
+  "pwm_dimming": {
+    "nominal_duty_pct": 20.0,
+    "carrier_freq_hz_mcu": 20000,
+    "fade_out_150ms_tau_ms": 50.0,
+    "fade_in_100ms_tau_ms": 33.0
+  },
+  "thermal_analysis": {
+    "ambient_c": 25.0,
+    "enclosure_r_th_c_per_w": 45.0,
+    "petg_hdt_limit_c": 65.0,
+    "nominal_20pct_pwm_1ch": {
+      "power_w": 0.0653,
+      "temp_c": 27.94
+    },
+    "continuous_100pct_1ch": {
+      "power_w": 0.2064,
+      "temp_c": 34.29
+    },
+    "fault_100pct_2ch": {
+      "power_w": 0.3829,
+      "temp_c": 42.23
+    },
+    "thermal_pass": true
+  },
+  "six_digit_system": {
+    "nom_total_current_ma": 198.3,
+    "peak_crossfade_current_ma": 809.5,
+    "usb_c_rating_required": "5V / 1.5A min (2.0A recommended)"
+  }
+}

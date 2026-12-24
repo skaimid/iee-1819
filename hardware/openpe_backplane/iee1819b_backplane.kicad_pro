@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "filename": "iee1819b_backplane.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "OPENPE_PROJECT_NAME": "IEE 1819-B 12-Ch LED Driver Backplane",
+    "OPENPE_SIMULATION_MODELS": "[\"models/iee1819b_led_driver.lib\"]"
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.45,
+        "min_via_annular_width": 0.125
+      }
+    }
+  }
+}

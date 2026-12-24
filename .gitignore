@@ -1,0 +1,18 @@
+# Python environments & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Third-party tools (clone separately if re-running OpenPE / ngspice-47)
+tools/OpenPE/
+
+# Large regenerable simulation dumps & non-printed reference collision meshes
+hardware/sim/ngspice_waveform.txt
+mechanical/stl/reference/
+
+# OS metadata
+.DS_Store
+Thumbs.db

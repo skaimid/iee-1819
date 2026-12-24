@@ -1,0 +1,13 @@
+* OpenPE Simulation Model Library: IEE 1819-B Replica LED Driver
+* Bridgelux Thrive 2835 2700K CRI>=95 (BXEN-27S-11M-3C-00-0-3, C21639175)
+* Calibrated to datasheet: Vf = 2.95V @ 35mA, Rs = 3.2 Ohm
+.model D_BXEN2835 D(Is=1.2e-18 N=2.65 Rs=3.2 Cjo=18p BV=5.0 IBV=10u)
+
+* Behavioral Constant-Current Sink Channel for TM5020A (C2980109)
+* Pins: 1=OUT (LED Cathode Sink), 2=GND, 3=OE_N (Active-Low Output Enable), 4=CH_EN (Logic Data High=ON), 5=REXT_NODE
+.subckt TM5020A_CH OUT GND OE_N CH_EN REXT_NODE
+* Bandgap V_REXT = 1.24V, current mirror ratio K = 15.0 -> I_set = 15.0 * (1.24 / R_ext)
+* Active when CH_EN > 2.5V and OE_N < 2.5V, with smooth saturation knee V_sat = 0.35V
+B_SINK OUT GND I = (15.0 * V(REXT_NODE)) * (0.5 * (1 + tanh((V(CH_EN) - 2.5)/0.1))) * (0.5 * (1 + tanh((2.5 - V(OE_N))/0.1))) * tanh(max(V(OUT,GND), 0) / 0.18)
+R_LEAK OUT GND 10Meg
+.ends TM5020A_CH

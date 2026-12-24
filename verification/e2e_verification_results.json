@@ -1,0 +1,120 @@
+{
+  "circuit_openpe": {
+    "passed": true,
+    "checks": [
+      {
+        "gate": "openpe_kicad10_native_format",
+        "passed": true
+      },
+      {
+        "gate": "backplane_jlcpcb_bom_and_cpl",
+        "bom_lines": 8,
+        "cpl_parts": 19,
+        "passed": true
+      },
+      {
+        "gate": "master_jlcpcb_bom_and_cpl",
+        "bom_lines": 15,
+        "cpl_parts": 18,
+        "passed": true
+      },
+      {
+        "gate": "ngspice47_electrical_and_thermal_safety",
+        "i_led_ma": 35.29,
+        "vcc_ripple_mv": 12.47,
+        "t_nom_c": 27.94,
+        "t_2ch_fault_c": 42.23,
+        "passed": true
+      },
+      {
+        "gate": "master_3v3_to_5v_level_shifter_present",
+        "passed": true
+      }
+    ]
+  },
+  "optics_a2": {
+    "passed": true,
+    "checks": [
+      {
+        "gate": "snell_engine_physics_self_test",
+        "output": "[SELF-TEST PASS] Snell err=4.44e-16, Paraxial BFL err=5.28e-06mm, f/1.1 marginal LSA at r=10mm = -6.58mm",
+        "passed": true
+      },
+      {
+        "gate": "a2_registration_and_sharpness",
+        "max_reg_err_mm": 0.00098,
+        "max_center_poly_rms_mm": 0.2,
+        "char_height_range_mm": [
+          13.49,
+          13.5
+        ],
+        "passed": true
+      },
+      {
+        "gate": "a2_zero_crosstalk_with_front_baffle",
+        "ghost_pct": 0.0,
+        "micro_lens_inter_wall_mm": 1.3571,
+        "passed": true
+      },
+      {
+        "gate": "a2_mask_artwork_exists",
+        "passed": true
+      }
+    ]
+  },
+  "cross_subsystem_sync": {
+    "passed": true,
+    "checks": [
+      {
+        "gate": "pcb_vs_optics_12led_xy_alignment",
+        "max_err_mm": 0.0,
+        "passed": true
+      },
+      {
+        "gate": "optics_vs_cad_z_stack_alignment",
+        "z_film_err_mm": 0.0,
+        "z_screen_err_mm": 0.0,
+        "synced": true,
+        "passed": true
+      },
+      {
+        "gate": "cad_includes_front_antighost_baffle",
+        "passed": true
+      }
+    ]
+  },
+  "mechanical_3d_assembly": {
+    "passed": true,
+    "checks": [
+      {
+        "gate": "all_stls_watertight_manifold_bedfit",
+        "part_count": 11,
+        "passed": true
+      },
+      {
+        "gate": "min_wall_ge_080_and_fdm_clearances",
+        "min_wall_mm": 0.9,
+        "passed": true
+      },
+      {
+        "gate": "single_module_a2_zero_collisions",
+        "pairs_checked": 153,
+        "collisions": 0,
+        "passed": true
+      },
+      {
+        "gate": "ganged_4digit_cradle_zero_collisions",
+        "pairs_checked": 406,
+        "collisions": 0,
+        "passed": true
+      },
+      {
+        "gate": "3d_optical_cone_and_100pct_baffle_blocking",
+        "blocked_active": 0,
+        "xtalk_blocked_pct": 100.0,
+        "passed": true
+      }
+    ]
+  },
+  "overall_pass": true
+}

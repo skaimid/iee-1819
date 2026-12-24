@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "project": "IEE 1819-B Modern Rear-Projection Display Replica",
+  "reference_vintage": {
+    "model": "IEE 10000-1819-B (Series 10 / 0010 One-Plane Readout)",
+    "patents": ["US3041600", "US4448504"],
+    "vintage_envelope_mm": {
+      "width": 39.69,
+      "height": 57.15,
+      "depth": 136.5
+    },
+    "vintage_lamp": {
+      "part": "GE/MS 1819",
+      "voltage_v": 28.0,
+      "current_ma": 40.0,
+      "power_w": 1.12,
+      "luminous_flux_lm": 4.27,
+      "bulb_type": "T-3 1/4 BA9s"
+    },
+    "vintage_character_height_mm": 25.4
+  },
+  "module_envelope_mm": {
+    "width_x": 25.0,
+    "height_y": 38.0,
+    "depth_z_target": 55.0,
+    "depth_z_tolerance_mm": 3.0,
+    "housing_wall_min_mm": 1.6,
+    "stacking_pitch_x_mm": 25.0,
+    "active_screen_window_mm": {
+      "width": 19.0,
+      "height": 27.0
+    },
+    "target_character_height_mm": {
+      "min": 14.0,
+      "nominal": 16.0,
+      "max": 18.0
+    }
+  },
+  "led_and_reticle_grid": {
+    "columns": 3,
+    "rows": 4,
+    "total_channels": 12,
+    "pitch_x_mm": 6.5,
+    "pitch_y_mm": 6.5,
+    "pitch_allowed_range_mm": [6.5, 7.0],
+    "channel_centers_nominal_mm": {
+      "x_coords": [-6.5, 0.0, 6.5],
+      "y_coords": [-9.75, -3.25, 3.25, 9.75],
+      "max_corner_radius_mm": 11.718
+    },
+    "channel_assignment_default": [
+      "0", "1", "2",
+      "3", "4", "5",
+      "6", "7", "8",
+      "9", "DP", "SYM"
+    ],
+    "reticle_cell_clear_aperture_mm": 5.5,
+    "reticle_glyph_height_mm": 5.5,
+    "reticle_film_spec": {
+      "process": "Laser phototypesetting silver-halide film",
+      "min_dpi": 2400,
+      "recommended_dpi": 4000,
+      "min_optical_density": 3.8,
+      "thickness_mm": 0.175,
+      "polarity": "negative (opaque black background, clear glyph)",
+      "orientation": "180 deg inverted for single real-image projection"
+    }
+  },
+  "z_axis_layer_budget_mm": {
+    "total_target_mm": 55.0,
+    "layers_rear_to_front": [
+      {
+        "id": "rear_clearance",
+        "description": "Back-side driver IC, passive components, and 2.54mm cascade header pocket",
+        "thickness_mm": 4.4
+      },
+      {
+        "id": "backplane_pcb",
+        "description": "2-layer FR-4 LED & driver backplane PCB (25.0 x 38.0 mm nominal outer or 21.8 x 34.8 mm internal)",
+        "thickness_mm": 1.6
+      },
+      {
+        "id": "illumination_cavity",
+        "description": "Layer 2: 2835 LED height (0.7 mm) + matte-black 3x4 honeycomb baffle (~12.0 mm user baseline, >=0.8 mm walls) + diffuser/condenser cavity",
+        "thickness_mm": 12.0,
+        "adjustable_range_mm": [7.0, 12.0]
+      },
+      {
+        "id": "reticle_plane",
+        "description": "Silver-halide reticle film (0.175 mm) + recessed retention frame/slot",
+        "thickness_mm": 1.0
+      },
+      {
+        "id": "projection_optics_and_throw",
+        "description": "Layer 3: Optical barrel / lens cartridge + throw cavity to viewing screen (exact Z split & minimum physical depth owned by optics-a / optics-b)",
+        "thickness_mm": 33.0,
+        "adjustable_range_mm": [30.0, 45.0]
+      },
+      {
+        "id": "viewing_screen_and_bezel",
+        "description": "1.5-2.0 mm frosted acrylic/ground glass (matte side at image plane) + front bezel lip",
+        "thickness_mm": 3.0
+      }
+    ]
+  },
+  "cots_optics_pool": {
+    "micro_lenses": {
+      "diameters_mm": [4.0, 5.0, 6.0],
+      "nominal_diameter_mm": 6.0,
+      "focal_lengths_mm": [10.0, 12.0, 15.0],
+      "types": ["plano-convex", "biconvex"],
+      "materials": {
+        "PMMA": { "nd": 1.4917, "abbe_vd": 57.4 },
+        "K9_BK7": { "nd": 1.5168, "abbe_vd": 64.17 }
+      }
+    },
+    "main_lenses": {
+      "diameters_mm": [22.0, 25.0],
+      "nominal_diameter_mm": 25.0,
+      "focal_lengths_mm": [18.0, 20.0, 25.0, 30.0],
+      "types": ["plano-convex", "biconvex"],
+      "materials": {
+        "K9_BK7": { "nd": 1.5168, "abbe_vd": 64.17 },
+        "PMMA": { "nd": 1.4917, "abbe_vd": 57.4 }
+      }
+    },
+    "viewing_screen": {
+      "thickness_mm_range": [1.5, 2.0],
+      "materials": [
+        "Single-sided frosted PMMA acrylic (diffuser grade, 75-85% transmittance)",
+        "Fine acid-etched / 400-grit sandblasted K9 ground glass",
+        "0.1 mm matte polyester drafting film laminated behind 1.5 mm clear acrylic"
+      ]
+    },
+    "candidate_architectures": {
+      "architecture_a_decentered_array": {
+        "summary": "Classic IEE: 12x condenser lenslets + reticle + 12x decentered projection lenslets (P_proj = P_reticle * M / (M + 1))",
+        "note": "With P_reticle = 6.5 mm and M = 2.5, P_proj = 4.64 mm -> requires <= 4.5 mm COTS projection lenslets or trimmed/molded array."
+      },
+      "architecture_b_infinity_corrected": {
+        "summary": "12x centered Ø6 mm collimator lenslets (f1 = 10-12 mm, P1 = P_reticle) + 1x centered Ø25 mm shared objective lens (f2 = 25-30 mm, M = f2/f1)",
+        "note": "Zero lenslet decentering; fits Ø6 mm COTS lenses cleanly; verify corner vignetting (r_corner = 11.72 mm vs Ø25 mm clear aperture)."
+      }
+    }
+  },
+  "electronics_and_bom": {
+    "eda_toolchain": {
+      "target_format": "Native KiCad 10 (.kicad_pro, .kicad_sch, .kicad_pcb, board stamp 20260206) for OpenPE compatibility",
+      "openpe_constraints": [
+        "Closed unambiguous Edge.Cuts outline with exact endpoint joins",
+        "Saved fills for all enabled non-keepout copper zones",
+        "Explicit non-blank LCSC part number property on every non-DNP component",
+        "ASCII / Newstroke (U+0020-U+03FF) silkscreen characters only",
+        "Verify CPL component rotations in JLCPCB SMT preview (OpenPE does not infer supplier offsets)"
+      ]
+    },
+    "backplane_pcb": {
+      "exact_outline_mm": [25.0, 38.0],
+      "layers": 2,
+      "thickness_mm": 1.6,
+      "solder_mask_color": "Matte Black (front side mandatory to suppress stray optical reflections)",
+      "top_side_rule": "Strictly flat/clean for 12x SMD LEDs + baffle mating; driver IC, passives, and 2.54mm headers on bottom side only"
+    },
+    "led_primary": {
+      "mpn": "BXEN-27S-11M-3C-00-0-3",
+      "manufacturer": "Bridgelux",
+      "lcsc": "C21639175",
+      "package": "SMD 2835 (2.8 x 3.5 x 0.7 mm)",
+      "cct_k": 2700,
+      "cri_min": 95,
+      "vf_typ_v": 2.95,
+      "if_nominal_ma": 35.0,
+      "if_max_ma": 150.0,
+      "alternatives": [
+        { "mpn": "GW JTLPS1.CM-JLKL-XX58-1-150-R33", "manufacturer": "ams-OSRAM", "lcsc": "C17614758", "package": "SMD 2835" },
+        { "mpn": "L130-2790003000W21", "manufacturer": "Lumileds", "lcsc": "Verify on LCSC", "package": "SMD 3535" }
+      ]
+    },
+    "driver_primary": {
+      "mpn": "TM5020A",
+      "manufacturer": "Titan Micro",
+      "lcsc": "C2980109",
+      "channels": 16,
+      "package": "SSOP-24-150mil (8.65 x 3.9 mm body, 6.0 mm lead span)",
+      "iout_range_ma": [3.0, 45.0],
+      "vdd_range_v": [3.3, 5.5],
+      "alternatives": [
+        { "mpn": "TLC59282DBQR", "manufacturer": "TI", "lcsc": "C129352", "channels": 16, "package": "SSOP-24", "iout_max_ma": 45.0 },
+        { "mpn": "TLC59281DBQR", "manufacturer": "TI", "lcsc": "C575554", "channels": 16, "package": "SSOP-24", "iout_max_ma": 35.0 },
+        { "mpn": "MBI5034", "manufacturer": "Macroblock", "lcsc": "C110098", "channels": 16, "package": "SSOP-24", "iout_max_ma": 45.0 },
+        { "mpn": "TLC5916IDR", "manufacturer": "TI", "lcsc": "C90107", "channels": 8, "package": "SOIC-16", "iout_max_ma": 120.0, "note": "Requires 2x ICs per module; use only if >45 mA required" },
+        { "mpn": "SN74HC595PWR", "manufacturer": "TI", "lcsc": "C273642", "channels": 8, "package": "TSSOP-16", "note": "Budget fallback; requires 2x ICs + 12 resistors, no CC regulation" }
+      ]
+    },
+    "master_mcu_primary": {
+      "mpn": "ESP32-C3-MINI-1-N4",
+      "manufacturer": "Espressif",
+      "lcsc": "C2838502",
+      "package": "13.2 x 16.6 x 2.4 mm",
+      "alternatives": [
+        { "mpn": "ESP32-C3-WROOM-02-N4", "lcsc": "C2934560", "package": "18.0 x 20.0 x 3.2 mm" },
+        { "mpn": "ESP32-S3-WROOM-1-N16R8", "lcsc": "C2913202", "package": "18.0 x 25.5 x 3.1 mm" }
+      ]
+    },
+    "cascade_header": {
+      "pitch_mm": 2.54,
+      "pins": 6,
+      "format": "1x6 pin header / right-angle or rear-entry socket (15.24 x 2.54 mm)",
+      "pinout": [
+        { "pin": 1, "signal": "VCC", "voltage": "5.0 V", "notes": "Shared LED + 5V driver bus" },
+        { "pin": 2, "signal": "GND", "voltage": "0 V", "notes": "Power and signal return" },
+        { "pin": 3, "signal": "CLK", "voltage": "5.0 V CMOS", "notes": "SPI shift clock (SCLK), level-shifted on master baseboard" },
+        { "pin": 4, "signal": "DATA", "voltage": "5.0 V CMOS", "notes": "Serial data daisy-chain (SIN on IN header, SOUT on OUT header)" },
+        { "pin": 5, "signal": "LATCH", "voltage": "5.0 V CMOS", "notes": "Output storage latch (LE)" },
+        { "pin": 6, "signal": "OE", "voltage": "5.0 V CMOS", "notes": "Active-low Output Enable (supports global PWM dimming)" }
+      ],
+      "level_shift_note": "ESP32 3.3V GPIOs MUST pass through a 3.3V->5V level shifter (e.g. SN74AHCT125) on the master baseboard when driver VDD = 5.0V (V_IH = 0.7*5V = 3.5V)."
+    }
+  },
+  "electrical_and_thermal_targets": {
+    "supply_voltage_v": 5.0,
+    "nominal_led_current_ma": 35.0,
+    "oe_pwm_nominal_duty_pct": [10.0, 20.0],
+    "incandescent_thermal_inertia_ms": {
+      "fade_in_rise_ms": 100.0,
+      "fade_out_exp_decay_ms": 150.0
+    },
+    "active_channels_typical": 1,
+    "active_channels_max_continuous": 2,
+    "power_per_module_typical_w": 0.175,
+    "power_per_module_max_w": 0.35,
+    "driver_ic_dissipation_typical_w": 0.072,
+    "six_digit_system_power_typical_w": 1.6,
+    "usb_c_input_rating": "5V / 1.5A minimum (2.0A recommended)",
+    "max_pcb_temp_rise_c": 10.0,
+    "max_enclosure_internal_temp_c": 60.0,
+    "petg_safe_limit_c": 65.0
+  }
+}

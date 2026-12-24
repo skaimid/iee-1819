@@ -1,0 +1,452 @@
+{
+  "overall_pass": true,
+  "synced": {
+    "pcb": true,
+    "approach_a": true,
+    "approach_b": true
+  },
+  "mesh_integrity": {
+    "layer1_pcb_carrier": {
+      "name": "layer1_pcb_carrier",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer1_pcb_carrier.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 4338.78,
+      "triangles": 9036,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          -8.2,
+          1.4
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        9.6
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 131.57,
+      "overhang_pct": 2.52,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer2_approach_a_honeycomb_baffle": {
+      "name": "layer2_approach_a_honeycomb_baffle",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer2_approach_a_honeycomb_baffle.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 10302.84,
+      "triangles": 9804,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          0.02,
+          13.38
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        13.36
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 176.75,
+      "overhang_pct": 2.28,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer2_approach_a_film_clamp": {
+      "name": "layer2_approach_a_film_clamp",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer2_approach_a_film_clamp.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 169.88,
+      "triangles": 896,
+      "bbox_assembled_mm": {
+        "x": [
+          -11.3,
+          11.3
+        ],
+        "y": [
+          -14.7,
+          14.7
+        ],
+        "z": [
+          12.2,
+          13.1
+        ]
+      },
+      "print_extents_mm": [
+        22.6,
+        29.4,
+        0.9
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 0.0,
+      "overhang_pct": 0.0,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer4_approach_a_front_bezel": {
+      "name": "layer4_approach_a_front_bezel",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer4_approach_a_front_bezel.stl",
+      "orientation": "front_down_z_flipped",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 5247.43,
+      "triangles": 4000,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          44.0,
+          54.0
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        10.0
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 355.58,
+      "overhang_pct": 8.62,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer4_approach_a_screen_retainer": {
+      "name": "layer4_approach_a_screen_retainer",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer4_approach_a_screen_retainer.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 192.36,
+      "triangles": 896,
+      "bbox_assembled_mm": {
+        "x": [
+          -11.3,
+          11.3
+        ],
+        "y": [
+          -14.8,
+          14.8
+        ],
+        "z": [
+          46.58,
+          47.98
+        ]
+      },
+      "print_extents_mm": [
+        22.6,
+        29.6,
+        1.4
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 0.0,
+      "overhang_pct": 0.0,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer3_approach_a_lenslet_plate": {
+      "name": "layer3_approach_a_lenslet_plate",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_lenslet_plate.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 5411.52,
+      "triangles": 13564,
+      "bbox_assembled_mm": {
+        "x": [
+          -12.55,
+          12.55
+        ],
+        "y": [
+          -19.05,
+          19.05
+        ],
+        "z": [
+          14.37,
+          22.891
+        ]
+      },
+      "print_extents_mm": [
+        25.1,
+        38.1,
+        8.52
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 16.47,
+      "overhang_pct": 0.39,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer3_approach_a_main_retainer": {
+      "name": "layer3_approach_a_main_retainer",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_main_retainer.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 85.42,
+      "triangles": 836,
+      "bbox_assembled_mm": {
+        "x": [
+          -11.023,
+          11.025
+        ],
+        "y": [
+          -11.023,
+          11.003
+        ],
+        "z": [
+          28.949,
+          30.449
+        ]
+      },
+      "print_extents_mm": [
+        22.05,
+        22.03,
+        1.5
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 0.0,
+      "overhang_pct": 0.0,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer3_approach_a_barrel": {
+      "name": "layer3_approach_a_barrel",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_barrel.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 14574.31,
+      "triangles": 11112,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          12.02,
+          45.4
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        33.38
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 864.74,
+      "overhang_pct": 7.15,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "ganging_dovetail_key_rear": {
+      "name": "ganging_dovetail_key_rear",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/ganging_dovetail_key_rear.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 31.86,
+      "triangles": 20,
+      "bbox_assembled_mm": {
+        "x": [
+          -1.0,
+          1.0
+        ],
+        "y": [
+          -1.7,
+          1.7
+        ],
+        "z": [
+          -8.05,
+          -2.15
+        ]
+      },
+      "print_extents_mm": [
+        2.0,
+        3.4,
+        5.9
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 0.0,
+      "overhang_pct": 0.0,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "ganging_dovetail_key_front": {
+      "name": "ganging_dovetail_key_front",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/ganging_dovetail_key_front.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 40.5,
+      "triangles": 20,
+      "bbox_assembled_mm": {
+        "x": [
+          -1.0,
+          1.0
+        ],
+        "y": [
+          -1.7,
+          1.7
+        ],
+        "z": [
+          45.95,
+          53.45
+        ]
+      },
+      "print_extents_mm": [
+        2.0,
+        3.4,
+        7.5
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 0.0,
+      "overhang_pct": 0.0,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "master_baseboard_cradle_4digit": {
+      "name": "master_baseboard_cradle_4digit",
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/master_baseboard_cradle_4digit.stl",
+      "orientation": "bottom_down_y_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 56936.17,
+      "triangles": 5388,
+      "bbox_assembled_mm": {
+        "x": [
+          -61.7,
+          61.7
+        ],
+        "y": [
+          -25.15,
+          16.45
+        ],
+        "z": [
+          -28.7,
+          50.0
+        ]
+      },
+      "print_extents_mm": [
+        123.4,
+        78.7,
+        41.6
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 2514.52,
+      "overhang_pct": 6.3,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    }
+  },
+  "walls_and_clearances": {
+    "walls_mm": {
+      "housing_side_wall_mm": 2.0,
+      "housing_top_bottom_wall_mm": 2.0,
+      "rear_backplate_wall_mm": 2.0,
+      "honeycomb_baffle_wall_x_mm": 0.9,
+      "honeycomb_baffle_wall_y_mm": 0.9,
+      "rabbet_tongue_and_skirt_mm": 0.95,
+      "main_lens_barrel_min_wall_mm": 2.1,
+      "dovetail_backing_wall_l4_mm": 2.1,
+      "bezel_front_wall_mm": 1.8
+    },
+    "min_wall_mm": 0.9,
+    "walls_ge_080_ok": true,
+    "clearances_mm": {
+      "pcb_pocket_per_side_mm": 0.25,
+      "layer_rabbet_per_side_mm": 0.2,
+      "lens_seat_diametral_mm": 0.3,
+      "film_pocket_per_side_mm": 0.25,
+      "frosted_screen_per_side_mm": 0.25,
+      "dovetail_sliding_mm": 0.2,
+      "cascade_header_cutout_mm": 0.35
+    },
+    "clearances_fdm_ok": true,
+    "passed": true
+  },
+  "collisions": {
+    "approach_a": {
+      "assembly": "single_module_approach_a",
+      "part_count": 18,
+      "total_pairs": 153,
+      "aabb_overlapping_pairs": 40,
+      "collision_count": 0,
+      "collisions": [],
+      "passed": true
+    },
+    "ganged_4digit": {
+      "assembly": "ganged_4digit_clock_with_cradle",
+      "part_count": 29,
+      "total_pairs": 406,
+      "aabb_overlapping_pairs": 64,
+      "collision_count": 0,
+      "collisions": [],
+      "passed": true
+    }
+  },
+  "optical_clearance": {
+    "approach_a": {
+      "approach": "approach_a",
+      "active_rays_tested": 144,
+      "active_rays_blocked": 0,
+      "blocked_samples": [],
+      "crosstalk_neighbor_rays_tested": 68,
+      "crosstalk_blocked_pct": 100.0,
+      "passed": true
+    }
+  }
+}

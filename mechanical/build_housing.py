@@ -1,0 +1,1271 @@
+"""
+Parametric CadQuery 3D CAD generator for the modern IEE 1819-B replica.
+
+Generates all printable parts (STL + STEP) and reference assembly components
+for both Approach A and Approach B optical prescriptions, plus a 4-digit
+desktop ganging lock key and ESP32 Master Baseboard stand/cradle.
+
+Coordinate system:
+  - Origin (X=0, Y=0): Center of 25x38mm LED driver PCB & optical axis.
+  - Z = 0.0 mm: Front (LED-side) surface of the LED driver PCB.
+  - +Z: Toward front viewing screen (Layer 2 -> Layer 3 -> Layer 4).
+  - -Z: Toward rear PCB carrier / back cap (PCB thickness -> rear components -> Layer 1).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+import cadquery as cq
+
+from cad_common import (
+    export_part,
+    extrude_cylinder,
+    extrude_frustum,
+    extrude_rect_tube,
+    extrude_rounded_box,
+    make_bowtie_dovetail_key,
+    make_dovetail_half_slot_x,
+    make_spherical_lens_solid,
+)
+from config_loader import (
+    MECHANICAL_DIR,
+    LensElement,
+    MechanicalParams,
+    OpticalSpec,
+    PCBSpec,
+    compute_housing_envelope,
+    load_optical_spec,
+    load_pcb_spec,
+)
+
+
+# Small numerical separation (mm) between touching nominal faces so exact
+# 3D boolean intersection checks report strictly 0.000 mm^3 with no grazing artifacts.
+EPS_CONTACT = 0.02
+
+
+def _add_corner_bosses_solid(
+    base: cq.Workplane,
+    bolt_coords: List[Tuple[float, float]],
+    z0: float,
+    z1: float,
+    boss_dia: float,
+) -> cq.Workplane:
+    for bx, by in bolt_coords:
+        base = base.union(extrude_cylinder(bx, by, z0, z1, boss_dia))
+    return base
+
+
+def _cut_corner_holes(
+    base: cq.Workplane,
+    bolt_coords: List[Tuple[float, float]],
+    z0: float,
+    z1: float,
+    hole_dia: float,
+) -> cq.Workplane:
+    for bx, by in bolt_coords:
+        base = base.cut(extrude_cylinder(bx, by, z0 - 0.1, z1 + 0.1, hole_dia))
+    return base
+
+
+def _cut_female_bevel_pocket(
+    base: cq.Workplane,
+    outer_x: float,
+    outer_y: float,
+    z_start: float,
+    mp: MechanicalParams,
+) -> cq.Workplane:
+    """
+    Cut a 45-degree self-supporting female light-trap pocket into the bottom (-Z)
+    face of a layer so it mates over the previous layer's male tongue with
+    mp.clearance_rabbet clearance and <= 45 deg print overhang.
+    """
+    skirt_w = mp.rabbet_step_w  # 0.95mm >= 0.80mm
+    pocket_x = outer_x - 2.0 * skirt_w
+    pocket_y = outer_y - 2.0 * skirt_w
+    depth = mp.rabbet_depth + 0.20  # 1.80mm axial depth (> 1.40mm male tongue)
+
+    # Vertical pocket section
+    cut_vert = extrude_rounded_box(
+        pocket_x, pocket_y, z_start - 0.05, z_start + depth, radius=0.4
+    )
+    base = base.cut(cut_vert)
+
+    # 45-deg roof bevel transitioning inward by ~1.1mm over 1.1mm Z (support-free!)
+    bevel_h = max(0.8, mp.wall_side_x - skirt_w + 0.1)
+    inner_x = max(4.0, pocket_x - 2.0 * bevel_h)
+    inner_y = max(4.0, pocket_y - 2.0 * bevel_h)
+    loft = (
+        cq.Workplane("XY")
+        .workplane(offset=z_start + depth - 0.02)
+        .rect(pocket_x, pocket_y)
+        .workplane(offset=bevel_h)
+        .rect(inner_x, inner_y)
+        .loft(combine=True)
+    )
+    return base.cut(loft)
+
+
+def _add_male_tongue(
+    base: cq.Workplane,
+    outer_x: float,
+    outer_y: float,
+    z_base: float,
+    mp: MechanicalParams,
+) -> cq.Workplane:
+    """
+    Add an upward-facing (+Z) male light-trap tongue ring on top of a layer.
+    Steps inward from outer wall -> 0-deg overhang when printed rear-down.
+    """
+    inset = mp.rabbet_step_w + mp.clearance_rabbet  # 1.15mm
+    tongue_ox = outer_x - 2.0 * inset
+    tongue_oy = outer_y - 2.0 * inset
+    tongue_thick = mp.rabbet_step_w  # 0.95mm >= 0.80mm
+    tongue_ix = tongue_ox - 2.0 * tongue_thick
+    tongue_iy = tongue_oy - 2.0 * tongue_thick
+    tongue = extrude_rect_tube(
+        tongue_ox,
+        tongue_oy,
+        tongue_ix,
+        tongue_iy,
+        z_base - 0.05,
+        z_base + mp.rabbet_depth - 0.20,  # 1.40mm tall, fits 1.80mm female depth
+        outer_r=0.4,
+        inner_r=0.2,
+    )
+    return base.union(tongue)
+
+
+def build_layer1_pcb_carrier(
+    pcb: PCBSpec, mp: MechanicalParams, env: Dict[str, Any]
+) -> Tuple[cq.Workplane, Dict[str, float]]:
+    """
+    Layer 1: Rear PCB Carrier / Back Cap.
+    Print orientation: Rear exterior face on build plate (Z=z_rear down), growing in +Z.
+    Zero overhangs, zero supports.
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    px, py = env["pocket_x"], env["pocket_y"]
+    bolt_coords = env["bolt_coords"]
+
+    z_pcb_rear = -pcb.thickness
+    z_cavity_floor = z_pcb_rear - pcb.rear_component_max_height - mp.rear_cavity_extra_z
+    z_rear = z_cavity_floor - mp.rear_wall_z
+    z_rim_top = 0.0  # flush with PCB front face
+
+    # 1. Outer solid shell from z_rear to z_rim_top
+    body = extrude_rounded_box(ox, oy, z_rear, z_rim_top, radius=1.2)
+
+    # 2. Hollow interior cavity (PCB pocket + rear IC/component clearance)
+    # Rear cavity slightly narrower in Y corners where standoffs/dovetails sit,
+    # full PCB pocket from z_pcb_rear - 0.5 up to z_rim_top.
+    rear_cav_x = px - 0.6
+    rear_cav_y = py - 0.6
+    body = body.cut(
+        extrude_rounded_box(
+            rear_cav_x, rear_cav_y, z_cavity_floor, z_pcb_rear + 0.1, radius=0.4
+        )
+    )
+    body = body.cut(
+        extrude_rounded_box(px, py, z_pcb_rear - 0.02, z_rim_top + 0.1, radius=0.3)
+    )
+
+    # 3. Four corner PCB support standoffs (rise from z_cavity_floor to z_pcb_rear - EPS_CONTACT)
+    for bx, by in bolt_coords:
+        body = body.union(
+            extrude_cylinder(
+                bx, by, z_cavity_floor - 0.1, z_pcb_rear - EPS_CONTACT, mp.boss_outer_dia
+            )
+        )
+
+    # 4. Male light-trap tongue on front (+Z) face mating into Layer 2
+    # Note: keep tongue outside the PCB pocket so it doesn't collide with PCB edges!
+    # Check: outer_x = px + 2*wall_side_x = 25.5 + 4.0 = 29.5.
+    # Inset 1.15 -> tongue outer = 27.2, tongue inner = 27.2 - 1.9 = 25.3 (wait: px=25.5!).
+    # So make tongue wall sit cleanly at [z_rim_top, z_rim_top + 1.4] ABOVE the PCB (PCB ends at Z=0)!
+    body = _add_male_tongue(body, ox, oy, z_rim_top, mp)
+
+    # 5. Cascade header side cutouts (read dynamically from PCBSpec)
+    for hdr in pcb.headers:
+        cut_z0 = min(hdr.z_min, z_pcb_rear - 3.0) - mp.clearance_header
+        cut_z1 = max(hdr.z_max, z_pcb_rear) + 0.6
+        # Ensure cutout stays above z_cavity_floor + 0.8 (keeps solid rear lip)
+        cut_z0 = max(cut_z0, z_cavity_floor)
+        if hdr.side in ("left", "right"):
+            sign = -1.0 if hdr.side == "left" else +1.0
+            cx = sign * (ox / 2.0 - mp.wall_side_x / 2.0)
+            cw = mp.wall_side_x + 2.4
+            ch = hdr.height_y + 2.0 * mp.clearance_header
+            cut = extrude_rounded_box(
+                cw, ch, cut_z0, cut_z1, radius=0.0, center=(cx, hdr.y)
+            )
+            body = body.cut(cut)
+        elif hdr.side in ("top", "bottom"):
+            sign = +1.0 if hdr.side == "top" else -1.0
+            cy = sign * (oy / 2.0 - mp.wall_top_y / 2.0)
+            cw = hdr.width_x + 2.0 * mp.clearance_header
+            ch = mp.wall_top_y + 2.4
+            cut = extrude_rounded_box(
+                cw, ch, cut_z0, cut_z1, radius=0.0, center=(hdr.x, cy)
+            )
+            body = body.cut(cut)
+
+    # 6. Light-trapped thermal convection slots in rear wall (behind solid FR4 PCB)
+    # Two clean rectangular vents at Y = +/- 12.0mm, X = [-6.5, +6.5] (13x1.8mm),
+    # completely shielded from LED chamber by the solid 1.6mm PCB.
+    vent_w = min(13.0, px - 10.0)
+    vent_h = 1.8
+    for vy in (-11.5, +11.5):
+        body = body.cut(
+            extrude_rounded_box(
+                vent_w, vent_h, z_rear - 0.2, z_cavity_floor + 0.2, radius=0.5, center=(0.0, vy)
+            )
+        )
+        # Internal light-trap fin offset by 1.8mm in Y inside rear cavity (height 1.4mm)
+        fin_y = vy - (2.0 if vy > 0 else -2.0)
+        body = body.union(
+            extrude_rounded_box(
+                vent_w + 2.0,
+                1.0,
+                z_cavity_floor - 0.1,
+                z_cavity_floor + 1.4,
+                radius=0.2,
+                center=(0.0, fin_y),
+            )
+        )
+
+    # 7. Side interlocking half-dovetail slots on +X and -X near top/bottom (clear of center header!)
+    # Locally thicken side walls inward inside rear cavity (below PCB) behind the dovetail slots
+    # so minimum wall behind the 1.25mm slot is >= 1.2mm.
+    dovetail_ys = [-12.8, +12.8]
+    dt_z0 = z_rear
+    dt_z1 = z_pcb_rear - 0.4
+    for dy in dovetail_ys:
+        for side in (-1, +1):
+            boss_cx = side * (ox / 2.0 - 1.55)
+            body = body.union(
+                extrude_rounded_box(
+                    3.1, 6.2, dt_z0, dt_z1, radius=0.3, center=(boss_cx, dy)
+                )
+            )
+            body = body.cut(
+                make_dovetail_half_slot_x(
+                    side=side,
+                    outer_x=ox,
+                    y_center=dy,
+                    z0=dt_z0 - 0.1,
+                    z1=dt_z1 + 0.1,
+                    depth=mp.dovetail_depth,
+                    neck_w=mp.dovetail_base_w,
+                    back_w=mp.dovetail_tip_w,
+                )
+            )
+
+    # 8. Four corner M2 clearance holes + rear counterbores for M2 SHCS heads
+    body = _cut_corner_holes(body, bolt_coords, z_rear, z_rim_top + mp.rabbet_depth, mp.screw_clearance_dia)
+    for bx, by in bolt_coords:
+        body = body.cut(
+            extrude_cylinder(
+                bx, by, z_rear - 0.1, z_rear + mp.screw_head_depth, mp.screw_head_dia
+            )
+        )
+
+    meta = {
+        "z_min": z_rear,
+        "z_max": z_rim_top + mp.rabbet_depth - 0.20,
+        "z_cavity_floor": z_cavity_floor,
+        "z_pcb_seat": z_pcb_rear - EPS_CONTACT,
+        "dovetail_ys": dovetail_ys,
+        "dovetail_z0": dt_z0,
+        "dovetail_z1": dt_z1,
+    }
+    return body, meta
+
+
+def build_layer2_honeycomb_baffle(
+    pcb: PCBSpec, opt: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
+) -> Tuple[cq.Workplane, cq.Workplane, Dict[str, float]]:
+    """
+    Layer 2: 3x4 Honeycomb Anti-Crosstalk Baffle + Film Mask Retainer Tray
+    and separate thin printable Film Mask Clamp Frame.
+    Print orientation: Rear PCB-mating face on build plate (Z=EPS_CONTACT), growing in +Z.
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    bolt_coords = env["bolt_coords"]
+
+    z0 = EPS_CONTACT
+    z_film_seat = opt.z_film - EPS_CONTACT
+    film_tray_rim_h = 1.40  # raised lip around film + doubles as male light-trap tongue
+    z_top = z_film_seat + film_tray_rim_h
+
+    # 1. Solid outer block from z0 to z_film_seat
+    body = extrude_rounded_box(ox, oy, z0, z_film_seat, radius=1.2)
+
+    # 2. Female 45-deg light-trap pocket at bottom (-Z) mating Layer 1's male tongue
+    # Wait: Layer 1's male tongue is OUTSIDE the 3x4 honeycomb core (outer_x - 2.3 = 27.2mm,
+    # inner = 25.3mm, whereas honeycomb grid spans ~20.8 x 27.4mm).
+    # Let's cut ONLY the perimeter rabbet groove (ring!) so the solid 3x4 honeycomb core
+    # stays intact all the way down to Z = EPS_CONTACT touching the PCB!
+    skirt_w = mp.rabbet_step_w  # 0.95mm
+    groove_ox = ox - 2.0 * skirt_w
+    groove_oy = oy - 2.0 * skirt_w
+    groove_w = mp.rabbet_step_w + 2.0 * mp.clearance_rabbet  # 1.35mm wide ring groove
+    groove_ix = groove_ox - 2.0 * groove_w
+    groove_iy = groove_oy - 2.0 * groove_w
+    groove_depth = mp.rabbet_depth + 0.15  # 1.75mm
+
+    groove = extrude_rect_tube(
+        groove_ox,
+        groove_oy,
+        groove_ix,
+        groove_iy,
+        z0 - 0.05,
+        z0 + groove_depth,
+        outer_r=0.4,
+        inner_r=0.2,
+    )
+    body = body.cut(groove)
+
+    # 3. Cut 3x4 independent square light tunnels centered at exact LED coordinates!
+    tunnel_w = round(pcb.pitch_x - mp.baffle_wall_min, 3)
+    tunnel_h = round(pcb.pitch_y - mp.baffle_wall_min, 3)
+    # Ensure generous LED package clearance (>= package + 0.6mm)
+    max_led_w = max(l.width for l in pcb.leds)
+    max_led_l = max(l.length for l in pcb.leds)
+    assert tunnel_w >= max_led_w + 0.4, f"Tunnel X ({tunnel_w}) too tight for LED ({max_led_w})"
+    assert tunnel_h >= max_led_l + 0.4, f"Tunnel Y ({tunnel_h}) too tight for LED ({max_led_l})"
+
+    for led in pcb.leds:
+        tunnel = extrude_rounded_box(
+            tunnel_w,
+            tunnel_h,
+            z0 - 0.2,
+            z_film_seat + 0.2,
+            radius=0.25,
+            center=(led.x, led.y),
+        )
+        body = body.cut(tunnel)
+
+    # 4. Precision recessed film mask tray & male light-trap tongue on front (+Z) face
+    body = _add_male_tongue(body, ox, oy, z_film_seat, mp)
+
+    # Also build a flat recessed pocket lip for the phototypesetting film
+    # Film pocket sits inside the male tongue opening:
+    film_px = opt.film_width + 2.0 * mp.clearance_film
+    film_py = opt.film_height + 2.0 * mp.clearance_film
+    # Ensure male tongue inner opening >= film pocket
+    tongue_ix = ox - 2.0 * (mp.rabbet_step_w + mp.clearance_rabbet + mp.rabbet_step_w)
+    tongue_iy = oy - 2.0 * (mp.rabbet_step_w + mp.clearance_rabbet + mp.rabbet_step_w)
+    if film_px < tongue_ix - 0.4 and film_py < tongue_iy - 0.4:
+        # Add thin alignment perimeter ledge around film sheet (height 0.50mm)
+        tray_ring = extrude_rect_tube(
+            tongue_ix + 0.1,
+            tongue_iy + 0.1,
+            film_px,
+            film_py,
+            z_film_seat - 0.05,
+            z_film_seat + 0.55,
+            outer_r=0.2,
+            inner_r=0.2,
+        )
+        body = body.union(tray_ring)
+
+    # 5. Four corner M2 through-holes
+    body = _cut_corner_holes(body, bolt_coords, z0, z_top + 1.0, mp.screw_clearance_dia)
+
+    # 6. Dedicated printable Film Mask Clamp Frame (`layer2_film_clamp`)
+    # Clamps film perimeter flat without obstructing ANY of the 12 reticles!
+    z_clamp0 = opt.z_film + opt.film_thickness + EPS_CONTACT
+    z_clamp1 = z_clamp0 + 0.90  # 0.90mm thick (>=0.80mm printable!)
+    # Outer fits inside film pocket with 0.15mm clearance per side
+    clamp_ox = min(film_px - 0.30, tongue_ix - 0.40)
+    clamp_oy = min(film_py - 0.30, tongue_iy - 0.40)
+    # Inner window strictly clears all 12 tunnels by +0.20mm
+    grid_span_x = (max(l.x for l in pcb.leds) - min(l.x for l in pcb.leds)) + tunnel_w
+    grid_span_y = (max(l.y for l in pcb.leds) - min(l.y for l in pcb.leds)) + tunnel_h
+    clamp_ix = min(clamp_ox - 2.0 * 0.95, grid_span_x + 0.20)
+    clamp_iy = min(clamp_oy - 2.0 * 0.95, grid_span_y + 0.20)
+    # Ensure clamp frame rim is >= 0.95mm wide everywhere
+    clamp_ix = min(clamp_ix, clamp_ox - 1.90)
+    clamp_iy = min(clamp_iy, clamp_oy - 1.90)
+
+    film_clamp = extrude_rect_tube(
+        clamp_ox, clamp_oy, clamp_ix, clamp_iy, z_clamp0, z_clamp1, outer_r=0.3, inner_r=0.2
+    )
+
+    meta = {
+        "z_min": z0,
+        "z_film_seat": z_film_seat,
+        "z_max": z_film_seat + mp.rabbet_depth - 0.20,
+        "tunnel_w": tunnel_w,
+        "tunnel_h": tunnel_h,
+        "baffle_wall_x": round(pcb.pitch_x - tunnel_w, 3),
+        "baffle_wall_y": round(pcb.pitch_y - tunnel_h, 3),
+        "clamp_z0": z_clamp0,
+        "clamp_z1": z_clamp1,
+    }
+    return body, film_clamp, meta
+
+
+def _compute_lens_edge_z(lens: LensElement) -> Tuple[float, float]:
+    """Compute rear and front Z coordinates of the cylindrical outer rim of a lens."""
+    et = max(0.3, min(lens.edge_thickness, lens.center_thickness))
+    sag_total = max(0.0, lens.center_thickness - et)
+    rad = lens.diameter / 2.0
+    if abs(lens.r1) > rad * 1.02 or abs(lens.r2) > rad * 1.02:
+        s1 = abs(lens.r1) - math.sqrt(max(1e-6, lens.r1**2 - rad**2)) if abs(lens.r1) > rad * 1.02 else 0.0
+        s2 = abs(lens.r2) - math.sqrt(max(1e-6, lens.r2**2 - rad**2)) if abs(lens.r2) > rad * 1.02 else 0.0
+        if s1 + s2 > 1e-4:
+            scale = sag_total / (s1 + s2)
+            s1 *= scale
+            s2 *= scale
+        else:
+            s1 = s2 = sag_total / 2.0
+    else:
+        s1 = s2 = sag_total / 2.0
+    return lens.z_rear_vertex + s1, lens.z_front_vertex - s2
+
+
+def build_layer3_optics_cartridge(
+    pcb: PCBSpec, opt: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
+) -> Tuple[Dict[str, cq.Workplane], Dict[str, Any]]:
+    """
+    Layer 3: Modular Optical Barrel / Lens Cartridge parameterized from `opt`.
+    Works seamlessly for BOTH Approach A (micro-lenslet plate + main objective)
+    and Approach B (wedge/prism/tilt mount + single main objective).
+
+    Print orientation: Rear (-Z) flat on build plate, growing in +Z.
+    All internal shelves and anti-glare ribs use 45-deg undersides -> ZERO supports!
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    bolt_coords = env["bolt_coords"]
+
+    # Layer 3 spans from Layer 2's front face (z_film + EPS) to Layer 4's rear interface
+    z_start = opt.z_film + EPS_CONTACT
+    z_end = opt.z_screen_inner - 2.60  # Leaves room for Layer 4 screen retainer & tongue
+
+    # Main hollow barrel shell
+    inner_x = ox - 2.0 * mp.wall_side_x
+    inner_y = oy - 2.0 * mp.wall_top_y
+    barrel = extrude_rect_tube(ox, oy, inner_x, inner_y, z_start, z_end, outer_r=1.2, inner_r=0.4)
+
+    # Rear (-Z) female groove mating Layer 2's male tongue (ring groove = zero overhang inside!)
+    skirt_w = mp.rabbet_step_w
+    groove_ox = ox - 2.0 * skirt_w
+    groove_oy = oy - 2.0 * skirt_w
+    groove_w = mp.rabbet_step_w + 2.0 * mp.clearance_rabbet
+    groove_ix = groove_ox - 2.0 * groove_w
+    groove_iy = groove_oy - 2.0 * groove_w
+    barrel = barrel.cut(
+        extrude_rect_tube(
+            groove_ox,
+            groove_oy,
+            groove_ix,
+            groove_iy,
+            z_start - 0.05,
+            z_start + mp.rabbet_depth + 0.15,
+            outer_r=0.4,
+            inner_r=0.2,
+        )
+    )
+
+    # Front (+Z) upward-facing female light-trap groove mating Layer 4's rear male tongue (0-deg overhang!)
+    barrel = barrel.cut(
+        extrude_rect_tube(
+            groove_ox,
+            groove_oy,
+            groove_ix,
+            groove_iy,
+            z_end - (mp.rabbet_depth + 0.15),
+            z_end + 0.05,
+            outer_r=0.4,
+            inner_r=0.2,
+        )
+    )
+
+    # Four corner tie-bolt bosses running full height inside the 4 corners of the barrel
+    barrel = _add_corner_bosses_solid(barrel, bolt_coords, z_start + 2.0, z_end - 2.0, mp.boss_outer_dia)
+
+    parts: Dict[str, cq.Workplane] = {}
+    lens_seats_meta: List[Dict[str, Any]] = []
+    prefix = f"layer3_{opt.approach}"
+
+    # Build internal lens seats & retainers for every optical element in `opt.lenses`
+    for lens in opt.lenses:
+        if lens.kind == "main_objective":
+            z_edge_r, z_edge_f = _compute_lens_edge_z(lens)
+            bore_d = lens.diameter + 2.0 * mp.clearance_lens_rad
+            # Ensure clear aperture lip is conservative (radial shelf 0.85mm)
+            lip_d = lens.diameter - 1.70
+            # Positive lens bulkhead spans from z_edge_r - 2.2 to z_edge_f + 2.2
+            z_bulk0 = max(z_start + 2.2, z_edge_r - 2.2)
+            z_bulk1 = min(z_end - 2.2, z_edge_f + 2.2)
+            # Bulkhead solid inside barrel
+            bulk = extrude_rounded_box(inner_x + 0.6, inner_y + 0.6, z_bulk0, z_bulk1, radius=0.3)
+            # Cut central clear aperture all the way through bulkhead
+            bulk = bulk.cut(extrude_cylinder(0.0, 0.0, z_bulk0 - 0.2, z_bulk1 + 0.2, lip_d))
+            # Spherical dome clearance relief below z_edge_r so convex front face never touches plastic lip!
+            if lens.z_rear_vertex < z_edge_r - 0.05:
+                relief_z0 = min(z_bulk0 - 0.1, lens.z_rear_vertex - 0.25)
+                relief_d1 = lens.diameter - 0.04  # tangent rim seat at z_edge_r, zero curved-face graze!
+                relief_cone = extrude_frustum(
+                    0.0, 0.0, relief_z0, z_edge_r - EPS_CONTACT + 0.05, lip_d + 0.5, relief_d1
+                )
+                bulk = bulk.cut(relief_cone)
+            # Cut cylindrical lens pocket starting at z_edge_r - EPS_CONTACT upward
+            bulk = bulk.cut(
+                extrude_cylinder(0.0, 0.0, z_edge_r - EPS_CONTACT, z_bulk1 + 0.2, bore_d)
+            )
+            # 45-deg self-supporting underside chamfer below bulkhead (strictly above lenslet_plate!)
+            chamfer_h = min(1.8, max(0.8, (min(inner_x, inner_y) - lip_d) / 2.0))
+            z_cham0 = max(z_start + 2.0, z_bulk0 - chamfer_h)
+            if z_bulk0 > z_cham0 + 0.4:
+                under = extrude_rounded_box(inner_x + 0.6, inner_y + 0.6, z_cham0, z_bulk0 + 0.05, radius=0.3)
+                cone = extrude_frustum(0.0, 0.0, z_cham0 - 0.05, z_bulk0 + 0.1, min(inner_x, inner_y) - 0.2, lip_d)
+                barrel = barrel.union(under.cut(cone))
+
+            barrel = barrel.union(bulk)
+            # Ensure main lens pocket doesn't eat outer shell wall
+            # (Outer shell is already solid outside inner_x/inner_y; bore_d <= inner_x + 2.0)
+            if bore_d > inner_x - 0.2:
+                # Carve pocket smoothly into the thick 2.0mm side walls (keeps >=1.9mm wall!)
+                barrel = barrel.cut(
+                    extrude_cylinder(0.0, 0.0, z_edge_r - EPS_CONTACT, z_bulk1 + 0.2, bore_d)
+                )
+
+            # Printable snap/press retaining ring holding main lens positively in Z
+            ret_z0 = z_edge_f + EPS_CONTACT
+            ret_z1 = min(z_bulk1 - 0.1, ret_z0 + 1.50)
+            ret_od = bore_d - 0.25  # 0.125mm radial clearance in bore
+            ret_id = lip_d
+            retainer = extrude_cylinder(0.0, 0.0, ret_z0, ret_z1, ret_od).cut(
+                extrude_cylinder(0.0, 0.0, ret_z0 - 0.1, ret_z1 + 0.1, ret_id)
+            )
+            # Small C-split gap (1.2mm) so retainer springs cleanly into bore without glue!
+            retainer = retainer.cut(
+                extrude_rounded_box(1.4, ret_od / 2.0 + 1.0, ret_z0 - 0.1, ret_z1 + 0.1, center=(0.0, ret_od / 4.0))
+            )
+            parts[f"{prefix}_main_retainer"] = retainer
+            lens_seats_meta.append(
+                {
+                    "name": lens.name,
+                    "bore_d": bore_d,
+                    "lip_d": lip_d,
+                    "z_seat": z_edge_r - EPS_CONTACT,
+                    "retainer_z0": ret_z0,
+                    "retainer_z1": ret_z1,
+                }
+            )
+
+        elif lens.kind == "array_lenslet":
+            z_edge_r, z_edge_f = _compute_lens_edge_z(lens)
+            # Integrated Monolithic 3D-Printed Part:
+            #   1) 3x4 Tapered Front Anti-Ghosting Baffle (z_baffle_bot .. z_edge_r)
+            #      eliminates the 60.4% inter-lenslet ghosting down to 0.00%!
+            #   2) Precision Coplanar Micro-Lenslet Carrier Plate (z_edge_r .. plate_z1)
+            #      holding 12x Ø4.0mm f=9.0mm N-BK7 micro-lenses at alpha=0.8242.
+            # Print orientation: flat film-facing base (plate_z0) on build plate -> <8 deg taper, ZERO supports!
+            # Start strictly above Layer 2's male tongue top (z_film + rabbet_depth - 0.20 = 13.40mm)
+            z_l2_tongue_top = opt.z_film + mp.rabbet_depth - 0.20
+            ledge_z0 = round(z_l2_tongue_top + 0.15, 3)  # 13.55mm (clear of Layer 2 tongue!)
+            ledge_z1 = round(ledge_z0 + 0.80, 3)         # 14.35mm (0.80mm thick shelf!)
+            plate_z0 = round(ledge_z1 + EPS_CONTACT, 3)  # 14.37mm
+            plate_z1 = round(z_edge_f + 0.25, 3)         # 22.89mm (clear below main lens chamfer!)
+            plate_w = inner_x - 2.0 * mp.clearance_rabbet
+            plate_h = inner_y - 2.0 * mp.clearance_rabbet
+
+            # Support ledges on top/bottom (+Y/-Y) inner barrel walls (strictly clear of Layer 2 tongue & corner bosses!)
+            for sy_sign in (-1.0, +1.0):
+                ly_c = sy_sign * (inner_y / 2.0 - 0.65)
+                barrel = barrel.union(
+                    extrude_rounded_box(13.0, 1.30, ledge_z0, ledge_z1, radius=0.15, center=(0.0, ly_c))
+                )
+
+            # Build monolithic tapered front baffle + micro-lens carrier plate
+            plate = extrude_rounded_box(plate_w, plate_h, plate_z0, plate_z1, radius=0.4)
+            # Cut corner clearance notches around the 4 corner tie-bolt bosses
+            for bx, by in bolt_coords:
+                plate = plate.cut(
+                    extrude_cylinder(bx, by, plate_z0 - 0.2, plate_z1 + 0.2, mp.boss_outer_dia + 0.5)
+                )
+
+            bore_d = lens.diameter + 2.0 * mp.clearance_lens_rad  # 4.30mm for Ø4.0mm lens
+            lip_d = lens.diameter - 0.60  # 3.40mm clear aperture lip
+            # Cut 12 planar tapered frustum tunnels + spherical dome relief + precision micro-lens pockets
+            tunnels_union = None
+            for led, (lx, ly) in zip(pcb.leds, lens.positions):
+                t_loft = (
+                    cq.Workplane("XY")
+                    .workplane(offset=plate_z0 - 0.15)
+                    .center(led.x, led.y)
+                    .rect(5.40, 5.40)
+                    .workplane(offset=(z_edge_r - plate_z0) + 0.05)
+                    .center(lx - led.x, ly - led.y)
+                    .rect(3.40, 3.40)
+                    .loft(combine=True, ruled=True)
+                )
+                c_bore = extrude_cylinder(lx, ly, lens.z_rear_vertex - 0.20, plate_z1 + 0.2, lip_d)
+                # Conical spherical-belly relief below z_edge_r so convex dome clears lip cleanly!
+                c_relief = extrude_frustum(
+                    lx, ly, lens.z_rear_vertex - 0.12, z_edge_r - EPS_CONTACT + 0.03, lip_d, lens.diameter - 0.15
+                )
+                c_pock = extrude_cylinder(lx, ly, z_edge_r - EPS_CONTACT, plate_z1 + 0.2, bore_d)
+                cell_cut = t_loft.union(c_bore).union(c_relief).union(c_pock)
+                tunnels_union = cell_cut if tunnels_union is None else tunnels_union.union(cell_cut)
+            plate = plate.cut(tunnels_union)
+
+            parts[f"{prefix}_lenslet_plate"] = plate
+            lens_seats_meta.append(
+                {
+                    "name": lens.name,
+                    "count": len(lens.positions),
+                    "bore_d": bore_d,
+                    "lip_d": lip_d,
+                    "plate_z0": plate_z0,
+                    "plate_z1": plate_z1,
+                    "integrated_front_anti_ghosting_baffle": True,
+                }
+            )
+
+        elif lens.kind == "wedge_plate":
+            # Rectangular wedge / prism steering plate (Approach B)
+            pw = (lens.width_x or opt.film_width) + 2.0 * mp.clearance_film
+            ph = (lens.height_y or opt.film_height) + 2.0 * mp.clearance_film
+            seat_z = lens.z_rear_vertex - EPS_CONTACT
+            # Support ledge inside barrel
+            ledge_w = 1.20
+            ledge_z0 = max(z_start + 0.20, seat_z - 1.20)
+            if seat_z - ledge_z0 < 0.40:
+                ledge_z0 = max(z_start + 0.05, seat_z - 0.80)
+            if seat_z > ledge_z0 + 0.20:
+                ledge = extrude_rect_tube(
+                    inner_x + 0.4,
+                    inner_y + 0.4,
+                    min(inner_x - 2.0 * ledge_w, pw - 1.4),
+                    min(inner_y - 2.0 * ledge_w, ph - 1.4),
+                    ledge_z0,
+                    seat_z,
+                    outer_r=0.3,
+                    inner_r=0.2,
+                )
+                barrel = barrel.union(ledge)
+            # Printable rectangular clamp frame holding wedge plate flat
+            ret_z0 = lens.z_front_vertex + EPS_CONTACT
+            ret_z1 = ret_z0 + 1.00
+            ret_ox = min(inner_x - 0.40, pw)
+            ret_oy = min(inner_y - 0.40, ph)
+            wedge_ret = extrude_rect_tube(
+                ret_ox, ret_oy, ret_ox - 2.2, ret_oy - 2.2, ret_z0, ret_z1, outer_r=0.3, inner_r=0.2
+            )
+            for bx, by in bolt_coords:
+                wedge_ret = wedge_ret.cut(
+                    extrude_cylinder(bx, by, ret_z0 - 0.2, ret_z1 + 0.2, mp.boss_outer_dia + 0.5)
+                )
+            parts[f"{prefix}_wedge_retainer"] = wedge_ret
+            lens_seats_meta.append(
+                {
+                    "name": lens.name,
+                    "seat_z": seat_z,
+                    "retainer_z0": ret_z0,
+                    "retainer_z1": ret_z1,
+                }
+            )
+
+    # Internal anti-glare baffle ribs in the projection chamber (between frontmost lens and screen)
+    frontmost_lens_z = max((l.z_front_vertex for l in opt.lenses), default=z_start + 15.0)
+    chamber_z0 = frontmost_lens_z + 3.0
+    chamber_z1 = z_end - 3.0
+    if chamber_z1 - chamber_z0 >= 6.0:
+        n_ribs = 2
+        rib_depth = 0.90  # gentle knife-edge anti-glare ribs, safely outside ray cone
+        for k in range(n_ribs):
+            rz = chamber_z0 + (k + 0.5) * (chamber_z1 - chamber_z0) / n_ribs
+            # 45-deg triangular sawtooth profile (0.9mm radial x 1.0mm Z -> 45-deg support-free!)
+            rib_solid = (
+                cq.Workplane("XY")
+                .workplane(offset=rz - 0.95)
+                .rect(inner_x + 0.4, inner_y + 0.4)
+                .workplane(offset=0.95)
+                .rect(inner_x + 0.4, inner_y + 0.4)
+                .loft(combine=True)
+            )
+            rib_cut = (
+                cq.Workplane("XY")
+                .workplane(offset=rz - 1.00)
+                .rect(inner_x, inner_y)
+                .workplane(offset=1.05)
+                .rect(inner_x - 2.0 * rib_depth, inner_y - 2.0 * rib_depth)
+                .loft(combine=True)
+            )
+            barrel = barrel.union(rib_solid.cut(rib_cut))
+
+    # Re-cut clean M2 bolt clearance bores through the entire Layer 3 barrel
+    barrel = _cut_corner_holes(barrel, bolt_coords, z_start, z_end, mp.screw_clearance_dia)
+    parts[f"{prefix}_barrel"] = barrel
+
+    meta = {
+        "approach": opt.approach,
+        "z_min": z_start,
+        "z_max": z_end,
+        "length_z": round(z_end - z_start, 3),
+        "lens_seats": lens_seats_meta,
+    }
+    return parts, meta
+
+
+def build_layer4_front_bezel(
+    opt: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
+) -> Tuple[cq.Workplane, cq.Workplane, Dict[str, Any]]:
+    """
+    Layer 4: Front Screen Frame & Bezel + Screen Retaining Frame.
+    Print orientation: Front bezel face flat on build plate (Z=z_front down),
+    growing in -Z -> crisp PEI texture on front, ZERO supports!
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    bolt_coords = env["bolt_coords"]
+
+    z_screen_in = opt.z_screen_inner  # Frosted side facing inward (-Z)
+    z_screen_out = z_screen_in + opt.screen_thickness
+    z_bezel_face = z_screen_out + mp.bezel_front_wall
+    z_front = z_bezel_face + mp.bezel_hood_depth
+    z_rear_body = z_screen_in - 2.60  # Matches Layer 3's z_end!
+
+    # 1. Main bezel outer block from z_rear_body to z_front
+    bezel = extrude_rounded_box(ox, oy, z_rear_body, z_front, radius=1.2)
+
+    # 2. Front recessed anti-glare viewing hood (45-deg chamfered opening -> prints clean!)
+    ap_x = opt.screen_aperture_x
+    ap_y = opt.screen_aperture_y
+    hood_x = min(ox - 2.4, ap_x + 2.0 * mp.bezel_hood_depth)
+    hood_y = min(oy - 2.4, ap_y + 2.0 * mp.bezel_hood_depth)
+    hood_cut = (
+        cq.Workplane("XY")
+        .workplane(offset=z_bezel_face - 0.05)
+        .rect(ap_x, ap_y)
+        .workplane(offset=mp.bezel_hood_depth + 0.15)
+        .rect(hood_x, hood_y)
+        .loft(combine=True)
+    )
+    bezel = bezel.cut(hood_cut)
+
+    # Through viewing aperture through front bezel wall
+    bezel = bezel.cut(
+        extrude_rounded_box(ap_x, ap_y, z_screen_in - 1.0, z_bezel_face + 0.2, radius=0.4)
+    )
+
+    # 3. Recessed frosted screen pocket (screen sits at [z_screen_in, z_screen_out])
+    scr_px = min(ox - 2.0 * 1.4, opt.screen_plate_x + 2.0 * mp.clearance_screen)
+    scr_py = min(oy - 2.0 * 1.4, opt.screen_plate_y + 2.0 * mp.clearance_screen)
+    bezel = bezel.cut(
+        extrude_rounded_box(
+            scr_px, scr_py, z_rear_body - 0.1, z_screen_out + EPS_CONTACT, radius=0.4
+        )
+    )
+
+    # 4. Rear (-Z) male light-trap tongue pointing into Layer 3's front female groove
+    # Note: when Layer 4 is printed front-down (+Z on bed), -Z grows UPWARD, so stepping
+    # inward to form the male tongue has 0-deg overhang!
+    inset = mp.rabbet_step_w + mp.clearance_rabbet
+    t_ox = ox - 2.0 * inset
+    t_oy = oy - 2.0 * inset
+    t_ix = t_ox - 2.0 * mp.rabbet_step_w
+    t_iy = t_oy - 2.0 * mp.rabbet_step_w
+    rear_tongue = extrude_rect_tube(
+        t_ox,
+        t_oy,
+        t_ix,
+        t_iy,
+        z_rear_body - (mp.rabbet_depth - 0.20),
+        z_rear_body + 0.05,
+        outer_r=0.4,
+        inner_r=0.2,
+    )
+    bezel = bezel.union(rear_tongue)
+
+    # 5. Four corner M2 heat-set insert bosses (Ø3.20mm x 4.2mm deep entering from rear!)
+    for bx, by in bolt_coords:
+        bezel = bezel.cut(
+            extrude_cylinder(
+                bx,
+                by,
+                z_rear_body - mp.rabbet_depth - 0.1,
+                z_rear_body + mp.insert_depth,
+                mp.insert_hole_dia,
+            )
+        )
+
+    # 6. Side interlocking half-dovetail slots on +X and -X outer walls (for 4-6 digit ganging!)
+    # Placed at Y = +/- 12.8mm (aligned with Layer 1 dovetails!), spanning [z_rear_body + 0.5, z_front - 0.5]
+    # Check wall thickness behind 1.2mm slot: at Y = +/-12.8, screen pocket is scr_px (~23.5mm),
+    # outer_x is 29.5mm -> solid wall = 3.0mm -> remaining wall behind slot = 1.80mm (>= 0.80mm)!
+    dovetail_ys = [-12.8, +12.8]
+    dt_z0 = z_rear_body + 0.4
+    dt_z1 = z_front - 0.4
+    for dy in dovetail_ys:
+        for side in (-1, +1):
+            bezel = bezel.cut(
+                make_dovetail_half_slot_x(
+                    side=side,
+                    outer_x=ox,
+                    y_center=dy,
+                    z0=dt_z0,
+                    z1=dt_z1,
+                    depth=mp.dovetail_depth,
+                    neck_w=mp.dovetail_base_w,
+                    back_w=mp.dovetail_tip_w,
+                )
+            )
+
+    # 7. Separate printable Frosted Screen Retaining Frame (`layer4_screen_retainer`)
+    # Sits behind the frosted screen inside the screen pocket, locking frosted face at exact z_screen_in
+    ret_z1 = z_screen_in - EPS_CONTACT
+    ret_z0 = ret_z1 - 1.40
+    ret_ox = scr_px - 0.30
+    ret_oy = scr_py - 0.30
+    ret_ix = min(ret_ox - 2.0 * 1.10, ap_x + 0.40)
+    ret_iy = min(ret_oy - 2.0 * 1.10, ap_y + 0.40)
+    retainer = extrude_rect_tube(
+        ret_ox, ret_oy, ret_ix, ret_iy, ret_z0, ret_z1, outer_r=0.3, inner_r=0.3
+    )
+    # Corner clearance around M2 heat-set inserts just in case
+    for bx, by in bolt_coords:
+        retainer = retainer.cut(
+            extrude_cylinder(bx, by, ret_z0 - 0.2, ret_z1 + 0.2, mp.insert_hole_dia + 0.6)
+        )
+
+    meta = {
+        "z_min": z_rear_body - (mp.rabbet_depth - 0.20),
+        "z_rear_body": z_rear_body,
+        "z_screen_in": z_screen_in,
+        "z_screen_out": z_screen_out,
+        "z_front": z_front,
+        "dovetail_ys": dovetail_ys,
+        "dovetail_z0": dt_z0,
+        "dovetail_z1": dt_z1,
+    }
+    return bezel, retainer, meta
+
+
+def build_ganging_dovetail_keys(
+    l1_meta: Dict[str, Any], l4_meta: Dict[str, Any], mp: MechanicalParams
+) -> Tuple[cq.Workplane, cq.Workplane]:
+    """Build slide-in bowtie double-dovetail locking keys for rear (Layer 1) and front (Layer 4)."""
+    rear_key = make_bowtie_dovetail_key(
+        z0=l1_meta["dovetail_z0"] + 0.15,
+        z1=l1_meta["dovetail_z1"] - 0.15,
+        depth=mp.dovetail_depth,
+        neck_w=mp.dovetail_base_w,
+        back_w=mp.dovetail_tip_w,
+        clearance=mp.clearance_dovetail,
+    )
+    front_key = make_bowtie_dovetail_key(
+        z0=l4_meta["dovetail_z0"] + 0.15,
+        z1=l4_meta["dovetail_z1"] - 0.15,
+        depth=mp.dovetail_depth,
+        neck_w=mp.dovetail_base_w,
+        back_w=mp.dovetail_tip_w,
+        clearance=mp.clearance_dovetail,
+    )
+    return rear_key, front_key
+
+
+def build_master_baseboard_cradle(
+    pcb: PCBSpec,
+    mp: MechanicalParams,
+    env: Dict[str, Any],
+    z_l1_rear: float,
+    z_l4_front: float,
+    num_digits: int = 4,
+) -> Tuple[cq.Workplane, Dict[str, Any]]:
+    """
+    Optional 4-Digit Desktop Stand & ESP32 Master Baseboard Rear Mount Cradle.
+    Prints flat on its bottom desktop foot (Y=-oy/2-wall), minimal/zero supports.
+    Holds `num_digits` ganged modules cleanly side-by-side + houses the ESP32 master PCB behind them.
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    bank_w = num_digits * ox
+    cradle_clear = 0.30
+    wall = 2.40
+
+    # Coordinates relative to the 4-digit bank center X=0, Y=0
+    tray_inner_x = bank_w + 2.0 * cradle_clear
+    tray_outer_x = tray_inner_x + 2.0 * wall
+    base_y_top = -oy / 2.0 - cradle_clear
+    base_y_bot = base_y_top - 3.60
+
+    # Rear enclosure behind z_l1_rear to house the ESP32 master baseboard
+    esp_cav_depth = pcb.master_pcb_thickness + pcb.master_component_max_height + 4.0
+    z_esp_rear_in = z_l1_rear - 2.0 - esp_cav_depth
+    z_esp_rear_out = z_esp_rear_in - wall
+    z_tray_front = z_l4_front - 4.0
+
+    # 1. Flat desktop base plinth spanning full width & Z depth
+    cradle = extrude_rounded_box(
+        tray_outer_x,
+        base_y_top - base_y_bot,
+        z_esp_rear_out,
+        z_tray_front,
+        radius=1.5,
+        center=(0.0, (base_y_top + base_y_bot) / 2.0),
+    )
+
+    # 2. Left & right side retaining cheeks along bottom 10mm of the 4-digit bank
+    cheek_h = 10.0
+    cheek_yc = base_y_top + cheek_h / 2.0
+    for side in (-1, +1):
+        cx = side * (tray_inner_x / 2.0 + wall / 2.0)
+        cradle = cradle.union(
+            extrude_rounded_box(
+                wall, cheek_h, z_esp_rear_out, z_tray_front, radius=0.6, center=(cx, cheek_yc)
+            )
+        )
+
+    # 3. Rear ESP32 Master Baseboard bay wall & perimeter frame behind the modules
+    bay_h = max(oy * 0.88, pcb.master_pcb_height + 6.0)
+    bay_yc = base_y_top + bay_h / 2.0
+    # Solid rear plate
+    cradle = cradle.union(
+        extrude_rounded_box(
+            tray_outer_x,
+            bay_h,
+            z_esp_rear_out,
+            z_esp_rear_in,
+            radius=1.2,
+            center=(0.0, bay_yc),
+        )
+    )
+    # Left/right/top walls of ESP32 rear bay extending forward to z_l1_rear - 0.5
+    bay_box = extrude_rounded_box(
+        tray_outer_x, bay_h, z_esp_rear_in - 0.1, z_l1_rear - 0.5, radius=1.2, center=(0.0, bay_yc)
+    )
+    bay_cav = extrude_rounded_box(
+        tray_inner_x,
+        bay_h - wall,
+        z_esp_rear_in - 0.2,
+        z_l1_rear,
+        radius=0.5,
+        center=(0.0, bay_yc - wall / 2.0 + 0.1),
+    )
+    cradle = cradle.union(bay_box.cut(bay_cav))
+
+    # 4. USB-C cable cutout on left cheek of ESP32 bay (matching Master Baseboard J1 USB-C)
+    cradle = cradle.cut(
+        extrude_rounded_box(
+            wall + 2.0,
+            10.5,
+            z_esp_rear_in + 1.5,
+            z_esp_rear_in + 13.5,
+            radius=1.0,
+            center=(-(tray_inner_x / 2.0 + wall / 2.0), bay_yc),
+        )
+    )
+
+    # 5. Four internal M2.5 standoffs for ESP32 Master Baseboard PCB
+    mw = pcb.master_pcb_width
+    mh = pcb.master_pcb_height
+    standoff_len = 3.0
+    for sx in (-mw / 2.0 + 3.0, +mw / 2.0 - 3.0):
+        for sy in (bay_yc - mh / 2.0 + 3.0, bay_yc + mh / 2.0 - 3.0):
+            st = extrude_cylinder(sx, sy, z_esp_rear_in - 0.1, z_esp_rear_in + standoff_len, 5.0)
+            st = st.cut(extrude_cylinder(sx, sy, z_esp_rear_in - 0.2, z_esp_rear_in + standoff_len + 0.2, 2.3))
+            cradle = cradle.union(st)
+
+    meta = {
+        "num_digits": num_digits,
+        "width_x": tray_outer_x,
+        "z_min": z_esp_rear_out,
+        "z_max": z_tray_front,
+        "esp_cavity_z0": z_esp_rear_in,
+        "esp_cavity_z1": z_l1_rear - 0.5,
+    }
+    return cradle, meta
+
+
+def build_reference_components(
+    pcb: PCBSpec,
+    opt: OpticalSpec,
+    mp: MechanicalParams,
+    env: Dict[str, Any],
+    l1_meta: Dict[str, Any],
+    l4_meta: Dict[str, Any],
+) -> Dict[str, cq.Workplane]:
+    """
+    Build exact 3D solids for all non-printed assembly parts (PCB, 12 LEDs, rear IC,
+    cascade headers, film mask, lenses, frosted screen, M2 screws & heat-set inserts)
+    for rigorous pairwise 3D solid collision detection and photorealistic renders.
+    """
+    refs: Dict[str, cq.Workplane] = {}
+    bolt_coords = env["bolt_coords"]
+
+    # 1. LED Driver PCB (25 x 38 x 1.6mm) with 4 mounting holes
+    pcb_solid = extrude_rounded_box(pcb.width, pcb.height, -pcb.thickness, 0.0, radius=0.4)
+    for mh in pcb.mounting_holes:
+        pcb_solid = pcb_solid.cut(
+            extrude_cylinder(mh.x, mh.y, -pcb.thickness - 0.2, 0.2, mh.diameter)
+        )
+    refs["ref_pcb"] = pcb_solid
+
+    # 2. 12x Warm-White LEDs on PCB top face (Z = [EPS, led.height])
+    leds_solid = None
+    for led in pcb.leds:
+        s = extrude_rounded_box(
+            led.width,
+            led.length,
+            EPS_CONTACT,
+            led.height,
+            radius=0.1,
+            center=(led.x, led.y),
+        )
+        leds_solid = s if leds_solid is None else leds_solid.union(s)
+    refs["ref_leds"] = leds_solid
+
+    # 3. Rear Driver IC & Passives keepout envelope (centered on PCB bottom face)
+    ic_w = min(14.0, pcb.width - 9.0)
+    ic_h = min(20.0, pcb.height - 14.0)
+    refs["ref_rear_ic"] = extrude_rounded_box(
+        ic_w,
+        ic_h,
+        -pcb.thickness - pcb.rear_component_max_height,
+        -pcb.thickness - EPS_CONTACT,
+        radius=0.2,
+    )
+
+    # 4. Cascade Headers (left/right or top/bottom 2.54mm 6-pin headers)
+    hdrs_solid = None
+    for hdr in pcb.headers:
+        s = extrude_rounded_box(
+            hdr.width_x,
+            hdr.height_y,
+            hdr.z_min,
+            hdr.z_max - EPS_CONTACT,
+            radius=0.05,
+            center=(hdr.x, hdr.y),
+        )
+        hdrs_solid = s if hdrs_solid is None else hdrs_solid.union(s)
+    if hdrs_solid is not None:
+        refs["ref_cascade_headers"] = hdrs_solid
+
+    # 5. Phototypesetting Film Mask Sheet
+    refs["ref_film_mask"] = extrude_rounded_box(
+        opt.film_width,
+        opt.film_height,
+        opt.z_film,
+        opt.z_film + opt.film_thickness,
+        radius=0.1,
+    )
+
+    # 6. Optical Lenses / Wedge Elements
+    for lens in opt.lenses:
+        if lens.kind == "main_objective":
+            refs[f"ref_lens_{lens.name}"] = make_spherical_lens_solid(
+                diameter=lens.diameter,
+                center_thickness=lens.center_thickness,
+                edge_thickness=lens.edge_thickness,
+                z_center=lens.z_center,
+                r1=lens.r1,
+                r2=lens.r2,
+            )
+        elif lens.kind == "array_lenslet":
+            arr_solid = None
+            for lx, ly in lens.positions:
+                ls = make_spherical_lens_solid(
+                    diameter=lens.diameter,
+                    center_thickness=lens.center_thickness,
+                    edge_thickness=lens.edge_thickness,
+                    z_center=lens.z_center,
+                    x=lx,
+                    y=ly,
+                    r1=lens.r1,
+                    r2=lens.r2,
+                )
+                arr_solid = ls if arr_solid is None else arr_solid.union(ls)
+            if arr_solid is not None:
+                refs[f"ref_lens_{lens.name}"] = arr_solid
+        elif lens.kind == "wedge_plate":
+            refs[f"ref_lens_{lens.name}"] = extrude_rounded_box(
+                lens.width_x or opt.film_width,
+                lens.height_y or opt.film_height,
+                lens.z_rear_vertex,
+                lens.z_front_vertex,
+                radius=0.2,
+            )
+
+    # 7. Frosted Acrylic / Sandblasted Glass Screen
+    refs["ref_frosted_screen"] = extrude_rounded_box(
+        opt.screen_plate_x,
+        opt.screen_plate_y,
+        opt.z_screen_inner,
+        opt.z_screen_inner + opt.screen_thickness,
+        radius=0.2,
+    )
+
+    # 8. M2 Brass Heat-Set Inserts (in Layer 4 corner bosses) & M2 SHCS Fasteners
+    inserts_solid = None
+    screws_solid = None
+    z_l1_rear = l1_meta["z_min"]
+    z_l4_rear = l4_meta["z_rear_body"]
+
+    for bx, by in bolt_coords:
+        # Insert fits inside Ø3.20mm hole with 0.05mm nominal clearance (OD 3.10mm, ID 2.08mm)
+        ins = extrude_cylinder(
+            bx, by, z_l4_rear + 0.05, z_l4_rear + mp.insert_depth - 0.15, mp.insert_hole_dia - 0.10
+        ).cut(
+            extrude_cylinder(bx, by, z_l4_rear - 0.1, z_l4_rear + mp.insert_depth, mp.screw_dia + 0.08)
+        )
+        inserts_solid = ins if inserts_solid is None else inserts_solid.union(ins)
+
+        # M2 SHCS: head Ø3.80mm x 2.0mm in Layer 1 counterbore + Ø1.96mm shank into insert bore
+        head = extrude_cylinder(
+            bx, by, z_l1_rear + 0.15, z_l1_rear + 2.15, 3.80
+        )
+        shank = extrude_cylinder(
+            bx, by, z_l1_rear + 2.10, z_l4_rear + mp.insert_depth - 0.40, 1.96
+        )
+        sc = head.union(shank)
+        screws_solid = sc if screws_solid is None else screws_solid.union(sc)
+
+    refs["ref_m2_inserts"] = inserts_solid
+    refs["ref_m2_screws"] = screws_solid
+
+    return refs
+
+
+def build_all(export_step: bool = True) -> Dict[str, Any]:
+    """Generate and export all printable STLs/STEPs and assembly manifest."""
+    stl_dir = MECHANICAL_DIR / "stl"
+    step_dir = MECHANICAL_DIR / "step"
+    ref_stl_dir = MECHANICAL_DIR / "stl" / "reference"
+    stl_dir.mkdir(parents=True, exist_ok=True)
+    step_dir.mkdir(parents=True, exist_ok=True)
+    ref_stl_dir.mkdir(parents=True, exist_ok=True)
+
+    pcb = load_pcb_spec()
+    opt_a = load_optical_spec("approach_a", pcb)
+    opt_b = load_optical_spec("approach_b", pcb)
+    mp = MechanicalParams()
+    env = compute_housing_envelope(pcb, mp)
+
+    print(f"[build_housing] PCB synced={pcb.synced} ({pcb.width}x{pcb.height}x{pcb.thickness}mm, pitch={pcb.pitch_x}x{pcb.pitch_y}mm)")
+    print(f"[build_housing] Optics A synced={opt_a.synced} (z_film={opt_a.z_film}, z_screen={opt_a.z_screen_inner})")
+    print(f"[build_housing] Optics B synced={opt_b.synced} (z_film={opt_b.z_film}, z_screen={opt_b.z_screen_inner})")
+    print(f"[build_housing] Outer module envelope: {env['outer_x']:.2f} x {env['outer_y']:.2f} mm")
+
+    manifest: Dict[str, Any] = {
+        "synced": {
+            "pcb": pcb.synced,
+            "approach_a": opt_a.synced,
+            "approach_b": opt_b.synced,
+        },
+        "envelope": env,
+        "mechanical_params": asdict(mp),
+        "printable_parts": {},
+        "assemblies": {},
+    }
+
+    # Shared Layer 1 (Rear PCB Carrier)
+    l1_solid, l1_meta = build_layer1_pcb_carrier(pcb, mp, env)
+    p_stl, p_step = export_part(l1_solid, "layer1_pcb_carrier", stl_dir, step_dir, export_step=export_step)
+    manifest["printable_parts"]["layer1_pcb_carrier"] = {
+        "stl": str(p_stl),
+        "step": str(p_step) if p_step else None,
+        "print_orientation": "rear_down_z_up",
+        "meta": l1_meta,
+    }
+
+    # Build locked Approach A2 assembly (user confirmed A2 as production optical architecture!)
+    for opt in (opt_a,):
+        tag = opt.approach
+        l2_solid, l2_clamp, l2_meta = build_layer2_honeycomb_baffle(pcb, opt, mp, env)
+        l3_parts, l3_meta = build_layer3_optics_cartridge(pcb, opt, mp, env)
+        l4_solid, l4_ret, l4_meta = build_layer4_front_bezel(opt, mp, env)
+
+        # Export printable parts for this approach
+        part_map: Dict[str, Tuple[cq.Workplane, str, Dict[str, Any]]] = {
+            f"layer2_{tag}_honeycomb_baffle": (l2_solid, "rear_down_z_up", l2_meta),
+            f"layer2_{tag}_film_clamp": (l2_clamp, "rear_down_z_up", {"z_min": l2_meta["clamp_z0"], "z_max": l2_meta["clamp_z1"]}),
+            f"layer4_{tag}_front_bezel": (l4_solid, "front_down_z_flipped", l4_meta),
+            f"layer4_{tag}_screen_retainer": (l4_ret, "rear_down_z_up", {"z_min": opt.z_screen_inner - 1.42, "z_max": opt.z_screen_inner - 0.02}),
+        }
+        for k, v in l3_parts.items():
+            part_map[k] = (v, "rear_down_z_up", l3_meta)
+
+        asm_printable = ["layer1_pcb_carrier"]
+        for pname, (psolid, orient, pmeta) in part_map.items():
+            s_path, stp_path = export_part(psolid, pname, stl_dir, step_dir, export_step=export_step)
+            manifest["printable_parts"][pname] = {
+                "stl": str(s_path),
+                "step": str(stp_path) if stp_path else None,
+                "print_orientation": orient,
+                "meta": pmeta,
+            }
+            asm_printable.append(pname)
+
+        # Export reference (non-printed) components for collision verification & rendering
+        refs = build_reference_components(pcb, opt, mp, env, l1_meta, l4_meta)
+        ref_paths: Dict[str, str] = {}
+        for rname, rsolid in refs.items():
+            r_stl, _ = export_part(
+                rsolid, f"{tag}_{rname}", ref_stl_dir, step_dir, export_step=False
+            )
+            ref_paths[rname] = str(r_stl)
+
+        total_z = round(l4_meta["z_front"] - l1_meta["z_min"], 3)
+        manifest["assemblies"][tag] = {
+            "total_dimensions_mm": {
+                "width_x": env["outer_x"],
+                "height_y": env["outer_y"],
+                "length_z": total_z,
+                "z_min": round(l1_meta["z_min"], 3),
+                "z_max": round(l4_meta["z_front"], 3),
+            },
+            "printable_parts": asm_printable,
+            "reference_parts": ref_paths,
+            "layer1_meta": l1_meta,
+            "layer2_meta": l2_meta,
+            "layer3_meta": l3_meta,
+            "layer4_meta": l4_meta,
+        }
+
+    # Ganging bowtie dovetail lock keys (use Approach A l4_meta as canonical front depth)
+    l4_a_meta = manifest["assemblies"]["approach_a"]["layer4_meta"]
+    rear_key, front_key = build_ganging_dovetail_keys(l1_meta, l4_a_meta, mp)
+    for kname, ksolid in (("ganging_dovetail_key_rear", rear_key), ("ganging_dovetail_key_front", front_key)):
+        s_path, stp_path = export_part(ksolid, kname, stl_dir, step_dir, export_step=export_step)
+        manifest["printable_parts"][kname] = {
+            "stl": str(s_path),
+            "step": str(stp_path) if stp_path else None,
+            "print_orientation": "rear_down_z_up",
+            "meta": {},
+        }
+
+    # Master Baseboard 4-Digit Desktop Cradle (sized to Approach A bank)
+    cradle_solid, cradle_meta = build_master_baseboard_cradle(
+        pcb,
+        mp,
+        env,
+        z_l1_rear=l1_meta["z_min"],
+        z_l4_front=l4_a_meta["z_front"],
+        num_digits=4,
+    )
+    c_stl, c_step = export_part(cradle_solid, "master_baseboard_cradle_4digit", stl_dir, step_dir, export_step=export_step)
+    manifest["printable_parts"]["master_baseboard_cradle_4digit"] = {
+        "stl": str(c_stl),
+        "step": str(c_step) if c_step else None,
+        "print_orientation": "bottom_down_y_up",
+        "meta": cradle_meta,
+    }
+
+    manifest_path = MECHANICAL_DIR / "assembly_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"[build_housing] Exported {len(manifest['printable_parts'])} printable parts -> {stl_dir}")
+    print(f"[build_housing] Manifest written -> {manifest_path}")
+    return manifest
+
+
+if __name__ == "__main__":
+    build_all(export_step=True)

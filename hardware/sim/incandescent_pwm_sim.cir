@@ -1,0 +1,52 @@
+* OpenPE ngspice-47 Verification: IEE 1819-B TM5020A + Bridgelux 2835 Tungsten Cross-Fade Simulation
+.include "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/hardware/openpe_backplane/models/iee1819b_led_driver.lib"
+
+* 5V Supply + Cascade Bus Resistance (6-digit bus impedance) + Local 10uF Decoupling
+V_SRC v_src 0 DC 5.0
+R_BUS v_src vcc 0.15
+C_BULK vcc 0 10u IC=5.0
+C_BYP vcc 0 100n IC=5.0
+
+* R_EXT current reference: V_ref=1.24V across R_EXT=536 Ohm -> V(rext_i) = I_REXT [A]
+V_REF rext_v 0 DC 1.24
+R_EXT rext_v 0 536
+B_IREXT rext_i 0 V = 1.24 / 536.0
+
+* Channel 0 (Old Digit): Bridgelux 2835 LED + TM5020A Constant-Current Sink (0V sense source for exact I_LED)
+V_SENSE_OLD vcc anode_old DC 0
+D_OLD anode_old out_old D_BXEN2835
+V_EN_OLD ch_old 0 DC 5.0
+* Carrier triangle wave (1kHz, 0..1) via behavioral mod for exact PWM envelope modulation
+B_CARRIER tri 0 V = abs(2*(time*1000 - floor(time*1000 + 0.5)))
+* Old digit duty envelope: 0.20 until 20ms, then 0.20*exp(-(t-20m)/50m) (150ms exponential tungsten fade-out!)
+B_ENV_OLD env_old 0 V = (time < 0.02) ? 0.20 : 0.20 * exp(-(time - 0.02)/0.050)
+* Active-low /OE_OLD: 0V when tri < env_old, else 5V
+B_OE_OLD oe_old 0 V = (V(tri) < V(env_old)) ? 0.0 : 5.0
+X_CH0 out_old 0 oe_old ch_old rext_i TM5020A_CH
+
+* Channel 1 (New Digit): Bridgelux 2835 LED + TM5020A Constant-Current Sink
+V_SENSE_NEW vcc anode_new DC 0
+D_NEW anode_new out_new D_BXEN2835
+V_EN_NEW ch_new 0 DC 5.0
+* New digit duty envelope: 0 until 50ms, then 0.20*(1 - exp(-(t-50m)/33m)) (100ms tungsten warm-up!)
+B_ENV_NEW env_new 0 V = (time < 0.05) ? 0.0 : 0.20 * (1.0 - exp(-(time - 0.05)/0.033))
+B_OE_NEW oe_new 0 V = (V(tri) < V(env_new)) ? 0.0 : 5.0
+X_CH1 out_new 0 oe_new ch_new rext_i TM5020A_CH
+
+* Perceptual thermal/optical low-pass filter (eye integration ~10ms) directly sensing real LED current
+B_SENS_OLD out_old_sense 0 V = I(V_SENSE_OLD) / 0.0345
+R_LP1 out_old_sense lum_old 10k
+C_LP1 lum_old 0 1u IC=0.20
+B_SENS_NEW out_new_sense 0 V = I(V_SENSE_NEW) / 0.0345
+R_LP2 out_new_sense lum_new 10k
+C_LP2 lum_new 0 1u IC=0.0
+
+.control
+set wr_vecnames
+set wr_singlescale
+option numdgt=6
+tran 0.025m 250m uic
+wrdata /Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/hardware/sim/ngspice_waveform.txt v(vcc) v(out_old) v(out_new) v(env_old) v(env_new) v(lum_old) v(lum_new) i(v_src)
+quit
+.endc
+.end

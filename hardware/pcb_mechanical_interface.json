@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "OpenPE IEE 1819-B Circuit Generator",
+  "backplane_pcb": {
+    "width_mm": 25.0,
+    "height_mm": 38.0,
+    "thickness_mm": 1.6,
+    "solder_mask": "matte_black",
+    "top_component_max_height_mm": 0.7,
+    "bottom_component_max_height_mm": 2.6
+  },
+  "width_mm": 25.0,
+  "height_mm": 38.0,
+  "thickness_mm": 1.6,
+  "rear_component_max_height_mm": 2.6,
+  "led_package": {
+    "mpn": "BXEN-27S-11M-3C-00-0-3",
+    "lcsc": "C21639175",
+    "width_mm": 2.8,
+    "length_mm": 3.5,
+    "height_mm": 0.7
+  },
+  "leds": [
+    {
+      "index": 0,
+      "ref": "D1",
+      "channel": 0,
+      "driver_pin": "OUT0",
+      "label": "0",
+      "row": 0,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 1,
+      "ref": "D2",
+      "channel": 1,
+      "driver_pin": "OUT1",
+      "label": "1",
+      "row": 0,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 2,
+      "ref": "D3",
+      "channel": 2,
+      "driver_pin": "OUT2",
+      "label": "2",
+      "row": 0,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 3,
+      "ref": "D4",
+      "channel": 3,
+      "driver_pin": "OUT3",
+      "label": "3",
+      "row": 1,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 4,
+      "ref": "D5",
+      "channel": 4,
+      "driver_pin": "OUT4",
+      "label": "4",
+      "row": 1,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 5,
+      "ref": "D6",
+      "channel": 5,
+      "driver_pin": "OUT5",
+      "label": "5",
+      "row": 1,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 6,
+      "ref": "D7",
+      "channel": 6,
+      "driver_pin": "OUT6",
+      "label": "6",
+      "row": 2,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 7,
+      "ref": "D8",
+      "channel": 7,
+      "driver_pin": "OUT7",
+      "label": "7",
+      "row": 2,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 8,
+      "ref": "D9",
+      "channel": 8,
+      "driver_pin": "OUT8",
+      "label": "8",
+      "row": 2,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 9,
+      "ref": "D10",
+      "channel": 9,
+      "driver_pin": "OUT9",
+      "label": "9",
+      "row": 3,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 10,
+      "ref": "D11",
+      "channel": 10,
+      "driver_pin": "OUT10",
+      "label": ".",
+      "row": 3,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 11,
+      "ref": "D12",
+      "channel": 11,
+      "driver_pin": "OUT11",
+      "label": "-",
+      "row": 3,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    }
+  ],
+  "mounting_holes": [
+    {
+      "name": "H1",
+      "x_mm": -10.3,
+      "y_mm": -16.8,
+      "diameter_mm": 2.2
+    },
+    {
+      "name": "H2",
+      "x_mm": 10.3,
+      "y_mm": -16.8,
+      "diameter_mm": 2.2
+    },
+    {
+      "name": "H3",
+      "x_mm": -10.3,
+      "y_mm": 16.8,
+      "diameter_mm": 2.2
+    },
+    {
+      "name": "H4",
+      "x_mm": 10.3,
+      "y_mm": 16.8,
+      "diameter_mm": 2.2
+    }
+  ],
+  "cascade_headers": [
+    {
+      "name": "J1_IN",
+      "side": "left",
+      "x_mm": -11.0,
+      "y_mm": 0.0,
+      "width_x_mm": 3.0,
+      "height_y_mm": 15.6,
+      "height_z_mm": 2.6,
+      "pins": 6,
+      "pitch_mm": 2.54,
+      "pinout": [
+        "VCC(+5V)",
+        "GND",
+        "CLK",
+        "DATA_IN",
+        "LATCH",
+        "OE_N"
+      ]
+    },
+    {
+      "name": "J2_OUT",
+      "side": "right",
+      "x_mm": 11.0,
+      "y_mm": 0.0,
+      "width_x_mm": 3.0,
+      "height_y_mm": 15.6,
+      "height_z_mm": 2.6,
+      "pins": 6,
+      "pitch_mm": 2.54,
+      "pinout": [
+        "VCC(+5V)",
+        "GND",
+        "CLK",
+        "DATA_OUT",
+        "LATCH",
+        "OE_N"
+      ]
+    }
+  ],
+  "master_baseboard": {
+    "width_mm": 72.0,
+    "height_mm": 32.0,
+    "thickness_mm": 1.6,
+    "max_component_height_mm": 10.5,
+    "mounting_holes": [
+      {
+        "x_mm": -32.5,
+        "y_mm": -12.5,
+        "diameter_mm": 2.2
+      },
+      {
+        "x_mm": 32.5,
+        "y_mm": -12.5,
+        "diameter_mm": 2.2
+      },
+      {
+        "x_mm": -32.5,
+        "y_mm": 12.5,
+        "diameter_mm": 2.2
+      },
+      {
+        "x_mm": 32.5,
+        "y_mm": 12.5,
+        "diameter_mm": 2.2
+      }
+    ]
+  },
+  "electrical_verification": {
+    "simulator": "OpenPE bundled ngspice-47",
+    "r_ext_ohm": 536.0,
+    "measured_peak_led_current_ma": 35.29,
+    "measured_led_vf_v": 2.709,
+    "measured_tm5020a_headroom_v": 2.286,
+    "vcc_min_v": 4.9888,
+    "vcc_ripple_mv": 12.47,
+    "pwm_dimming": {
+      "nominal_duty_pct": 20.0,
+      "carrier_freq_hz_mcu": 20000,
+      "fade_out_150ms_tau_ms": 50.0,
+      "fade_in_100ms_tau_ms": 33.0
+    },
+    "thermal_analysis": {
+      "ambient_c": 25.0,
+      "enclosure_r_th_c_per_w": 45.0,
+      "petg_hdt_limit_c": 65.0,
+      "nominal_20pct_pwm_1ch": {
+        "power_w": 0.0653,
+        "temp_c": 27.94
+      },
+      "continuous_100pct_1ch": {
+        "power_w": 0.2064,
+        "temp_c": 34.29
+      },
+      "fault_100pct_2ch": {
+        "power_w": 0.3829,
+        "temp_c": 42.23
+      },
+      "thermal_pass": true
+    },
+    "six_digit_system": {
+      "nom_total_current_ma": 198.3,
+      "peak_crossfade_current_ma": 809.5,
+      "usb_c_rating_required": "5V / 1.5A min (2.0A recommended)"
+    }
+  }
+}

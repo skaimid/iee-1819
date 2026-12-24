@@ -1,0 +1,9 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Qty,Description
+BXEN-27S-11M-3C-00-0-3,"D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12",LED_2835_2835Metric,C21639175,Bridgelux,BXEN-27S-11M-3C-00-0-3,12,Warm White 2700K CRI>=95 2835 LED
+TM5020A,U1,SSOP-24_3.9x8.7mm_P0.635mm,C2980109,Titan Micro,TM5020A,1,16-Ch Constant-Current SPI LED Sink Driver (3-45mA)
+536R,R1,R_0603_1608Metric,C23199,UNI-ROYAL,0603WAF5360T5E,1,Current-set R_EXT 536R 1% (I_LED = 34.7mA)
+10k,R2,R_0603_1608Metric,C25804,UNI-ROYAL,0603WAF1002T5E,1,Active-low /OE pull-up 10k (prevents boot flash)
+10uF,C1,C_0805_2012Metric,C15850,Samsung,CL21A106KAYNNNE,1,5V Rail Bulk Decoupling 10uF 25V X5R 0805
+100nF,C2,C_0603_1608Metric,C14663,YAGEO,CC0603KRX7R9BB104,1,U1 VDD Bypass 100nF 50V X7R 0603
+Cascade_IN_1x6,J1,PinSocket_1x06_P2.54mm_Horizontal_SMD,C492403,XKB,PH2.54-1x6P-SMD-RA-F,1,Left Cascade Input 2.54mm 1x6 SMD Right-Angle Socket
+Cascade_OUT_1x6,J2,PinHeader_1x06_P2.54mm_Horizontal_SMD,C2897449,BOOMELE,PZ254V-11-06P-SMD-RA,1,Right Cascade Output 2.54mm 1x6 SMD Right-Angle Header

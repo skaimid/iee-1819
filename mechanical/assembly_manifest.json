@@ -1,0 +1,343 @@
+{
+  "synced": {
+    "pcb": true,
+    "approach_a": true,
+    "approach_b": true
+  },
+  "envelope": {
+    "pocket_x": 25.5,
+    "pocket_y": 38.5,
+    "outer_x": 29.5,
+    "outer_y": 42.5,
+    "bolt_coords": [
+      [
+        -10.3,
+        -16.8
+      ],
+      [
+        10.3,
+        -16.8
+      ],
+      [
+        -10.3,
+        16.8
+      ],
+      [
+        10.3,
+        16.8
+      ]
+    ]
+  },
+  "mechanical_params": {
+    "nozzle_dia": 0.4,
+    "layer_height": 0.2,
+    "min_wall": 0.8,
+    "clearance_pcb": 0.25,
+    "clearance_rabbet": 0.2,
+    "clearance_lens_rad": 0.15,
+    "clearance_film": 0.25,
+    "clearance_screen": 0.25,
+    "clearance_dovetail": 0.2,
+    "clearance_header": 0.35,
+    "wall_side_x": 2.0,
+    "wall_top_y": 2.0,
+    "baffle_wall_min": 0.9,
+    "rear_wall_z": 2.0,
+    "rear_cavity_extra_z": 2.0,
+    "rabbet_depth": 1.6,
+    "rabbet_step_w": 0.95,
+    "screw_dia": 2.0,
+    "screw_clearance_dia": 2.3,
+    "screw_head_dia": 4.2,
+    "screw_head_depth": 2.4,
+    "insert_hole_dia": 3.2,
+    "insert_depth": 4.2,
+    "boss_outer_dia": 5.4,
+    "bezel_front_wall": 1.8,
+    "bezel_hood_depth": 2.4,
+    "bezel_chamfer": 1.2,
+    "dovetail_depth": 1.2,
+    "dovetail_base_w": 2.4,
+    "dovetail_tip_w": 3.8
+  },
+  "printable_parts": {
+    "layer1_pcb_carrier": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer1_pcb_carrier.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer1_pcb_carrier.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "z_min": -8.2,
+        "z_max": 1.4000000000000001,
+        "z_cavity_floor": -6.2,
+        "z_pcb_seat": -1.62,
+        "dovetail_ys": [
+          -12.8,
+          12.8
+        ],
+        "dovetail_z0": -8.2,
+        "dovetail_z1": -2.0
+      }
+    },
+    "layer2_approach_a_honeycomb_baffle": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer2_approach_a_honeycomb_baffle.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer2_approach_a_honeycomb_baffle.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "z_min": 0.02,
+        "z_film_seat": 11.98,
+        "z_max": 13.38,
+        "tunnel_w": 5.6,
+        "tunnel_h": 5.6,
+        "baffle_wall_x": 0.9,
+        "baffle_wall_y": 0.9,
+        "clamp_z0": 12.2,
+        "clamp_z1": 13.1
+      }
+    },
+    "layer2_approach_a_film_clamp": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer2_approach_a_film_clamp.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer2_approach_a_film_clamp.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "z_min": 12.2,
+        "z_max": 13.1
+      }
+    },
+    "layer4_approach_a_front_bezel": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer4_approach_a_front_bezel.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer4_approach_a_front_bezel.step",
+      "print_orientation": "front_down_z_flipped",
+      "meta": {
+        "z_min": 44.0,
+        "z_rear_body": 45.4,
+        "z_screen_in": 48.0,
+        "z_screen_out": 49.8,
+        "z_front": 53.99999999999999,
+        "dovetail_ys": [
+          -12.8,
+          12.8
+        ],
+        "dovetail_z0": 45.8,
+        "dovetail_z1": 53.599999999999994
+      }
+    },
+    "layer4_approach_a_screen_retainer": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer4_approach_a_screen_retainer.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer4_approach_a_screen_retainer.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "z_min": 46.58,
+        "z_max": 47.98
+      }
+    },
+    "layer3_approach_a_lenslet_plate": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_lenslet_plate.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer3_approach_a_lenslet_plate.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "approach": "approach_a",
+        "z_min": 12.02,
+        "z_max": 45.4,
+        "length_z": 33.38,
+        "lens_seats": [
+          {
+            "name": "micro_lenslet_array",
+            "count": 12,
+            "bore_d": 4.3,
+            "lip_d": 3.4,
+            "plate_z0": 14.37,
+            "plate_z1": 22.891,
+            "integrated_front_anti_ghosting_baffle": true
+          },
+          {
+            "name": "main_objective_a",
+            "bore_d": 22.3,
+            "lip_d": 20.3,
+            "z_seat": 27.6093,
+            "retainer_z0": 28.9492,
+            "retainer_z1": 30.4492
+          }
+        ]
+      }
+    },
+    "layer3_approach_a_main_retainer": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_main_retainer.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer3_approach_a_main_retainer.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "approach": "approach_a",
+        "z_min": 12.02,
+        "z_max": 45.4,
+        "length_z": 33.38,
+        "lens_seats": [
+          {
+            "name": "micro_lenslet_array",
+            "count": 12,
+            "bore_d": 4.3,
+            "lip_d": 3.4,
+            "plate_z0": 14.37,
+            "plate_z1": 22.891,
+            "integrated_front_anti_ghosting_baffle": true
+          },
+          {
+            "name": "main_objective_a",
+            "bore_d": 22.3,
+            "lip_d": 20.3,
+            "z_seat": 27.6093,
+            "retainer_z0": 28.9492,
+            "retainer_z1": 30.4492
+          }
+        ]
+      }
+    },
+    "layer3_approach_a_barrel": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/layer3_approach_a_barrel.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/layer3_approach_a_barrel.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "approach": "approach_a",
+        "z_min": 12.02,
+        "z_max": 45.4,
+        "length_z": 33.38,
+        "lens_seats": [
+          {
+            "name": "micro_lenslet_array",
+            "count": 12,
+            "bore_d": 4.3,
+            "lip_d": 3.4,
+            "plate_z0": 14.37,
+            "plate_z1": 22.891,
+            "integrated_front_anti_ghosting_baffle": true
+          },
+          {
+            "name": "main_objective_a",
+            "bore_d": 22.3,
+            "lip_d": 20.3,
+            "z_seat": 27.6093,
+            "retainer_z0": 28.9492,
+            "retainer_z1": 30.4492
+          }
+        ]
+      }
+    },
+    "ganging_dovetail_key_rear": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/ganging_dovetail_key_rear.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/ganging_dovetail_key_rear.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {}
+    },
+    "ganging_dovetail_key_front": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/ganging_dovetail_key_front.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/ganging_dovetail_key_front.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {}
+    },
+    "master_baseboard_cradle_4digit": {
+      "stl": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/master_baseboard_cradle_4digit.stl",
+      "step": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/step/master_baseboard_cradle_4digit.step",
+      "print_orientation": "bottom_down_y_up",
+      "meta": {
+        "num_digits": 4,
+        "width_x": 123.39999999999999,
+        "z_min": -28.7,
+        "z_max": 49.99999999999999,
+        "esp_cavity_z0": -26.3,
+        "esp_cavity_z1": -8.7
+      }
+    }
+  },
+  "assemblies": {
+    "approach_a": {
+      "total_dimensions_mm": {
+        "width_x": 29.5,
+        "height_y": 42.5,
+        "length_z": 62.2,
+        "z_min": -8.2,
+        "z_max": 54.0
+      },
+      "printable_parts": [
+        "layer1_pcb_carrier",
+        "layer2_approach_a_honeycomb_baffle",
+        "layer2_approach_a_film_clamp",
+        "layer4_approach_a_front_bezel",
+        "layer4_approach_a_screen_retainer",
+        "layer3_approach_a_lenslet_plate",
+        "layer3_approach_a_main_retainer",
+        "layer3_approach_a_barrel"
+      ],
+      "reference_parts": {
+        "ref_pcb": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_pcb.stl",
+        "ref_leds": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_leds.stl",
+        "ref_rear_ic": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_rear_ic.stl",
+        "ref_cascade_headers": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_cascade_headers.stl",
+        "ref_film_mask": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_film_mask.stl",
+        "ref_lens_micro_lenslet_array": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_lens_micro_lenslet_array.stl",
+        "ref_lens_main_objective_a": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_lens_main_objective_a.stl",
+        "ref_frosted_screen": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_frosted_screen.stl",
+        "ref_m2_inserts": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_m2_inserts.stl",
+        "ref_m2_screws": "/Users/rico/.gemini/antigravity/scratch/iee1819-b-replica/mechanical/stl/reference/approach_a_ref_m2_screws.stl"
+      },
+      "layer1_meta": {
+        "z_min": -8.2,
+        "z_max": 1.4000000000000001,
+        "z_cavity_floor": -6.2,
+        "z_pcb_seat": -1.62,
+        "dovetail_ys": [
+          -12.8,
+          12.8
+        ],
+        "dovetail_z0": -8.2,
+        "dovetail_z1": -2.0
+      },
+      "layer2_meta": {
+        "z_min": 0.02,
+        "z_film_seat": 11.98,
+        "z_max": 13.38,
+        "tunnel_w": 5.6,
+        "tunnel_h": 5.6,
+        "baffle_wall_x": 0.9,
+        "baffle_wall_y": 0.9,
+        "clamp_z0": 12.2,
+        "clamp_z1": 13.1
+      },
+      "layer3_meta": {
+        "approach": "approach_a",
+        "z_min": 12.02,
+        "z_max": 45.4,
+        "length_z": 33.38,
+        "lens_seats": [
+          {
+            "name": "micro_lenslet_array",
+            "count": 12,
+            "bore_d": 4.3,
+            "lip_d": 3.4,
+            "plate_z0": 14.37,
+            "plate_z1": 22.891,
+            "integrated_front_anti_ghosting_baffle": true
+          },
+          {
+            "name": "main_objective_a",
+            "bore_d": 22.3,
+            "lip_d": 20.3,
+            "z_seat": 27.6093,
+            "retainer_z0": 28.9492,
+            "retainer_z1": 30.4492
+          }
+        ]
+      },
+      "layer4_meta": {
+        "z_min": 44.0,
+        "z_rear_body": 45.4,
+        "z_screen_in": 48.0,
+        "z_screen_out": 49.8,
+        "z_front": 53.99999999999999,
+        "dovetail_ys": [
+          -12.8,
+          12.8
+        ],
+        "dovetail_z0": 45.8,
+        "dovetail_z1": 53.599999999999994
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25.0mm" height="38.0mm" viewBox="0 0 25.0 38.0">
+  <!-- IEE 1819-B Replica Approach A2 Phototypesetting Reticle Film (Negative, 180 deg optical inverted + distortion compensated) -->
+  <rect x="0" y="0" width="25.0" height="38.0" fill="#000000"/>
+  <!-- Outer cut guide & M2 alignment holes (clear) -->
+  <rect x="0.1" y="0.1" width="24.8" height="37.8" fill="none" stroke="#FFFFFF" stroke-width="0.08" stroke-dasharray="0.6,0.6"/>
+  <circle cx="2.00" cy="2.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
+  <circle cx="23.00" cy="2.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
+  <circle cx="2.00" cy="36.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
+  <circle cx="23.00" cy="36.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
+  <g transform="translate(6.000,9.250) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">0</text></g>
+  <g transform="translate(12.500,9.207) rotate(180) scale(1.0743,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.308" text-anchor="middle" dominant-baseline="central">1</text></g>
+  <g transform="translate(19.000,9.250) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">2</text></g>
+  <g transform="translate(5.943,15.722) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">3</text></g>
+  <g transform="translate(12.500,15.708) rotate(180) scale(1.0066,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.895" text-anchor="middle" dominant-baseline="central">4</text></g>
+  <g transform="translate(19.057,15.722) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">5</text></g>
+  <g transform="translate(5.943,22.278) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">6</text></g>
+  <g transform="translate(12.500,22.292) rotate(180) scale(1.0066,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.895" text-anchor="middle" dominant-baseline="central">7</text></g>
+  <g transform="translate(19.057,22.278) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">8</text></g>
+  <g transform="translate(6.000,28.750) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">9</text></g>
+  <circle cx="12.500" cy="27.257" r="0.768" fill="#FFFFFF"/>
+  <rect x="17.746" y="28.398" width="2.508" height="0.704" fill="#FFFFFF"/>
+</svg>

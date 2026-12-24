@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "filename": "iee1819b_master.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "OPENPE_PROJECT_NAME": "IEE 1819-B ESP32-C3 Wi-Fi NTP Master Baseboard",
+    "OPENPE_SIMULATION_MODELS": "[]"
+  }
+}
