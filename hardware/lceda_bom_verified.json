@@ -1,0 +1,2359 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedBy": "LCEDA-Pro CLI Live System Library Query (READ-ONLY)",
+  "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "lcedaGeometryUnit": "mil (1 mil = 0.0254 mm; converted to mm below)",
+  "bomCorrectionsFromLegacyScripts": [
+    {
+      "legacyLcsc": "C51423",
+      "intended": "SN74AHCT125PWR",
+      "issue": "NOT FOUND in live LCEDA system library",
+      "verifiedReplacement": "C36365"
+    },
+    {
+      "legacyLcsc": "C492403",
+      "intended": "1x6P 2.54mm SMD RA Female Socket",
+      "issue": "Actually PZ254V-11-04P (1x4P THT vertical male header!)",
+      "verifiedReplacement": "C7176094"
+    },
+    {
+      "legacyLcsc": "C2897449",
+      "intended": "1x6P 2.54mm SMD RA Male Header",
+      "issue": "Actually BC025M561LO8*12L-1A4T (560uF 25V THT capacitor!)",
+      "verifiedReplacement": "C7128020"
+    },
+    {
+      "legacyLcsc": "C369156",
+      "intended": "0805 1.0A PTC Fuse (AIO)",
+      "issue": "Actually JK-nSMD016-30 (1206 160mA hold PTC — would trip on ESP32 Wi-Fi TX!)",
+      "verifiedReplacement": "C20980"
+    },
+    {
+      "legacyLcsc": "C369159",
+      "intended": "1206 1.5A PTC Fuse (Master)",
+      "issue": "Actually JK-nSMD050-13.2 (500mA hold PTC — would trip on 6-digit 810mA peak!)",
+      "verifiedReplacement": "C495353"
+    },
+    {
+      "legacyLcsc": "C134749",
+      "intended": "470uF 16V 8x10 SMD Electrolytic",
+      "issue": "Actually VEJ101M1ATR-0605 (100uF 10V 6.3x5.3mm)",
+      "verifiedReplacement": "C72517"
+    },
+    {
+      "legacyLcsc": "C23199",
+      "intended": "536R 1% 0603 Resistor",
+      "issue": "Actually 0603WAF5230T5E (523R 1%)",
+      "verifiedReplacement": "C23193 (510R Basic, 34.7mA @ 1.18V) or C23201 (exact 536R, 33.0mA) or C23264 (910R, 19.45mA for VDD=3.3V)"
+    },
+    {
+      "legacyLcsc": "C318884",
+      "intended": "3.0x4.0mm Compact Tactile Switch (AIO)",
+      "issue": "Actually 5.1x5.1mm (fine for Master board, oversized for 25x38mm AIO floorplan)",
+      "verifiedReplacement": "C22375376 (3.95x2.90mm for AIO); keep C318884 (Basic Part) for Master"
+    }
+  ],
+  "parts": {
+    "led_2835_2700k": {
+      "lcsc": "C21639175",
+      "name": "BXEN-27S-11M-3C-00-0-3",
+      "uuid": "824841aafb1746ea92a067cc5bfb5e96",
+      "symbolUuid": "7740c8bbdd7e43f6ab18cb9aa574ae27",
+      "symbolName": "BXEN-27S-11M-3C-00-0-3",
+      "footprintUuid": "6757121844b847ffad508f34c5f1ec94",
+      "footprintName": "LED-SMD_L3.5-W2.8_BXEN-27S-11M-3C-00-0-3",
+      "model3DName": "",
+      "model3DUuid": "",
+      "manufacturer": "Bridgelux(普瑞)",
+      "mpn": "BXEN-27S-11M-3C-00-0-3",
+      "supplierFootprint": "SMD2835-2P",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/BXEN-27S-11M-3C-00-0-3/23064832.html",
+      "boards": [
+        "backplane_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "ANODE (+, smaller pad at x=+1.08mm, connect to +5V)",
+        "2": "CATHODE (-, larger thermal pad at x=-1.08mm, connect to TM5020A OUTn)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "+"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "-"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 3.5,
+          "width": 2.8,
+          "height": 0.7
+        },
+        "zHeight_mm": 0.7,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -3.258,
+          "maxX_mm": 2.653,
+          "minY_mm": -1.528,
+          "maxY_mm": 1.753,
+          "width_mm": 5.911,
+          "height_mm": 3.281
+        },
+        "footprintFullBBox": {
+          "minX_mm": -3.258,
+          "maxX_mm": 2.653,
+          "minY_mm": -1.528,
+          "maxY_mm": 1.753,
+          "width_mm": 5.911,
+          "height_mm": 3.281
+        }
+      },
+      "notes": "Top layer (F.Cu) ONLY. Exact 6.50x6.50mm grid matching optics/approach_a/optical_interface.json."
+    },
+    "mcu_esp32c3_mini": {
+      "lcsc": "C2838502",
+      "name": "ESP32-C3-MINI-1-N4",
+      "uuid": "7d327773bb3e4d09b5f710ef45e613fd",
+      "symbolUuid": "13e868a45a9c490a8143efa39809d5bd",
+      "symbolName": "ESP32-C3-MINI-1-N4",
+      "footprintUuid": "590ae19ed2344c0a8938d5865766f5b6",
+      "footprintName": "WIFIM-SMD_ESP32-C3-MINI-1",
+      "model3DName": "WIFIM-SMD_ESP32-C3-MINI-1",
+      "model3DUuid": "a4f7a8394c6f4294924544c72174ffe0",
+      "manufacturer": "ESPRESSIF(乐鑫)",
+      "mpn": "ESP32-C3-MINI-1-N4",
+      "supplierFootprint": "SMD,16.6x13.2mm",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/ESP32-C3-MINI-1-N4/3013227.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "GND",
+        "2": "GND",
+        "3": "3V3 (VDD3P3 power input, decouple with 10uF + 100nF close to pin 3)",
+        "4": "NC",
+        "5": "GPIO2 (STRAPPING: external 10k pull-up to 3V3 REQUIRED for reliable boot)",
+        "6": "GPIO3",
+        "7": "NC",
+        "8": "CHIP_PU / EN (10k pull-up to 3V3 + 1uF to GND + RESET switch to GND)",
+        "9": "NC",
+        "10": "NC",
+        "11": "GND",
+        "12": "GPIO0",
+        "13": "GPIO1",
+        "14": "GND",
+        "15": "NC",
+        "16": "GPIO10 (Suggested LED driver /OE PWM or LATCH)",
+        "17": "NC",
+        "18": "GPIO4 (Suggested SPI CLK)",
+        "19": "GPIO5 (Suggested SPI LATCH/LE)",
+        "20": "GPIO6 (Suggested SPI MOSI/SDI)",
+        "21": "GPIO7 (Suggested /OE PWM)",
+        "22": "GPIO8 (STRAPPING: external 10k pull-up to 3V3 REQUIRED for Joint Download Boot)",
+        "23": "GPIO9 (STRAPPING: internal weak pull-up; add 10k pull-up + BOOT switch to GND; NO cap >100nF)",
+        "24": "NC",
+        "25": "NC",
+        "26": "GPIO18 (USB_D- native USB-Serial/JTAG, 22R series -> ESD -> USB-C DN1/DN2)",
+        "27": "GPIO19 (USB_D+ native USB-Serial/JTAG, 22R series -> ESD -> USB-C DP1/DP2)",
+        "28": "NC",
+        "29": "NC",
+        "30": "GPIO20 / U0RXD",
+        "31": "GPIO21 / U0TXD",
+        "32": "NC",
+        "33": "NC",
+        "34": "NC",
+        "35": "NC",
+        "36": "GND",
+        "37": "GND",
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "42": "GND",
+        "43": "GND",
+        "44": "GND",
+        "45": "GND",
+        "46": "GND",
+        "47": "GND",
+        "48": "GND",
+        "49": "GND",
+        "50": "GND",
+        "51": "GND",
+        "52": "GND",
+        "53": "GND"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3V3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "IO2"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "IO3"
+        },
+        {
+          "pinNumber": "7",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "8",
+          "pinName": "EN"
+        },
+        {
+          "pinNumber": "9",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "10",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "11",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "12",
+          "pinName": "IO0"
+        },
+        {
+          "pinNumber": "13",
+          "pinName": "IO1"
+        },
+        {
+          "pinNumber": "14",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "15",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "16",
+          "pinName": "IO10"
+        },
+        {
+          "pinNumber": "17",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "18",
+          "pinName": "IO4"
+        },
+        {
+          "pinNumber": "19",
+          "pinName": "IO5"
+        },
+        {
+          "pinNumber": "20",
+          "pinName": "IO6"
+        },
+        {
+          "pinNumber": "21",
+          "pinName": "IO7"
+        },
+        {
+          "pinNumber": "22",
+          "pinName": "IO8"
+        },
+        {
+          "pinNumber": "23",
+          "pinName": "IO9"
+        },
+        {
+          "pinNumber": "24",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "25",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "26",
+          "pinName": "IO18"
+        },
+        {
+          "pinNumber": "27",
+          "pinName": "IO19"
+        },
+        {
+          "pinNumber": "28",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "29",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "30",
+          "pinName": "RXD0"
+        },
+        {
+          "pinNumber": "31",
+          "pinName": "TXD0"
+        },
+        {
+          "pinNumber": "32",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "33",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "34",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "35",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "36",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "37",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "38",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "39",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "40",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "41",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "42",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "43",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "44",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "45",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "46",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "47",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "48",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "49",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "50",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "51",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "52",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "53",
+          "pinName": "GND"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "width": 13.2,
+          "length": 16.6,
+          "height": 2.4
+        },
+        "zHeight_mm": 2.4,
+        "footprintPadCount": 61,
+        "footprintBodyBBox": {
+          "minX_mm": -7.6,
+          "maxX_mm": 6.727,
+          "minY_mm": -5.727,
+          "maxY_mm": 11.127,
+          "width_mm": 14.327,
+          "height_mm": 16.854
+        },
+        "footprintFullBBox": {
+          "minX_mm": -7.6,
+          "maxX_mm": 6.727,
+          "minY_mm": -5.727,
+          "maxY_mm": 11.127,
+          "width_mm": 14.327,
+          "height_mm": 16.854
+        }
+      },
+      "notes": "Footprint has 61 pads total (53 perimeter/numbered pins + 3x3 central thermal GND array pads). Keep ALL layers copper-free under antenna zone Y=[+5.0,+11.1+]mm.",
+      "originNote": "Footprint origin (0,0) is centered on the shielded LGA pad array (pads Y in [-4.95,+4.95]mm), NOT body center! Module body spans Y=[-5.50,+11.10]mm; PCB antenna occupies Y=[+5.50,+11.10]mm (+5.6mm above pad zone)."
+    },
+    "led_driver_tm5020a": {
+      "lcsc": "C2980109",
+      "name": "TM5020A",
+      "uuid": "7b5e28d7e5814dcd96aea53e763ef635",
+      "symbolUuid": "4ed253016a084d2697075057396d637e",
+      "symbolName": "TM5020A",
+      "footprintUuid": "b4ed85ce295646a6a01c6c7df5cb90ad",
+      "footprintName": "SSOP-24_L8.7-W3.9-P0.64-LS6.0-BL",
+      "model3DName": "SSOP-24_L8.7-W3.9-P0.64-LS6.0-BL",
+      "model3DUuid": "857b51a618214109ab59571c564ae463",
+      "manufacturer": "TM(天微)",
+      "mpn": "TM5020A",
+      "supplierFootprint": "SSOP-24-150mil",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/TM5020A/3400188.html",
+      "boards": [
+        "backplane_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "GND (Kelvin return for R_EXT & logic/LED sink ground)",
+        "2": "SDI (Serial Data Input, CMOS, V_IH >= 0.7*VDD)",
+        "3": "CLK (Serial Clock Input, rising-edge shift, up to 25MHz)",
+        "4": "LE (Latch Enable, Active-High transparent, Low latched)",
+        "5": "OUT0 (Symbol pinName='OUTO' [letter O!]; Ch0 LED D1 cathode sink)",
+        "6": "OUT1 (Ch1 LED D2 cathode sink)",
+        "7": "OUT2 (Ch2 LED D3 cathode sink)",
+        "8": "OUT3 (Ch3 LED D4 cathode sink)",
+        "9": "OUT4 (Ch4 LED D5 cathode sink)",
+        "10": "OUT5 (Ch5 LED D6 cathode sink)",
+        "11": "OUT6 (Ch6 LED D7 cathode sink)",
+        "12": "OUT7 (Ch7 LED D8 cathode sink)",
+        "13": "OUT8 (Ch8 LED D9 cathode sink)",
+        "14": "OUT9 (Ch9 LED D10 cathode sink)",
+        "15": "OUT10 (Ch10 LED D11 cathode sink)",
+        "16": "OUT11 (Ch11 LED D12 cathode sink)",
+        "17": "OUT12 (Unused - leave open / NC)",
+        "18": "OUT13 (Unused - leave open / NC)",
+        "19": "OUT14 (Unused - leave open / NC)",
+        "20": "OUT15 (Unused - leave open / NC)",
+        "21": "OE_N (Output Enable, Active-Low; pull up 10k to VDD to prevent boot flash; 20kHz PWM dimming)",
+        "22": "SDO (Serial Data Output to next cascaded digit; NC on Variant 2 AIO)",
+        "23": "R-EXT (Constant-current set resistor to Pin 1 GND via dedicated Kelvin trace; I_OUT = 15 * 1.18V / R_EXT)",
+        "24": "VDD (3.3V~5.0V logic supply; 5.0V on Variant 1 Backplane [3-36mA], 3.3V on Variant 2 AIO [datasheet rated 3-20mA])"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "SDI"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "CLK"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "LE"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "OUTO"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "OUT1"
+        },
+        {
+          "pinNumber": "7",
+          "pinName": "OUT2"
+        },
+        {
+          "pinNumber": "8",
+          "pinName": "OUT3"
+        },
+        {
+          "pinNumber": "9",
+          "pinName": "OUT4"
+        },
+        {
+          "pinNumber": "10",
+          "pinName": "OUT5"
+        },
+        {
+          "pinNumber": "11",
+          "pinName": "OUT6"
+        },
+        {
+          "pinNumber": "12",
+          "pinName": "OUT7"
+        },
+        {
+          "pinNumber": "13",
+          "pinName": "OUT8"
+        },
+        {
+          "pinNumber": "14",
+          "pinName": "OUT9"
+        },
+        {
+          "pinNumber": "15",
+          "pinName": "OUT10"
+        },
+        {
+          "pinNumber": "16",
+          "pinName": "OUT11"
+        },
+        {
+          "pinNumber": "17",
+          "pinName": "OUT12"
+        },
+        {
+          "pinNumber": "18",
+          "pinName": "OUT13"
+        },
+        {
+          "pinNumber": "19",
+          "pinName": "OUT14"
+        },
+        {
+          "pinNumber": "20",
+          "pinName": "OUT15"
+        },
+        {
+          "pinNumber": "21",
+          "pinName": "OE"
+        },
+        {
+          "pinNumber": "22",
+          "pinName": "SDO"
+        },
+        {
+          "pinNumber": "23",
+          "pinName": "R-EXT"
+        },
+        {
+          "pinNumber": "24",
+          "pinName": "VDD"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 8.65,
+          "width": 3.9,
+          "lead_span": 6.0,
+          "pitch": 0.635,
+          "height": 1.75
+        },
+        "zHeight_mm": 1.75,
+        "footprintPadCount": 24,
+        "footprintBodyBBox": {
+          "minX_mm": -4.518,
+          "maxX_mm": 4.477,
+          "minY_mm": -3.063,
+          "maxY_mm": 3.003,
+          "width_mm": 8.995,
+          "height_mm": 6.066
+        },
+        "footprintFullBBox": {
+          "minX_mm": -4.518,
+          "maxX_mm": 4.477,
+          "minY_mm": -3.487,
+          "maxY_mm": 3.487,
+          "width_mm": 8.995,
+          "height_mm": 6.974
+        }
+      },
+      "notes": "WARNING: LCEDA symbol pin 5 is literally named 'OUTO' (letter O). OUT0..OUT15 max withstand voltage = 11V. At VDD=3.3V official datasheet rates constant-current regulation 3-20mA (use 910R=19.45mA or 1k=17.7mA); at VDD=5.0V rated 3-36mA (use 510R=34.7mA or 536R=33.0mA)."
+    },
+    "ldo_3v3_sot23_5": {
+      "lcsc": "C51118",
+      "name": "AP2112K-3.3TRG1",
+      "uuid": "96423716b14e4b449901f431653f1108",
+      "symbolUuid": "5a7d9ffd1060435ba9921de5b7db9ef8",
+      "symbolName": "AP2112K-3.3TRG1",
+      "footprintUuid": "638bd2b4117843ec8eeac7d8ba8fbf66",
+      "footprintName": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+      "model3DName": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+      "model3DUuid": "c0f94ce67e934acfa3fe33a5b88e2836",
+      "manufacturer": "DIODES(美台)",
+      "mpn": "AP2112K-3.3TRG1",
+      "supplierFootprint": "SOT-25-5",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/AP2112K-3.3TRG1/52131.html",
+      "boards": [
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "VIN (+5V input; >=1uF ceramic [22uF used] within 2-3mm)",
+        "2": "GND (Connect directly to GND pour + thermal vias)",
+        "3": "EN (Active-High enable; tie directly to VIN for always-on)",
+        "4": "NC (Leave unconnected)",
+        "5": "VOUT (+3.3V 600mA regulated output; >=1uF ceramic [22uF used] within 2-3mm)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "VIN"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "EN"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "VOUT"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.9,
+          "width": 1.6,
+          "lead_span": 2.8,
+          "pitch": 0.95,
+          "height": 1.3
+        },
+        "zHeight_mm": 1.3,
+        "footprintPadCount": 5,
+        "footprintBodyBBox": {
+          "minX_mm": -2.027,
+          "maxX_mm": 1.539,
+          "minY_mm": -1.651,
+          "maxY_mm": 1.403,
+          "width_mm": 3.566,
+          "height_mm": 3.054
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.027,
+          "maxX_mm": 1.539,
+          "minY_mm": -1.852,
+          "maxY_mm": 1.852,
+          "width_mm": 3.566,
+          "height_mm": 3.704
+        }
+      },
+      "notes": "No exposed thermal pad; dissipate heat via wide GND (Pin 2) and VOUT (Pin 5) copper pours."
+    },
+    "ldo_3v3_sot223": {
+      "lcsc": "C6186",
+      "name": "AMS1117-3.3_C6186",
+      "uuid": "9f9c6cb41c7449fd8acf96aceed2661a",
+      "symbolUuid": "06f50e10ab7d460599b3fe3ee8717a78",
+      "symbolName": "AMS1117-3.3",
+      "footprintUuid": "20c29e37a9b84b4197418483096f9c05",
+      "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "model3DName": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+      "model3DUuid": "925194bf9823436183a3e0b978a8d076",
+      "manufacturer": "Advanced Monolithic Systems",
+      "mpn": "AMS1117-3.3",
+      "supplierFootprint": "SOT-223",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/AMS1117-3.3/6652.html",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "GND (Ground)",
+        "2": "VOUT (+3.3V 1A regulated output)",
+        "3": "VIN (+5V input, >=4.6V min for 3.3V regulation)",
+        "4": "VOUT_TAB (Large thermal tab electrically connected to Pin 2 VOUT — DO NOT TIE TO GND! Pour wide 3V3 copper for heatsinking)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "VOUT"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "VIN"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "VOUT"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 6.5,
+          "width": 3.5,
+          "lead_span": 7.0,
+          "pitch": 2.3,
+          "height": 1.65
+        },
+        "zHeight_mm": 1.65,
+        "footprintPadCount": 4,
+        "footprintBodyBBox": {
+          "minX_mm": -3.603,
+          "maxX_mm": 5.052,
+          "minY_mm": -3.402,
+          "maxY_mm": 3.402,
+          "width_mm": 8.655,
+          "height_mm": 6.804
+        },
+        "footprintFullBBox": {
+          "minX_mm": -4.14,
+          "maxX_mm": 5.052,
+          "minY_mm": -3.402,
+          "maxY_mm": 3.402,
+          "width_mm": 9.192,
+          "height_mm": 6.804
+        }
+      },
+      "notes": "Place 22uF input and 22uF output caps within 2-3mm of pins. Tab (Pin 4) is VOUT, NOT GND."
+    },
+    "level_shifter_ahct125": {
+      "lcsc": "C36365",
+      "name": "SN74AHCT125PWR",
+      "uuid": "4be8003bc7af42dabed1b575ca1d15f7",
+      "symbolUuid": "486ea8f356f04bc99369b55fc468c231",
+      "symbolName": "SN74AHCT125PWR",
+      "footprintUuid": "0ed85a9919db4ee9a11244d42ebeb18a",
+      "footprintName": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+      "model3DName": "TSSOP-14_L5.0-W4.4-H1.0-LS6.4-P0.65",
+      "model3DUuid": "02f1f60386074b2ca8e111040ac061f2",
+      "manufacturer": "TI(德州仪器)",
+      "mpn": "SN74AHCT125PWR",
+      "supplierFootprint": "TSSOP-14",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://www.ti.com/cn/lit/ds/symlink/sn74ahct125.pdf",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "1OE# (Active-Low enable Ch1 -> tie to GND for always-enabled)",
+        "2": "1A (3.3V input from ESP32 CLK)",
+        "3": "1Y (5V shifted output -> Cascade Bus CLK)",
+        "4": "2OE# (Active-Low enable Ch2 -> tie to GND)",
+        "5": "2A (3.3V input from ESP32 DATA/MOSI)",
+        "6": "2Y (5V shifted output -> Cascade Bus DATA_OUT)",
+        "7": "GND (Ground)",
+        "8": "3Y (5V shifted output -> Cascade Bus LATCH)",
+        "9": "3A (3.3V input from ESP32 LATCH)",
+        "10": "3OE# (Active-Low enable Ch3 -> tie to GND)",
+        "11": "4Y (5V shifted output -> Cascade Bus OE_N)",
+        "12": "4A (3.3V input from ESP32 OE_N PWM)",
+        "13": "4OE# (Active-Low enable Ch4 -> tie to GND)",
+        "14": "VCC (+5.0V supply; 100nF ceramic bypass within 2-3mm to Pin 7 GND)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1OE#"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "1A"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "1Y"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "2OE#"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "2A"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "2Y"
+        },
+        {
+          "pinNumber": "7",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "8",
+          "pinName": "3Y"
+        },
+        {
+          "pinNumber": "9",
+          "pinName": "3A"
+        },
+        {
+          "pinNumber": "10",
+          "pinName": "3OE#"
+        },
+        {
+          "pinNumber": "11",
+          "pinName": "4Y"
+        },
+        {
+          "pinNumber": "12",
+          "pinName": "4A"
+        },
+        {
+          "pinNumber": "13",
+          "pinName": "4OE#"
+        },
+        {
+          "pinNumber": "14",
+          "pinName": "VCC"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 5.0,
+          "width": 4.4,
+          "lead_span": 6.4,
+          "pitch": 0.65,
+          "height": 1.2
+        },
+        "zHeight_mm": 1.2,
+        "footprintPadCount": 14,
+        "footprintBodyBBox": {
+          "minX_mm": -2.642,
+          "maxX_mm": 2.627,
+          "minY_mm": -3.962,
+          "maxY_mm": 3.203,
+          "width_mm": 5.269,
+          "height_mm": 7.165
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.642,
+          "maxX_mm": 2.627,
+          "minY_mm": -3.962,
+          "maxY_mm": 3.65,
+          "width_mm": 5.269,
+          "height_mm": 7.612
+        }
+      },
+      "notes": "Replaces non-existent C51423 from legacy script. All 4 channels used (CLK, DATA, LATCH, OE_N). If any channel is ever unused, tie its nA and nOE# to GND (never float CMOS inputs)."
+    },
+    "usb_c_16p": {
+      "lcsc": "C165948",
+      "name": "TYPE-C-31-M-12",
+      "uuid": "74d31c19993b4b9581f3175a7da4b280",
+      "symbolUuid": "8de51be61d8845edaaae6c1109a76c83",
+      "symbolName": "TYPE-C-31-M-12",
+      "footprintUuid": "6be549a13f5d4c07a7d9efa614d32ed9",
+      "footprintName": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "model3DName": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "model3DUuid": "2a22bb5af8894b85972aeeacf9cd92d0",
+      "manufacturer": "韩国韩荣",
+      "mpn": "TYPE-C-31-M-12",
+      "supplierFootprint": "SMD",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "A1B12": "GND",
+        "B1A12": "GND",
+        "A4B9": "VBUS (+5V input)",
+        "B4A9": "VBUS (+5V input)",
+        "A5": "CC1 (Dedicated 5.1k 1% pulldown to GND — NEVER share with CC2!)",
+        "B5": "CC2 (Dedicated 5.1k 1% pulldown to GND — NEVER share with CC1!)",
+        "A6": "DP1 (USB D+ — bridge tightly to B6 right at pad)",
+        "B6": "DP2 (USB D+ — bridge tightly to A6 right at pad)",
+        "A7": "DN1 (USB D- — bridge tightly to B7 right at pad)",
+        "B7": "DN2 (USB D- — bridge tightly to A7 right at pad)",
+        "A8": "SBU1 (NC / Leave unconnected)",
+        "B8": "SBU2 (NC / Leave unconnected)",
+        "1": "SHIELD / EH (Connect to GND plane)",
+        "2": "SHIELD / EH (Connect to GND plane)",
+        "3": "SHIELD / EH (Connect to GND plane)",
+        "4": "SHIELD / EH (Connect to GND plane)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "A1B12",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "A4B9",
+          "pinName": "VBUS"
+        },
+        {
+          "pinNumber": "B8",
+          "pinName": "SBU2"
+        },
+        {
+          "pinNumber": "A5",
+          "pinName": "CC1"
+        },
+        {
+          "pinNumber": "B7",
+          "pinName": "DN2"
+        },
+        {
+          "pinNumber": "A6",
+          "pinName": "DP1"
+        },
+        {
+          "pinNumber": "A7",
+          "pinName": "DN1"
+        },
+        {
+          "pinNumber": "B6",
+          "pinName": "DP2"
+        },
+        {
+          "pinNumber": "A8",
+          "pinName": "SBU1"
+        },
+        {
+          "pinNumber": "B5",
+          "pinName": "CC2"
+        },
+        {
+          "pinNumber": "B4A9",
+          "pinName": "VBUS"
+        },
+        {
+          "pinNumber": "B1A12",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "EH"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "EH"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "EH"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "EH"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "width": 8.94,
+          "depth": 7.3,
+          "height": 3.26
+        },
+        "zHeight_mm": 3.26,
+        "footprintPadCount": 16,
+        "footprintBodyBBox": {
+          "minX_mm": -4.596,
+          "maxX_mm": 4.598,
+          "minY_mm": -5.221,
+          "maxY_mm": 2.789,
+          "width_mm": 9.194,
+          "height_mm": 8.01
+        },
+        "footprintFullBBox": {
+          "minX_mm": -4.925,
+          "maxX_mm": 4.925,
+          "minY_mm": -5.221,
+          "maxY_mm": 3.124,
+          "width_mm": 9.85,
+          "height_mm": 8.345
+        }
+      },
+      "notes": "IMPORTANT: Exact LCEDA symbol pin numbers are 'A1B12', 'B1A12', 'A4B9', 'B4A9', 'A5', 'B5', 'A6', 'B6', 'A7', 'B7', 'A8', 'B8', and '1'..'4' for shell tabs. Connect BOTH A4B9 & B4A9 to VBUS and BOTH A1B12 & B1A12 + 1..4 to GND.",
+      "originNote": "At rot=0, signal pads sit at Y=+2.47mm (rear), front mating lip sits at Y=-5.22mm (facing -Y bottom edge). Shield tabs (1..4) are 4 slotted/THT-style ground anchor pads at X=+/-4.33mm."
+    },
+    "usb_esd_usblc6": {
+      "lcsc": "C7519",
+      "name": "USBLC6-2SC6_C7519",
+      "uuid": "41567551402d47e3a0236ab3d895b322",
+      "symbolUuid": "0f94f580b82e472f955382ed98bcde1a",
+      "symbolName": "USBLC6-2SC6",
+      "footprintUuid": "3c60dc918974420eb4105dc403eb98d3",
+      "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "model3DName": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+      "model3DUuid": "18da8f6c14a34920b3e136b5c401a119",
+      "manufacturer": "ST(意法半导体)",
+      "mpn": "USBLC6-2SC6",
+      "supplierFootprint": "SOT-23-6L",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/USBLC6-2SC6/7996.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "I/O1_IN (USB_D+ from USB-C A6/B6 — pass-through straight to Pin 6)",
+        "2": "GND (Short direct via to GND plane)",
+        "3": "I/O2_IN (USB_D- from USB-C A7/B7 — pass-through straight to Pin 4)",
+        "4": "I/O2_OUT (USB_D- out to 22R resistor -> ESP32 GPIO18)",
+        "5": "VBUS (Connect to USB_VBUS +5V for VBUS ESD clamping)",
+        "6": "I/O1_OUT (USB_D+ out to 22R resistor -> ESP32 GPIO19)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "5"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "6"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.9,
+          "width": 1.6,
+          "lead_span": 2.8,
+          "pitch": 0.95,
+          "height": 1.45
+        },
+        "zHeight_mm": 1.45,
+        "footprintPadCount": 6,
+        "footprintBodyBBox": {
+          "minX_mm": -1.968,
+          "maxX_mm": 1.615,
+          "minY_mm": -1.88,
+          "maxY_mm": 1.403,
+          "width_mm": 3.583,
+          "height_mm": 3.283
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.968,
+          "maxX_mm": 1.615,
+          "minY_mm": -1.88,
+          "maxY_mm": 1.685,
+          "width_mm": 3.583,
+          "height_mm": 3.565
+        }
+      },
+      "notes": "Primary recommended USB 2.0 ESD protector (C_line = 1.8pF typ, pass-through SOT-23-6L). Place immediately adjacent to USB-C connector before series 22R resistors."
+    },
+    "usb_esd_srv05": {
+      "lcsc": "C85364",
+      "name": "SRV05-4-P-T7_C85364",
+      "uuid": "467e27976c5c46e28081eae7d246b40d",
+      "symbolUuid": "0f1616bbea7d4a6bb0b490d78245bef4",
+      "symbolName": "SRV05-4-P-T7",
+      "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb",
+      "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "model3DName": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+      "model3DUuid": "18da8f6c14a34920b3e136b5c401a119",
+      "manufacturer": "PROTEK",
+      "mpn": "SRV05-4-P-T7",
+      "supplierFootprint": "SOT-23-6",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/SRV05-4-P-T7/86537.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "I/O1 (Stub-free tap to USB_D+)",
+        "2": "GND (Short direct via to GND plane)",
+        "3": "I/O2 (Stub-free tap to USB_D-)",
+        "4": "I/O3 (Optional tie to I/O2 or leave NC)",
+        "5": "VBUS (Connect to USB_VBUS +5V)",
+        "6": "I/O4 (Optional tie to I/O1 or leave NC)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "5"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "6"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.9,
+          "width": 1.6,
+          "lead_span": 2.8,
+          "pitch": 0.95,
+          "height": 1.45
+        },
+        "zHeight_mm": 1.45,
+        "footprintPadCount": 6,
+        "footprintBodyBBox": {
+          "minX_mm": -1.403,
+          "maxX_mm": 1.651,
+          "minY_mm": -1.905,
+          "maxY_mm": 1.677,
+          "width_mm": 3.054,
+          "height_mm": 3.582
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.9,
+          "maxX_mm": 1.9,
+          "minY_mm": -1.905,
+          "maxY_mm": 1.677,
+          "width_mm": 3.8,
+          "height_mm": 3.582
+        }
+      },
+      "notes": "Alternative ESD array (C_line ~ 1.5-3pF). USBLC6-2SC6 (C7519) is preferred due to true zero-stub straight-through Pin1->Pin6 / Pin3->Pin4 routing."
+    },
+    "cascade_socket_1x6_smd_ra": {
+      "lcsc": "C7176094",
+      "name": "310-43-106-40-023000",
+      "uuid": "154aff0dcd38433b88c6a90d3258ca4a",
+      "symbolUuid": "09e3006e48254908b001b3a7e27f8c1b",
+      "symbolName": "310-43-106-40-023000",
+      "footprintUuid": "6e03a1cc066e40968e720b8664cf8778",
+      "footprintName": "HDR-SMD_6P-P2.54-H-F_310-XX-106-40-023000",
+      "model3DName": "HDR-SMD_6P-P2.54-H-F_310-XX-106-40-023000",
+      "model3DUuid": "5ca7fda1d67045b3976a0ec0837e104e",
+      "manufacturer": "Mill-Max Mfg. Corp.",
+      "mpn": "310-43-106-40-023000",
+      "supplierFootprint": "SMD,P=2.54mm,卧贴",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/310-43-106-40-023000/8143062.html",
+      "boards": [
+        "backplane_v1"
+      ],
+      "pinMap": {
+        "1": "VCC (+5V)",
+        "2": "GND",
+        "3": "CLK",
+        "4": "DATA_IN (to TM5020A SDI)",
+        "5": "LATCH (to TM5020A LE)",
+        "6": "OE_N (to TM5020A /OE)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "5"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "6"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 15.5,
+          "depth": 7.61,
+          "pitch": 2.54,
+          "height": 2.54
+        },
+        "zHeight_mm": 2.54,
+        "footprintPadCount": 6,
+        "footprintBodyBBox": {
+          "minX_mm": -7.747,
+          "maxX_mm": 7.747,
+          "minY_mm": -6.727,
+          "maxY_mm": 0.884,
+          "width_mm": 15.494,
+          "height_mm": 7.611
+        },
+        "footprintFullBBox": {
+          "minX_mm": -7.747,
+          "maxX_mm": 7.747,
+          "minY_mm": -6.727,
+          "maxY_mm": 1.0,
+          "width_mm": 15.494,
+          "height_mm": 7.727
+        }
+      },
+      "notes": "REPLACES broken legacy C492403 (which was a 4-pin THT vertical header!). Height 2.54mm fits under 2.60mm rear envelope.",
+      "originNote": "Pads 1..6 lie along Y=0 from X=+6.35 to -6.35mm; socket body extends toward -Y (minY=-6.73mm). Place on Left edge (B.Cu) rotated so opening faces -X."
+    },
+    "cascade_header_1x6_smd_ra": {
+      "lcsc": "C7128020",
+      "name": "TSM-106-02-G-SH",
+      "uuid": "216a1a3e393347c8a935d2c80d24397b",
+      "symbolUuid": "35559f76637a459099e9bf89c476d187",
+      "symbolName": "TSM-106-02-G-SH",
+      "footprintUuid": "35219eb953d845e5b2fa02b4e6b34543",
+      "footprintName": "HDR-SMD_6P-P2.54_TSM-106-02-X-SH",
+      "model3DName": "HDR-SMD_6P-P2.54_TSM-106-02-X-SH",
+      "model3DUuid": "2475288cd6ea48f38e185dd4f746088b",
+      "manufacturer": "SAMTEC",
+      "mpn": "TSM-106-02-G-SH",
+      "supplierFootprint": "SMD,P=2.54mm,卧贴",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/TSM-106-02-G-SH/8094822.html",
+      "boards": [
+        "backplane_v1",
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "VCC (+5V)",
+        "2": "GND",
+        "3": "CLK",
+        "4": "DATA_OUT (from TM5020A SDO / Master 74AHCT125 2Y)",
+        "5": "LATCH",
+        "6": "OE_N"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "5"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "6"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 15.75,
+          "depth": 15.19,
+          "pitch": 2.54,
+          "height": 2.54
+        },
+        "zHeight_mm": 2.54,
+        "footprintPadCount": 6,
+        "footprintBodyBBox": {
+          "minX_mm": -8.034,
+          "maxX_mm": 7.72,
+          "minY_mm": -14.78,
+          "maxY_mm": 0.414,
+          "width_mm": 15.754,
+          "height_mm": 15.194
+        },
+        "footprintFullBBox": {
+          "minX_mm": -8.034,
+          "maxX_mm": 7.72,
+          "minY_mm": -14.78,
+          "maxY_mm": 1.59,
+          "width_mm": 15.754,
+          "height_mm": 16.37
+        }
+      },
+      "notes": "REPLACES broken legacy C2897449 (which was a 560uF THT capacitor!).",
+      "originNote": "Pads 1..6 lie along Y=0 from X=-6.35 to +6.35mm (mirror-matched to C7176094); mating pins extend toward -Y (minY=-14.78mm, designed to overhang PCB edge into mating module socket). Place on Right edge rotated so pins point +X."
+    },
+    "ptc_fuse_1a_0805": {
+      "lcsc": "C20980",
+      "name": "SMD0805P100TF",
+      "uuid": "f9d25f369a004dff879d6737862037e3",
+      "symbolUuid": "46498463744c4a9781a88970fccbc1e1",
+      "symbolName": "SMD0805P100TF",
+      "footprintUuid": "b117aa10d878488fa68fa88a1d517f4c",
+      "footprintName": "F0805",
+      "model3DName": "F0805_L2.1-W1.4-H0.8",
+      "model3DUuid": "57e2aa106f9143e8b6ab832aebb31c78",
+      "manufacturer": "RUILON(瑞隆源)",
+      "mpn": "SMD0805P100TF",
+      "supplierFootprint": "0805",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/SMD0805P100TF/21692.html",
+      "boards": [
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "VBUS_IN (from USB-C VBUS)",
+        "2": "+5V_PROTECTED (to LDO VIN & LED anodes)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.0,
+          "width": 1.25,
+          "height": 0.85
+        },
+        "zHeight_mm": 0.85,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.135,
+          "maxX_mm": 2.135,
+          "minY_mm": -1.092,
+          "maxY_mm": 1.092,
+          "width_mm": 4.27,
+          "height_mm": 2.184
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.135,
+          "maxX_mm": 2.135,
+          "minY_mm": -1.092,
+          "maxY_mm": 1.092,
+          "width_mm": 4.27,
+          "height_mm": 2.184
+        }
+      },
+      "notes": "REPLACES broken legacy C369156 (which was a 160mA 1206 PTC!). Rated Ihold=1.0A, Itrip=1.95A, Vmax=6V."
+    },
+    "ptc_fuse_1_5a_1206": {
+      "lcsc": "C495353",
+      "name": "SMD1206P150TFT",
+      "uuid": "4d1f4fa44f174fc58796b5a9a8cd50ed",
+      "symbolUuid": "bec8b37d92e14a818b7df44ff03c01bb",
+      "symbolName": "SMD1206P150TFT",
+      "footprintUuid": "bceff88935294c458669a62ec8559940",
+      "footprintName": "F1206",
+      "model3DName": "F1206_L3.2-W1.7-H0.6",
+      "model3DUuid": "f1628daad26847a79b887277a2bc8541",
+      "manufacturer": "PTTC(聚鼎)",
+      "mpn": "SMD1206P150TFT",
+      "supplierFootprint": "1206",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/SMD1206P150TFT/506514.html",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "VBUS_IN (from USB-C VBUS)",
+        "2": "+5V_FUSED (to D1 SS34 anode)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 3.2,
+          "width": 1.6,
+          "height": 0.85
+        },
+        "zHeight_mm": 0.85,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.345,
+          "maxX_mm": 2.345,
+          "minY_mm": -1.169,
+          "maxY_mm": 1.169,
+          "width_mm": 4.69,
+          "height_mm": 2.338
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.345,
+          "maxX_mm": 2.345,
+          "minY_mm": -1.169,
+          "maxY_mm": 1.169,
+          "width_mm": 4.69,
+          "height_mm": 2.338
+        }
+      },
+      "notes": "REPLACES broken legacy C369159 (which was a 500mA PTC!). Rated Ihold=1.5A, Itrip=3.0A, Vmax=8V — handles 6-digit 810mA peak crossfade with margin."
+    },
+    "schottky_diode_ss34": {
+      "lcsc": "C8678",
+      "name": "SS34_C8678",
+      "uuid": "009407eaaa604eb9b6f73cc3868f316d",
+      "symbolUuid": "1730ed4965bc440d83c57d584a9d6a67",
+      "symbolName": "SS34_C8678",
+      "footprintUuid": "ae5b4041eac34ae3a0a27232f2a98886",
+      "footprintName": "SMA_L4.3-W2.6-LS5.2-RD",
+      "model3DName": "SMA_L4.3-W2.6-LS5.2-RD",
+      "model3DUuid": "e3551acb3c5a4975a5e9d36087fe1fa2",
+      "manufacturer": "MDD(辰达半导体)",
+      "mpn": "SS34",
+      "supplierFootprint": "SMA(DO-214AC)",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/SS34/9178.html",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "CATHODE (K -> +5V system bus)",
+        "2": "ANODE (A <- F1 PTC output)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "A"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "K"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 4.3,
+          "width": 2.6,
+          "lead_span": 5.2,
+          "height": 2.3
+        },
+        "zHeight_mm": 2.3,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.983,
+          "maxX_mm": 2.679,
+          "minY_mm": -1.505,
+          "maxY_mm": 1.505,
+          "width_mm": 5.662,
+          "height_mm": 3.01
+        },
+        "footprintFullBBox": {
+          "minX_mm": -3.2,
+          "maxX_mm": 3.2,
+          "minY_mm": -1.505,
+          "maxY_mm": 1.505,
+          "width_mm": 6.4,
+          "height_mm": 3.01
+        }
+      },
+      "notes": "Basic Part. 3A 40V Schottky (Vf ~ 0.4-0.55V). Note: check pin polarity carefully — Pin 1 is Cathode (K), Pin 2 is Anode (A)."
+    },
+    "cap_470uf_16v_smd": {
+      "lcsc": "C72517",
+      "name": "RVT1C471M0810_C72517",
+      "uuid": "ea572aef3be4498c81cde1057d5de67b",
+      "symbolUuid": "364fc6d87cf6465399ef05ce26a78403",
+      "symbolName": "RVT1C471M0810",
+      "footprintUuid": "c79d8de4d5e74fc988433d4965a5cfbc",
+      "footprintName": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.3-FD-2",
+      "model3DName": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.3-FD-2",
+      "model3DUuid": "1fb44ea05bf24d55b4084892877b7391",
+      "manufacturer": "ROQANG(容强)",
+      "mpn": "RVT1C471M0810",
+      "supplierFootprint": "SMD,D8xL10.2mm",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/RVT1C471M0810/73628.html",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "POSITIVE (+ -> +5V Cascade Bus)",
+        "2": "NEGATIVE (- -> GND)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "diameter": 8.0,
+          "width": 8.3,
+          "length": 8.3,
+          "height": 10.2
+        },
+        "zHeight_mm": 10.2,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -4.739,
+          "maxX_mm": 4.653,
+          "minY_mm": -4.302,
+          "maxY_mm": 4.303,
+          "width_mm": 9.392,
+          "height_mm": 8.605
+        },
+        "footprintFullBBox": {
+          "minX_mm": -5.5,
+          "maxX_mm": 5.5,
+          "minY_mm": -4.302,
+          "maxY_mm": 4.303,
+          "width_mm": 11.0,
+          "height_mm": 8.605
+        }
+      },
+      "notes": "REPLACES broken legacy C134749 (which was 100uF 10V!). Height 10.2mm fits inside 10.5mm master baseboard enclosure clearance. Verified Pin 1 = (+), Pin 2 = (-)."
+    },
+    "cap_22uf_0805": {
+      "lcsc": "C45783",
+      "name": "CL21A226MAQNNNE",
+      "uuid": "159c3da60be9490abf4e97599788a0d5",
+      "symbolUuid": "a945ad0780e84529829fad9eef7941b6",
+      "symbolName": "CL21A226MAQNNNE",
+      "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+      "footprintName": "C0805",
+      "model3DName": "C0805_L2.0-W1.3-H1.3",
+      "model3DUuid": "1ba041120af144c991958decab20d241",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL21A226MAQNNNE",
+      "supplierFootprint": "0805",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/CL21A226MAQNNNE/46786.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.0,
+          "width": 1.25,
+          "height": 1.35
+        },
+        "zHeight_mm": 1.35,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.04,
+          "maxX_mm": 2.04,
+          "minY_mm": -0.98,
+          "maxY_mm": 0.98,
+          "width_mm": 4.08,
+          "height_mm": 1.96
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.04,
+          "maxX_mm": 2.04,
+          "minY_mm": -0.98,
+          "maxY_mm": 0.98,
+          "width_mm": 4.08,
+          "height_mm": 1.96
+        }
+      },
+      "notes": "Basic Part. 22uF 25V X5R 0805 (LDO input/output bulk decoupling)."
+    },
+    "cap_10uf_0805": {
+      "lcsc": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+      "symbolUuid": "5f9529790e034d94aefbb6c46308260a",
+      "symbolName": "CL21A106KAYNNNE",
+      "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+      "footprintName": "C0805",
+      "model3DName": "C0805_L2.0-W1.3-H1.3",
+      "model3DUuid": "1ba041120af144c991958decab20d241",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html",
+      "boards": [
+        "backplane_v1",
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 2.0,
+          "width": 1.25,
+          "height": 1.35
+        },
+        "zHeight_mm": 1.35,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.04,
+          "maxX_mm": 2.04,
+          "minY_mm": -0.98,
+          "maxY_mm": 0.98,
+          "width_mm": 4.08,
+          "height_mm": 1.96
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.04,
+          "maxX_mm": 2.04,
+          "minY_mm": -0.98,
+          "maxY_mm": 0.98,
+          "width_mm": 4.08,
+          "height_mm": 1.96
+        }
+      },
+      "notes": "Basic Part. 10uF 25V X5R 0805 (5V local bulk on Backplane; ESP32-C3 VDD3P3 bulk decoupling)."
+    },
+    "cap_1uf_0603": {
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "uuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "symbolUuid": "e92a0c4e0c82442c95b9f681928ac7a5",
+      "symbolName": "CL10A105KB8NNNC",
+      "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+      "footprintName": "C0603",
+      "model3DName": "C0603_L1.6-W0.8-H0.8",
+      "model3DUuid": "ac125912035d415993ca9572d50418b1",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL10A105KB8NNNC",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.85
+        },
+        "zHeight_mm": 0.85,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.517,
+          "maxX_mm": 1.517,
+          "minY_mm": -0.837,
+          "maxY_mm": 0.837,
+          "width_mm": 3.034,
+          "height_mm": 1.674
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.517,
+          "maxX_mm": 1.517,
+          "minY_mm": -0.837,
+          "maxY_mm": 0.837,
+          "width_mm": 3.034,
+          "height_mm": 1.674
+        }
+      },
+      "notes": "Basic Part. 1uF 50V X5R 0603 (ESP32-C3 CHIP_PU/EN RC power-on reset delay capacitor)."
+    },
+    "cap_100nf_0603": {
+      "lcsc": "C14663",
+      "name": "CC0603KRX7R9BB104",
+      "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "symbolUuid": "061a2c804ac94030b09af596bddca03c",
+      "symbolName": "CC0603KRX7R9BB104",
+      "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+      "footprintName": "C0603",
+      "model3DName": "C0603_L1.6-W0.8-H0.8",
+      "model3DUuid": "ac125912035d415993ca9572d50418b1",
+      "manufacturer": "YAGEO(国巨)",
+      "mpn": "CC0603KRX7R9BB104",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+      "boards": [
+        "backplane_v1",
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.85
+        },
+        "zHeight_mm": 0.85,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.517,
+          "maxX_mm": 1.517,
+          "minY_mm": -0.837,
+          "maxY_mm": 0.837,
+          "width_mm": 3.034,
+          "height_mm": 1.674
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.517,
+          "maxX_mm": 1.517,
+          "minY_mm": -0.837,
+          "maxY_mm": 0.837,
+          "width_mm": 3.034,
+          "height_mm": 1.674
+        }
+      },
+      "notes": "Basic Part. 100nF 50V X7R 0603 (HF bypass within 2-3mm of every IC VDD/VCC pin)."
+    },
+    "res_510r_0603": {
+      "lcsc": "C23193",
+      "name": "0603WAF5100T5E",
+      "uuid": "33a3102241ba4ff69c357d325e1097f2",
+      "symbolUuid": "1a653455b77142e0ade5771865651854",
+      "symbolName": "0603WAF5100T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF5100T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF5100T5E/23920.html",
+      "boards": [
+        "backplane_v1"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Basic Part! Recommended R_EXT for Variant 1 Backplane (VDD=5.0V): I_OUT = 15 * 1.18V / 510R = 34.71mA (inside 3-36mA @ 5V spec)."
+    },
+    "res_536r_0603": {
+      "lcsc": "C23201",
+      "name": "0603WAF5360T5E",
+      "uuid": "9ca2f8942edb4b78856e968c34c76334",
+      "symbolUuid": "519d3a3141d143c499e833f2d26a673e",
+      "symbolName": "0603WAF5360T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF5360T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF5360T5E/23928.html",
+      "boards": [
+        "backplane_v1"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Exact 536R 1% replacement for mismatched legacy C23199 (which was 523R). I_OUT = 15 * 1.18V / 536R = 33.02mA."
+    },
+    "res_910r_0603": {
+      "lcsc": "C23264",
+      "name": "0603WAF9100T5E",
+      "uuid": "4e121b3aface4bd38bfa3e96dcb11146",
+      "symbolUuid": "772095b967db4afb9a883fb4480ae047",
+      "symbolName": "0603WAF9100T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF9100T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF9100T5E/23991.html",
+      "boards": [
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Recommended datasheet-strict R_EXT for Variant 2 AIO (TM5020A @ VDD=3.3V): I_OUT = 15 * 1.18V / 910R = 19.45mA (strictly <= 20mA @ 3.3V datasheet limit)."
+    },
+    "res_1k_0603": {
+      "lcsc": "C21190",
+      "name": "0603WAF1001T5E",
+      "uuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "symbolUuid": "25bf754adc304483add0d0d9357319e3",
+      "symbolName": "0603WAF1001T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+      "boards": [
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Basic Part alternative R_EXT for Variant 2 AIO (VDD=3.3V): I_OUT = 15 * 1.18V / 1000R = 17.70mA (strictly <= 20mA @ 3.3V datasheet limit)."
+    },
+    "res_5k1_0603": {
+      "lcsc": "C23186",
+      "name": "0603WAF5101T5E",
+      "uuid": "b5d09b57bc354a60b86d6a6308651647",
+      "symbolUuid": "ab4a1b05c63347fc877e30d15b95594f",
+      "symbolName": "0603WAF5101T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF5101T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Basic Part. Dedicated 5.1k 1% pulldown on USB-C CC1 (A5) and CC2 (B5) — ALWAYS use 2 separate resistors!"
+    },
+    "res_10k_0603": {
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "uuid": "b948db94476e4027ac8953235755ec96",
+      "symbolUuid": "e23085a8f904493eb2ce369cbc1b267c",
+      "symbolName": "0603WAF1002T5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF1002T5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+      "boards": [
+        "backplane_v1",
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Basic Part. Used for TM5020A /OE pull-up, ESP32-C3 CHIP_PU/EN pull-up, and strapping pin pull-ups (GPIO2, GPIO8, GPIO9)."
+    },
+    "res_22r_0603": {
+      "lcsc": "C23345",
+      "name": "0603WAF220JT5E",
+      "uuid": "dc350a4449fc446cb76492694e54aa4c",
+      "symbolUuid": "7b764cce74a145b9b19cbfb2cf5035e3",
+      "symbolName": "0603WAF220JT5E",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "footprintName": "R0603",
+      "model3DName": "R0603",
+      "model3DUuid": "fc143cca1e79419f9cd78b61e9279f08",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF220JT5E",
+      "supplierFootprint": "0603",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "boards": [
+        "master_v1",
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1",
+        "2": "TERM_2"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 1.6,
+          "width": 0.8,
+          "height": 0.55
+        },
+        "zHeight_mm": 0.55,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        },
+        "footprintFullBBox": {
+          "minX_mm": -1.461,
+          "maxX_mm": 1.461,
+          "minY_mm": -0.737,
+          "maxY_mm": 0.737,
+          "width_mm": 2.922,
+          "height_mm": 1.474
+        }
+      },
+      "notes": "Basic Part. 22R 1% series termination resistors on ESP32-C3 USB_D- (GPIO18) and USB_D+ (GPIO19), placed close to ESP32-C3 pins."
+    },
+    "sw_tact_5x5_smd": {
+      "lcsc": "C318884",
+      "name": "TS-1187A-B-A-B",
+      "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+      "symbolName": "TS-1187A-B-A-B",
+      "footprintUuid": "854f05672a2643598f85fa536d86e40f",
+      "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "model3DName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "model3DUuid": "56992f66d31b474c84a0c3bd0a81f82f",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "mpn": "TS-1187A-B-A-B",
+      "supplierFootprint": "SMD-4P,5.1x5.1mm",
+      "jlcpcbPartClass": "Basic Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "boards": [
+        "master_v1"
+      ],
+      "pinMap": {
+        "1": "A (internally shorted to Pin 2 B -> connect to EN or GPIO9)",
+        "2": "B (internally shorted to Pin 1 A -> connect to EN or GPIO9)",
+        "3": "C (internally shorted to Pin 4 D -> connect to GND)",
+        "4": "D (internally shorted to Pin 3 C -> connect to GND)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "B"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "A"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "D"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "C"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 5.1,
+          "width": 5.1,
+          "lead_span": 6.5,
+          "height": 1.5
+        },
+        "zHeight_mm": 1.5,
+        "footprintPadCount": 4,
+        "footprintBodyBBox": {
+          "minX_mm": -3.312,
+          "maxX_mm": 2.677,
+          "minY_mm": -2.677,
+          "maxY_mm": 2.677,
+          "width_mm": 5.989,
+          "height_mm": 5.354
+        },
+        "footprintFullBBox": {
+          "minX_mm": -3.5,
+          "maxX_mm": 3.5,
+          "minY_mm": -2.677,
+          "maxY_mm": 2.677,
+          "width_mm": 7.0,
+          "height_mm": 5.354
+        }
+      },
+      "notes": "Basic Part. 5.1x5.1mm SMD switch — ideal for spacious Master Baseboard (72x32mm), TOO LARGE for compact Variant 2 AIO (use sw_tact_3x4_smd C22375376 on AIO)."
+    },
+    "sw_tact_3x4_smd": {
+      "lcsc": "C22375376",
+      "name": "TS1185A26020",
+      "uuid": "e3a03c3f6d88472d82c7d72e2777e1fb",
+      "symbolUuid": "4f38713112684a328c6f17de66e49228",
+      "symbolName": "TS1185A26020",
+      "footprintUuid": "5ee89160bbb84e21a57f3238c06166a5",
+      "footprintName": "SW-SMD_TS1185A26020",
+      "model3DName": "SW-SMD_TS1185A26020",
+      "model3DUuid": "0bb95828f239450daa2259d79d51a3da",
+      "manufacturer": "HanElectricity(瀚源)",
+      "mpn": "TS1185A26020",
+      "supplierFootprint": "SMD,4x3mm",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/TS1185A26020/23884801.html",
+      "boards": [
+        "aio_v2"
+      ],
+      "pinMap": {
+        "1": "TERM_1 (connect to EN or GPIO9)",
+        "2": "TERM_2 (connect to GND)"
+      },
+      "lcedaSymbolPinsRaw": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 3.95,
+          "width": 2.9,
+          "lead_span": 5.5,
+          "height": 2.0
+        },
+        "zHeight_mm": 2.0,
+        "footprintPadCount": 2,
+        "footprintBodyBBox": {
+          "minX_mm": -2.203,
+          "maxX_mm": 2.203,
+          "minY_mm": -1.687,
+          "maxY_mm": 1.703,
+          "width_mm": 4.406,
+          "height_mm": 3.39
+        },
+        "footprintFullBBox": {
+          "minX_mm": -2.75,
+          "maxX_mm": 2.75,
+          "minY_mm": -1.687,
+          "maxY_mm": 1.703,
+          "width_mm": 5.5,
+          "height_mm": 3.39
+        }
+      },
+      "notes": "Compact 2-pin 3.95x2.90x2.00mm SMD tactile switch fitting the 25x38mm Variant 2 AIO rear floorplan (replaces oversized 5.1x5.1mm C318884 on AIO)."
+    }
+  }
+}

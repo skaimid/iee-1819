@@ -1,0 +1,58 @@
+{
+  "boardName": "Master_ESP32C3_TypeC",
+  "placedCount": 26,
+  "wireErrors": [],
+  "ncErrors": [],
+  "drcBool": false,
+  "drcViolationCount": 1,
+  "drcViolations": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "8e708788d1c7d341",
+          "sheet": "9e3c7e83baa21413",
+          "name": "C2($1I42)"
+        },
+        {
+          "primitiveId": "430f542bfb176305",
+          "sheet": "9e3c7e83baa21413",
+          "name": "C3($1I45)"
+        },
+        {
+          "primitiveId": "270765ee610377d9",
+          "sheet": "9e3c7e83baa21413",
+          "name": "C6($1I48)"
+        },
+        {
+          "primitiveId": "7598c805166d353a",
+          "sheet": "9e3c7e83baa21413",
+          "name": "U1($1I51)"
+        },
+        {
+          "primitiveId": "d2cbae956910efbc",
+          "sheet": "9e3c7e83baa21413",
+          "name": "C4($1I68)"
+        }
+      ]
+    }
+  ],
+  "_files": [
+    {
+      "name": "Master_ESP32C3_TypeC_netlist.net",
+      "bytes": 33151,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_netlist.net"
+    },
+    {
+      "name": "Master_ESP32C3_TypeC_SCH_BOM.csv",
+      "bytes": 3020,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_SCH_BOM.csv"
+    },
+    {
+      "name": "Master_ESP32C3_TypeC_SCH.png",
+      "bytes": 872212,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_SCH.png"
+    }
+  ]
+}

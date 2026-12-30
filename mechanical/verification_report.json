@@ -41,6 +41,41 @@
       "wall_ge_080_slices_ok": true,
       "passed": true
     },
+    "layer1_pcb_carrier_aio_esp32": {
+      "name": "layer1_pcb_carrier_aio_esp32",
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer1_pcb_carrier_aio_esp32.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 4750.59,
+      "triangles": 8416,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          -8.95,
+          1.4
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        10.35
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 74.29,
+      "overhang_pct": 1.39,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
     "layer2_approach_a_honeycomb_baffle": {
       "name": "layer2_approach_a_honeycomb_baffle",
       "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer2_approach_a_honeycomb_baffle.stl",
@@ -468,6 +503,15 @@
       "part_count": 29,
       "total_pairs": 406,
       "aabb_overlapping_pairs": 64,
+      "collision_count": 0,
+      "collisions": [],
+      "passed": true
+    },
+    "variant2_aio_esp32": {
+      "assembly": "variant2_aio_esp32_standalone",
+      "part_count": 6,
+      "total_pairs": 15,
+      "aabb_overlapping_pairs": 5,
       "collision_count": 0,
       "collisions": [],
       "passed": true

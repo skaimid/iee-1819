@@ -1,0 +1,36 @@
+{
+  "projectUuid": "64379e0b7d334e5f8a7c69cd60ff3306",
+  "friendlyName": "IEE-1819B-Replica",
+  "boards": {
+    "Backplane_Cascade": {
+      "boardName": "Backplane_Cascade",
+      "boardUuid": "236c65b0bf7a92b9",
+      "schematicName": "SCH_Backplane_Cascade",
+      "schematicUuid": "a828b29ae4681a3b",
+      "pageName": "P1",
+      "pageUuid": "4381a6424814bcda",
+      "pcbName": "PCB_Backplane_Cascade",
+      "pcbUuid": "b9aad71a605b8001"
+    },
+    "AIO_ESP32C3_TypeC": {
+      "boardName": "AIO_ESP32C3_TypeC",
+      "boardUuid": "bf69f664ea3ea8a2",
+      "schematicName": "SCH_AIO_ESP32C3_TypeC",
+      "schematicUuid": "0b465c51a4f737da",
+      "pageName": "P1",
+      "pageUuid": "0880afaa9632a42a",
+      "pcbName": "PCB_AIO_ESP32C3_TypeC",
+      "pcbUuid": "8c21de579ce228ed"
+    },
+    "Master_ESP32C3_TypeC": {
+      "boardName": "Master_ESP32C3_TypeC",
+      "boardUuid": "8ea6c3e8ed0a1dc9",
+      "schematicName": "SCH_Master_ESP32C3_TypeC",
+      "schematicUuid": "91c354e739687d46",
+      "pageName": "P1",
+      "pageUuid": "9e3c7e83baa21413",
+      "pcbName": "PCB_Master_ESP32C3_TypeC",
+      "pcbUuid": "b5d66ef4a9c30304"
+    }
+  }
+}

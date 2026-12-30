@@ -83,6 +83,19 @@ def verify_circuit_and_openpe() -> Dict[str, Any]:
     shifter_ok = "SN74AHCT125" in ms_bom and "C51423" in ms_bom
     checks.append({"gate": "master_3v3_to_5v_level_shifter_present", "passed": shifter_ok})
 
+    # 5. Verify Variant 2 All-in-One Standalone ESP32-C3 Backplane (OpenPE KiCad 10 + BOM + ngspice-47)
+    aio_d = HW_DIR / "openpe_aio_esp32"
+    aio_ok = all((aio_d / f).exists() for f in ("iee1819b_aio_esp32.kicad_pro", "iee1819b_aio_esp32.kicad_sch", "iee1819b_aio_esp32.kicad_pcb", "BOM_JLCPCB.csv", "CPL_JLCPCB.csv"))
+    aio_sim = json.loads((HW_DIR / "sim" / "aio_esp32_sim_results.json").read_text(encoding="utf-8"))
+    aio_th_ok = bool(aio_sim["thermal_analysis"]["thermal_pass"]) and (30.0 <= aio_sim["measured_peak_led_current_ma"] <= 40.0)
+    checks.append({
+        "gate": "variant2_aio_esp32_openpe_and_thermal",
+        "i_led_ma": aio_sim["measured_peak_led_current_ma"],
+        "t_ntp_c": aio_sim["thermal_analysis"]["typical_ntp_clock_20pct_pwm"]["temp_c"],
+        "t_stress_c": aio_sim["thermal_analysis"]["stress_wifi_plus_100pct_led"]["temp_c"],
+        "passed": aio_ok and aio_th_ok,
+    })
+
     return {"passed": all(c["passed"] for c in checks), "checks": checks}
 
 

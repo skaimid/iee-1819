@@ -1,0 +1,38 @@
+{
+  "boardName": "Backplane_Cascade",
+  "placedCount": 19,
+  "wireErrors": [],
+  "ncErrors": [],
+  "drcBool": false,
+  "drcViolationCount": 1,
+  "drcViolations": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "1d92b63de65dde81",
+          "sheet": "4381a6424814bcda",
+          "name": "C2($1I65)"
+        }
+      ]
+    }
+  ],
+  "_files": [
+    {
+      "name": "Backplane_Cascade_netlist.net",
+      "bytes": 27680,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_netlist.net"
+    },
+    {
+      "name": "Backplane_Cascade_SCH_BOM.csv",
+      "bytes": 1660,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_SCH_BOM.csv"
+    },
+    {
+      "name": "Backplane_Cascade_SCH.png",
+      "bytes": 670064,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_SCH.png"
+    }
+  ]
+}

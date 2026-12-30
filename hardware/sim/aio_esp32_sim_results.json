@@ -1,0 +1,27 @@
+{
+  "variant": "All-in-One Standalone ESP32-C3 Backplane (25x38mm)",
+  "simulator": "OpenPE bundled ngspice-47",
+  "logic_interface": "Direct 3.3V ESP32-C3 -> TM5020A (VDD=3.3V, zero level shifter needed)",
+  "measured_peak_led_current_ma": 34.7,
+  "measured_led_vf_v": 2.709,
+  "measured_headroom_v": 2.287,
+  "vcc5_ripple_mv": 5.07,
+  "thermal_analysis": {
+    "ambient_c": 25.0,
+    "vented_r_th_c_per_w": 38.0,
+    "petg_hdt_limit_c": 65.0,
+    "typical_ntp_clock_20pct_pwm": {
+      "power_w": 0.34,
+      "temp_c": 37.9
+    },
+    "active_webui_20pct_pwm": {
+      "power_w": 0.49,
+      "temp_c": 43.6
+    },
+    "stress_wifi_plus_100pct_led": {
+      "power_w": 0.631,
+      "temp_c": 49.0
+    },
+    "thermal_pass": true
+  }
+}

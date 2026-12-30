@@ -1,0 +1,1255 @@
+{
+  "boardName": "Master_ESP32C3_TypeC",
+  "importChangesOk": true,
+  "outlineId": "430278ea9e4511a1",
+  "placedCount": 26,
+  "placementReport": [
+    {
+      "ref": "J1",
+      "layer": 1,
+      "xMm": -30.8,
+      "yMm": 0,
+      "rotation": 270
+    },
+    {
+      "ref": "U4",
+      "layer": 1,
+      "xMm": -24.5,
+      "yMm": 0,
+      "rotation": 90
+    },
+    {
+      "ref": "R4",
+      "layer": 1,
+      "xMm": -25.5,
+      "yMm": 5.2,
+      "rotation": 0
+    },
+    {
+      "ref": "R5",
+      "layer": 1,
+      "xMm": -25.5,
+      "yMm": -5.2,
+      "rotation": 0
+    },
+    {
+      "ref": "F1",
+      "layer": 1,
+      "xMm": -24.5,
+      "yMm": -11,
+      "rotation": 0
+    },
+    {
+      "ref": "D1",
+      "layer": 1,
+      "xMm": -17.5,
+      "yMm": -11,
+      "rotation": 180
+    },
+    {
+      "ref": "U1",
+      "layer": 1,
+      "xMm": -8,
+      "yMm": 4.9,
+      "rotation": 0
+    },
+    {
+      "ref": "C6",
+      "layer": 1,
+      "xMm": -18.4,
+      "yMm": 7.3,
+      "rotation": 0
+    },
+    {
+      "ref": "C7",
+      "layer": 1,
+      "xMm": -18.4,
+      "yMm": 4.8,
+      "rotation": 0
+    },
+    {
+      "ref": "R3",
+      "layer": 1,
+      "xMm": -18.4,
+      "yMm": 2.2,
+      "rotation": 0
+    },
+    {
+      "ref": "C5",
+      "layer": 1,
+      "xMm": -18.4,
+      "yMm": -0.2,
+      "rotation": 0
+    },
+    {
+      "ref": "R9",
+      "layer": 1,
+      "xMm": 1.2,
+      "yMm": 2.8,
+      "rotation": 180
+    },
+    {
+      "ref": "R10",
+      "layer": 1,
+      "xMm": 1.2,
+      "yMm": 1,
+      "rotation": 180
+    },
+    {
+      "ref": "R6",
+      "layer": 1,
+      "xMm": -3.5,
+      "yMm": -6.5,
+      "rotation": 0
+    },
+    {
+      "ref": "R7",
+      "layer": 1,
+      "xMm": 1.5,
+      "yMm": -6.5,
+      "rotation": 0
+    },
+    {
+      "ref": "R8",
+      "layer": 1,
+      "xMm": 6.5,
+      "yMm": -6.5,
+      "rotation": 0
+    },
+    {
+      "ref": "SW1",
+      "layer": 1,
+      "xMm": -9.5,
+      "yMm": -11.5,
+      "rotation": 0
+    },
+    {
+      "ref": "SW2",
+      "layer": 1,
+      "xMm": -0.5,
+      "yMm": -11.5,
+      "rotation": 0
+    },
+    {
+      "ref": "U2",
+      "layer": 1,
+      "xMm": 9,
+      "yMm": 9,
+      "rotation": 0
+    },
+    {
+      "ref": "C2",
+      "layer": 1,
+      "xMm": 9,
+      "yMm": 2.5,
+      "rotation": 0
+    },
+    {
+      "ref": "C3",
+      "layer": 1,
+      "xMm": 16.2,
+      "yMm": 9,
+      "rotation": 90
+    },
+    {
+      "ref": "U3",
+      "layer": 1,
+      "xMm": 18,
+      "yMm": -2.5,
+      "rotation": 0
+    },
+    {
+      "ref": "C4",
+      "layer": 1,
+      "xMm": 18,
+      "yMm": -9.5,
+      "rotation": 0
+    },
+    {
+      "ref": "R11",
+      "layer": 1,
+      "xMm": 24,
+      "yMm": -9.5,
+      "rotation": 0
+    },
+    {
+      "ref": "C1",
+      "layer": 1,
+      "xMm": 24.5,
+      "yMm": 8.8,
+      "rotation": 0
+    },
+    {
+      "ref": "J2",
+      "layer": 1,
+      "xMm": 33.5,
+      "yMm": 0,
+      "rotation": 90
+    }
+  ],
+  "holeCount": 4,
+  "keepoutCount": 5,
+  "diffPairResults": [
+    {
+      "name": "USB_DIFF",
+      "p": "USB_DP",
+      "n": "USB_DN",
+      "created": "existing"
+    },
+    {
+      "name": "ESP_USB_DIFF",
+      "p": "ESP_USB_DP",
+      "n": "ESP_USB_DN",
+      "created": "existing"
+    }
+  ],
+  "routeResult": {
+    "jobId": "fe-auto-my9j9efb-w4eo0f",
+    "status": {
+      "jobId": "fe-auto-my9j9efb-w4eo0f",
+      "state": "completed",
+      "progress": 100,
+      "partial": false
+    },
+    "logSnap": {
+      "logs": [
+        {
+          "at": 1798598756424,
+          "level": "info",
+          "message": "读取板模型 2%"
+        },
+        {
+          "at": 1798598756439,
+          "level": "info",
+          "message": "板模型就绪：2 层、155 焊盘、23 网络"
+        },
+        {
+          "at": 1798598756439,
+          "level": "info",
+          "message": "布线计算 10%"
+        },
+        {
+          "at": 1798598756446,
+          "level": "info",
+          "message": "布线计算 20%"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.2 grid 1446 x 646 pitch 1.9685 routing layers 1,2 nets 23 pairs 0 width tiers 5/8/10/16/20"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.2 auto-cal: mm->mil clr 6.5/6.5 neck 5 via 24/12 minPadGap 7.8 edgeExemptPads 11"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.2 existing copper kept: wires 13 skipped 0"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.2 sealed precheck: none (10ms)"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.3 thermal pad vias 0 reserved pin escapes 50"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.3 decoupling: bound 0 failed "
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.3 local nets 4 failed "
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   0.3 pairs done, edges 0 failed 0 pair states 0"
+        },
+        {
+          "at": 1798598759134,
+          "level": "info",
+          "message": "   2.7 net round 0 open -"
+        },
+        {
+          "at": 1798598759138,
+          "level": "info",
+          "message": "   2.7 segs 543 vias 36 len 24172 violations 0 open - planeOpen - expanded 3347635 -> routes.json"
+        },
+        {
+          "at": 1798598759138,
+          "level": "info",
+          "message": "布线算法执行完成，耗时 2693ms，共 10 条过程日志"
+        },
+        {
+          "at": 1798598759138,
+          "level": "info",
+          "message": "布线完成：算法耗时 2693ms，共 10 条过程日志"
+        },
+        {
+          "at": 1798598759138,
+          "level": "info",
+          "message": "几何清洗 88%"
+        },
+        {
+          "at": 1798598759704,
+          "level": "info",
+          "message": "几何清洗：折叠极短段 4，合并共线段 85"
+        },
+        {
+          "at": 1798598759706,
+          "level": "info",
+          "message": "写回画布 92%"
+        },
+        {
+          "at": 1798598759706,
+          "level": "info",
+          "message": "写回-createVias 93%"
+        },
+        {
+          "at": 1798598759707,
+          "level": "info",
+          "message": "写回-createVias 93%"
+        },
+        {
+          "at": 1798598759732,
+          "level": "info",
+          "message": "写回-createLines 96%"
+        },
+        {
+          "at": 1798598759733,
+          "level": "info",
+          "message": "写回-createLines 96%"
+        },
+        {
+          "at": 1798598759847,
+          "level": "info",
+          "message": "写回-createLines 96%"
+        },
+        {
+          "at": 1798598759946,
+          "level": "info",
+          "message": "写回-createLines 96%"
+        },
+        {
+          "at": 1798598760021,
+          "level": "info",
+          "message": "写回-createLines 97%"
+        },
+        {
+          "at": 1798598760099,
+          "level": "info",
+          "message": "写回-createLines 97%"
+        },
+        {
+          "at": 1798598760190,
+          "level": "info",
+          "message": "写回-createLines 97%"
+        },
+        {
+          "at": 1798598760278,
+          "level": "info",
+          "message": "写回-createLines 98%"
+        },
+        {
+          "at": 1798598760357,
+          "level": "info",
+          "message": "写回-createLines 98%"
+        },
+        {
+          "at": 1798598760441,
+          "level": "info",
+          "message": "写回-createLines 99%"
+        },
+        {
+          "at": 1798598760487,
+          "level": "info",
+          "message": "写回-pour 99%"
+        },
+        {
+          "at": 1798598760498,
+          "level": "info",
+          "message": "写回-done 100%"
+        },
+        {
+          "at": 1798598760517,
+          "level": "info",
+          "message": "已写回：过孔 36、导线 429、新建铺铜 0、重建铺铜 0"
+        },
+        {
+          "at": 1798598760517,
+          "level": "info",
+          "message": "极速引擎布线完成"
+        }
+      ],
+      "result": null,
+      "progress": {
+        "progress": 1
+      }
+    }
+  },
+  "pourCount": 2,
+  "drcBool": true,
+  "drcDetail": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798598764451
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "lineCount": 527,
+  "netLengthsMm": {
+    "ESP_USB_DP": 2.863,
+    "ESP_USB_DN": 2.837,
+    "USB_DP": 43.459,
+    "USB_DN": 43.501,
+    "VBUS": 18.382,
+    "GND": 254.313,
+    "BUS_LATCH": 15.884,
+    "BUS_DATA": 23.17,
+    "BUS_CLK": 23.978,
+    "BUS_OE_N": 33.677,
+    "+5V": 103.543,
+    "+3V3": 64.703,
+    "ESP_BOOT": 19.172,
+    "ESP_EN": 25.504,
+    "MCU_CLK": 31.55,
+    "MCU_DATA": 30.005,
+    "MCU_LATCH": 31.28,
+    "MCU_OE_N": 28.431,
+    "STRAPPING_GPIO2": 27.154,
+    "STRAPPING_GPIO8": 7.393,
+    "USB_CC1": 5.89,
+    "USB_CC2": 5.683,
+    "VBUS_FUSED": 2.471
+  },
+  "pinCoords": {
+    "J1": [
+      {
+        "num": "B8",
+        "net": "",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 1.7501
+      },
+      {
+        "num": "A5",
+        "net": "USB_CC1",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 1.2497
+      },
+      {
+        "num": "B7",
+        "net": "USB_DN",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 0.7493
+      },
+      {
+        "num": "A6",
+        "net": "USB_DP",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 0.2489
+      },
+      {
+        "num": "A7",
+        "net": "USB_DN",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -0.2489
+      },
+      {
+        "num": "B6",
+        "net": "USB_DP",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -0.7493
+      },
+      {
+        "num": "A8",
+        "net": "",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -1.2497
+      },
+      {
+        "num": "B5",
+        "net": "USB_CC2",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -1.7501
+      },
+      {
+        "num": "A1B12",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 3.2004
+      },
+      {
+        "num": "B1A12",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -3.2004
+      },
+      {
+        "num": "B4A9",
+        "net": "VBUS",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": -2.4003
+      },
+      {
+        "num": "A4B9",
+        "net": "VBUS",
+        "layer": 1,
+        "xMm": -28.3261,
+        "yMm": 2.4003
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 12,
+        "xMm": -33.274,
+        "yMm": -4.3256
+      },
+      {
+        "num": "1",
+        "net": "GND",
+        "layer": 12,
+        "xMm": -29.0932,
+        "yMm": -4.3256
+      },
+      {
+        "num": "4",
+        "net": "GND",
+        "layer": 12,
+        "xMm": -29.0932,
+        "yMm": 4.3256
+      },
+      {
+        "num": "3",
+        "net": "GND",
+        "layer": 12,
+        "xMm": -33.274,
+        "yMm": 4.3256
+      }
+    ],
+    "U4": [
+      {
+        "num": "1",
+        "net": "USB_DP",
+        "layer": 1,
+        "xMm": -23.3502,
+        "yMm": -0.95
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -23.3502,
+        "yMm": 0
+      },
+      {
+        "num": "3",
+        "net": "USB_DN",
+        "layer": 1,
+        "xMm": -23.3502,
+        "yMm": 0.95
+      },
+      {
+        "num": "4",
+        "net": "USB_DN",
+        "layer": 1,
+        "xMm": -25.6489,
+        "yMm": 0.95
+      },
+      {
+        "num": "5",
+        "net": "VBUS",
+        "layer": 1,
+        "xMm": -25.6489,
+        "yMm": 0
+      },
+      {
+        "num": "6",
+        "net": "USB_DP",
+        "layer": 1,
+        "xMm": -25.6489,
+        "yMm": -0.95
+      }
+    ],
+    "R9": [
+      {
+        "num": "2",
+        "net": "ESP_USB_DP",
+        "layer": 1,
+        "xMm": 0.447,
+        "yMm": 2.7991
+      },
+      {
+        "num": "1",
+        "net": "USB_DP",
+        "layer": 1,
+        "xMm": 1.9533,
+        "yMm": 2.7991
+      }
+    ],
+    "R10": [
+      {
+        "num": "2",
+        "net": "ESP_USB_DN",
+        "layer": 1,
+        "xMm": 0.447,
+        "yMm": 1.0008
+      },
+      {
+        "num": "1",
+        "net": "USB_DN",
+        "layer": 1,
+        "xMm": 1.9533,
+        "yMm": 1.0008
+      }
+    ],
+    "U1": [
+      {
+        "num": "1",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 8.9002
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 8.1001
+      },
+      {
+        "num": "3",
+        "net": "+3V3",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 7.3
+      },
+      {
+        "num": "4",
+        "net": "",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 6.4999
+      },
+      {
+        "num": "5",
+        "net": "STRAPPING_GPIO2",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 5.6998
+      },
+      {
+        "num": "6",
+        "net": "",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 4.8997
+      },
+      {
+        "num": "7",
+        "net": "",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 4.0996
+      },
+      {
+        "num": "8",
+        "net": "ESP_EN",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 3.2995
+      },
+      {
+        "num": "9",
+        "net": "",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 2.4994
+      },
+      {
+        "num": "10",
+        "net": "",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 1.6993
+      },
+      {
+        "num": "11",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -13.8989,
+        "yMm": 0.8992
+      },
+      {
+        "num": "12",
+        "net": "",
+        "layer": 1,
+        "xMm": -12.7991,
+        "yMm": 0
+      },
+      {
+        "num": "13",
+        "net": "",
+        "layer": 1,
+        "xMm": -11.999,
+        "yMm": 0
+      },
+      {
+        "num": "14",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -11.1989,
+        "yMm": 0
+      },
+      {
+        "num": "15",
+        "net": "",
+        "layer": 1,
+        "xMm": -10.4013,
+        "yMm": 0
+      },
+      {
+        "num": "16",
+        "net": "",
+        "layer": 1,
+        "xMm": -9.6012,
+        "yMm": 0
+      },
+      {
+        "num": "17",
+        "net": "",
+        "layer": 1,
+        "xMm": -8.8011,
+        "yMm": 0
+      },
+      {
+        "num": "18",
+        "net": "MCU_CLK",
+        "layer": 1,
+        "xMm": -8.001,
+        "yMm": 0
+      },
+      {
+        "num": "19",
+        "net": "MCU_LATCH",
+        "layer": 1,
+        "xMm": -7.2009,
+        "yMm": 0
+      },
+      {
+        "num": "20",
+        "net": "MCU_DATA",
+        "layer": 1,
+        "xMm": -6.4008,
+        "yMm": 0
+      },
+      {
+        "num": "21",
+        "net": "MCU_OE_N",
+        "layer": 1,
+        "xMm": -5.6007,
+        "yMm": 0
+      },
+      {
+        "num": "22",
+        "net": "STRAPPING_GPIO8",
+        "layer": 1,
+        "xMm": -4.8006,
+        "yMm": 0
+      },
+      {
+        "num": "23",
+        "net": "ESP_BOOT",
+        "layer": 1,
+        "xMm": -4.0005,
+        "yMm": 0
+      },
+      {
+        "num": "24",
+        "net": "",
+        "layer": 1,
+        "xMm": -3.2004,
+        "yMm": 0
+      },
+      {
+        "num": "25",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 0.8992
+      },
+      {
+        "num": "26",
+        "net": "ESP_USB_DN",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 1.6993
+      },
+      {
+        "num": "27",
+        "net": "ESP_USB_DP",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 2.4994
+      },
+      {
+        "num": "28",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 3.2995
+      },
+      {
+        "num": "29",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 4.0996
+      },
+      {
+        "num": "30",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 4.8997
+      },
+      {
+        "num": "31",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 5.6998
+      },
+      {
+        "num": "32",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 6.4999
+      },
+      {
+        "num": "33",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 7.3
+      },
+      {
+        "num": "34",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 8.1001
+      },
+      {
+        "num": "35",
+        "net": "",
+        "layer": 1,
+        "xMm": -2.1006,
+        "yMm": 8.9002
+      },
+      {
+        "num": "36",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -3.2004,
+        "yMm": 9.7993
+      },
+      {
+        "num": "37",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -4.0005,
+        "yMm": 9.7993
+      },
+      {
+        "num": "38",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -4.8006,
+        "yMm": 9.7993
+      },
+      {
+        "num": "39",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -5.6007,
+        "yMm": 9.7993
+      },
+      {
+        "num": "40",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -6.4008,
+        "yMm": 9.7993
+      },
+      {
+        "num": "41",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -7.2009,
+        "yMm": 9.7993
+      },
+      {
+        "num": "42",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -8.001,
+        "yMm": 9.7993
+      },
+      {
+        "num": "43",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -8.8011,
+        "yMm": 9.7993
+      },
+      {
+        "num": "44",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -9.6012,
+        "yMm": 9.7993
+      },
+      {
+        "num": "45",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -10.4013,
+        "yMm": 9.7993
+      },
+      {
+        "num": "46",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -11.1989,
+        "yMm": 9.7993
+      },
+      {
+        "num": "47",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -11.999,
+        "yMm": 9.7993
+      },
+      {
+        "num": "48",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -12.7991,
+        "yMm": 9.7993
+      },
+      {
+        "num": "50",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -2.0498,
+        "yMm": 9.8501
+      },
+      {
+        "num": "51",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -2.0498,
+        "yMm": -0.0508
+      },
+      {
+        "num": "52",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -13.9497,
+        "yMm": -0.0508
+      },
+      {
+        "num": "53",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -13.9497,
+        "yMm": 9.8501
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -9.9746,
+        "yMm": 6.8758
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -6.0249,
+        "yMm": 2.9261
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -8.001,
+        "yMm": 2.9261
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -9.9746,
+        "yMm": 2.9261
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -9.9746,
+        "yMm": 4.8997
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -8.001,
+        "yMm": 6.8758
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -6.0249,
+        "yMm": 6.8758
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -6.0249,
+        "yMm": 4.8997
+      },
+      {
+        "num": "49",
+        "net": "GND",
+        "layer": 1,
+        "xMm": -8.001,
+        "yMm": 4.8997
+      }
+    ],
+    "U2": [
+      {
+        "num": "1",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 11.971,
+        "yMm": 6.7005
+      },
+      {
+        "num": "2",
+        "net": "+3V3",
+        "layer": 1,
+        "xMm": 11.971,
+        "yMm": 8.9992
+      },
+      {
+        "num": "3",
+        "net": "+5V",
+        "layer": 1,
+        "xMm": 11.971,
+        "yMm": 11.3005
+      },
+      {
+        "num": "4",
+        "net": "+3V3",
+        "layer": 1,
+        "xMm": 6.03,
+        "yMm": 8.9992
+      }
+    ],
+    "U3": [
+      {
+        "num": "1",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 16.0503,
+        "yMm": -5.301
+      },
+      {
+        "num": "2",
+        "net": "MCU_CLK",
+        "layer": 1,
+        "xMm": 16.7005,
+        "yMm": -5.301
+      },
+      {
+        "num": "3",
+        "net": "BUS_CLK",
+        "layer": 1,
+        "xMm": 17.3507,
+        "yMm": -5.301
+      },
+      {
+        "num": "4",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 18.001,
+        "yMm": -5.301
+      },
+      {
+        "num": "5",
+        "net": "MCU_DATA",
+        "layer": 1,
+        "xMm": 18.6512,
+        "yMm": -5.301
+      },
+      {
+        "num": "6",
+        "net": "BUS_DATA",
+        "layer": 1,
+        "xMm": 19.2989,
+        "yMm": -5.301
+      },
+      {
+        "num": "7",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 19.9492,
+        "yMm": -5.301
+      },
+      {
+        "num": "8",
+        "net": "BUS_LATCH",
+        "layer": 1,
+        "xMm": 19.9492,
+        "yMm": 0.2997
+      },
+      {
+        "num": "9",
+        "net": "MCU_LATCH",
+        "layer": 1,
+        "xMm": 19.2989,
+        "yMm": 0.2997
+      },
+      {
+        "num": "10",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 18.6512,
+        "yMm": 0.2997
+      },
+      {
+        "num": "11",
+        "net": "BUS_OE_N",
+        "layer": 1,
+        "xMm": 18.001,
+        "yMm": 0.2997
+      },
+      {
+        "num": "12",
+        "net": "MCU_OE_N",
+        "layer": 1,
+        "xMm": 17.3507,
+        "yMm": 0.2997
+      },
+      {
+        "num": "13",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 16.7005,
+        "yMm": 0.2997
+      },
+      {
+        "num": "14",
+        "net": "+5V",
+        "layer": 1,
+        "xMm": 16.0503,
+        "yMm": 0.2997
+      }
+    ],
+    "J2": [
+      {
+        "num": "6",
+        "net": "BUS_OE_N",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": 6.35
+      },
+      {
+        "num": "5",
+        "net": "BUS_LATCH",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": 3.81
+      },
+      {
+        "num": "4",
+        "net": "BUS_DATA",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": 1.27
+      },
+      {
+        "num": "3",
+        "net": "BUS_CLK",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": -1.27
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": -3.81
+      },
+      {
+        "num": "1",
+        "net": "+5V",
+        "layer": 1,
+        "xMm": 33.5001,
+        "yMm": -6.35
+      }
+    ]
+  },
+  "_files": [
+    {
+      "name": "Master_ESP32C3_TypeC_PCB.png",
+      "bytes": 1692538,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_PCB.png"
+    },
+    {
+      "name": "Master_ESP32C3_TypeC_Gerber.zip",
+      "bytes": 89264,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_Gerber.zip"
+    },
+    {
+      "name": "Master_ESP32C3_TypeC_CPL.csv",
+      "bytes": 11168,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_CPL.csv"
+    },
+    {
+      "name": "Master_ESP32C3_TypeC_PCB_BOM.csv",
+      "bytes": 3020,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_PCB_BOM.csv"
+    }
+  ]
+}

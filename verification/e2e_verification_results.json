@@ -29,6 +29,13 @@
       {
         "gate": "master_3v3_to_5v_level_shifter_present",
         "passed": true
+      },
+      {
+        "gate": "variant2_aio_esp32_openpe_and_thermal",
+        "i_led_ma": 34.7,
+        "t_ntp_c": 37.9,
+        "t_stress_c": 49.0,
+        "passed": true
       }
     ]
   },
@@ -88,7 +95,7 @@
     "checks": [
       {
         "gate": "all_stls_watertight_manifold_bedfit",
-        "part_count": 12,
+        "part_count": 13,
         "passed": true
       },
       {

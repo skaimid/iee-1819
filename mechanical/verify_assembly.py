@@ -549,6 +549,37 @@ def run_verification() -> Dict[str, Any]:
     for c in ganged_col["collisions"][:10]:
         print(f"      COLLISION: {c['part_a']} <-> {c['part_b']} = {c['intersection_volume_mm3']} mm^3")
 
+    # Variant 2 All-in-One ESP32-C3 Standalone Layer 1 collision check (with real ESP32-C3 & USB-C solids!)
+    if "layer1_pcb_carrier_aio_esp32" in manifest["printable_parts"]:
+        aio_l1 = trimesh.load(manifest["printable_parts"]["layer1_pcb_carrier_aio_esp32"]["stl"], force="mesh")
+        aio_meshes = {
+            "layer1_pcb_carrier_aio_esp32": aio_l1,
+            "layer2_approach_a_honeycomb_baffle": trimesh.load(manifest["printable_parts"]["layer2_approach_a_honeycomb_baffle"]["stl"], force="mesh"),
+            "ref_pcb": trimesh.load(asm_a["reference_parts"]["ref_pcb"], force="mesh"),
+            "ref_esp32_c3_mini": trimesh.creation.box(
+                extents=[13.2, 16.6, 2.40],
+                transform=trimesh.transformations.translation_matrix([0.0, 8.5, -1.6 - 1.22]),
+            ),
+            "ref_usbc_receptacle": trimesh.creation.box(
+                extents=[8.94, 7.30, 3.26],
+                transform=trimesh.transformations.translation_matrix([0.0, -15.35, -1.6 - 1.65]),
+            ),
+            "ref_tm5020a": trimesh.creation.box(
+                extents=[8.70, 6.00, 1.75],
+                transform=trimesh.transformations.translation_matrix([0.0, -4.5, -1.6 - 0.90]),
+            ),
+        }
+        aio_col = check_pairwise_collisions(aio_meshes, label="variant2_aio_esp32_standalone")
+        collision_results["variant2_aio_esp32"] = aio_col
+        all_collisions_ok &= aio_col["passed"]
+        print(
+            f"  [{'PASS' if aio_col['passed'] else 'FAIL'}] variant2 AIO ESP32: {aio_col['part_count']} parts, "
+            f"{aio_col['total_pairs']} pairs ({aio_col['aabb_overlapping_pairs']} AABB-tested) -> "
+            f"{aio_col['collision_count']} collisions"
+        )
+        for c in aio_col["collisions"]:
+            print(f"      COLLISION: {c['part_a']} <-> {c['part_b']} = {c['intersection_volume_mm3']} mm^3")
+
     overall_pass = bool(all_meshes_ok and wc_res["passed"] and all_collisions_ok and all_optics_ok)
     print(f"\n=== OVERALL MECHANICAL VERIFICATION: {'PASS' if overall_pass else 'FAIL'} ===")
 

@@ -1,6 +1,6 @@
 # IEE 1819-B 现代复刻工程（IEE 10000 系列单平面背投显示管）
 
-基于经典 **IEE 10000 / 1819-B** 单平面背投数字投影管原理的现代化可级联复刻项目。包含 **OpenPE（KiCad 10 + ngspice-47）电路设计与仿真**、**双光学方案 3D 斯涅尔光线追迹验证与激光照排菲林**、**4 层三明治免支撑 3D 打印结构 CAD（STL / STEP）** 以及 **全链路自动化零干涉/光路净空/热电核验（17/17 PASS）**。
+基于经典 **IEE 10000 / 1819-B** 单平面背投数字投影管原理的现代化可级联复刻项目。包含 **嘉立创EDA(专业版) 原生 3 板工程（全立创商城现货 BOM、0 DRC、USB Type-C 90Ω 等长差分对、一键 Gerber/BOM/CPL 贴片包）**、**OpenPE（KiCad 10 + ngspice-47）电路设计与仿真**、**双光学方案 3D 斯涅尔光线追迹验证与激光照排菲林**、**4 层三明治免支撑 3D 打印结构 CAD（STL / STEP）** 以及 **全链路自动化零干涉/光路净空/热电/PCB 独立审计核验**。
 
 ![4 层三明治模块化暗盒爆炸图](mechanical/renders/exploded_4layer_sandwich.png)
 
@@ -11,7 +11,7 @@
 | 子系统 | 锁定方案与关键指标 | 验证结果 |
 | :--- | :--- | :---: |
 | **光学系统（锁定方案 A2）** | `12×` Ø4.0 mm `f = 10.0 mm` 平凸 N-BK7 内缩共面微透镜（`α = 0.7918`，节距 `5.15 mm`）+ `1×` Ø20.0 mm `f = 50.0 mm` 平凸 N-BK7 公共主物镜；全现货标准球面镜 | 12 通道中心重合误差 **`≤ 0.004 mm`**，投影字高统一 **`10.5 mm`**，多色 RMS **`0.09–0.16 mm`**，集成前防重影光栅后邻道重影 **`0.00%`** |
-| **硬件电路（OpenPE）** | 25×38 mm 哑光黑 12 通道驱动背板（`12×` Bridgelux 2835 2700K CRI≥95 LED + `TM5020A` 恒流 SPI 驱动 + 左右 SMD 2.54mm 级联排针）+ 72×32 mm `ESP32-C3` Wi-Fi NTP 主控底板（含 `SN74AHCT125` 3.3V→5V 电平转换） | `ngspice-47` 实测 `I_LED = 35.29 mA`、纹波 `12.47 mV`；150ms 衰减 / 100ms 渐亮钨丝余晖平滑；黑 PETG 封闭盒最恶劣双通道常亮温升 `42.2 °C < 65 °C` |
+| **硬件电路（嘉立创EDA 专业版 + OpenPE 双款式）** | **原生立创EDA 专业版工程 `IEE-1819B-Replica`（含全 3 板，全立创商城实测现货器件，双款式主控均为 16-Pin USB Type-C `C165948` + `USBLC6-2SC6` ESD）**：<br>• **Board 1 `Backplane_Cascade`**（款式 1）：25×38 mm 驱动背板（12× 2835 LED Top 面精确 `6.50 mm` 间距，`TM5020A` + `536 Ω` 恒流 `33 mA` + 左右 1×6 2.54mm 卧贴级联排针）<br>• **Board 2 `Master_ESP32C3_TypeC`**（款式 1 配套）：72×32 mm `ESP32-C3-MINI-1` + `USB Type-C` + `AMS1117-3.3` + `SN74AHCT125` 电平转换底板<br>• **Board 3 `AIO_ESP32C3_TypeC`**（款式 2）：25×38 mm 一体板集成 `ESP32-C3-MINI-1` + `TM5020A`（3.3V 供电配规格书严苛 `910 Ω` 恒流 `19.45 mA ≤ 20 mA`）+ `AP2112K-3.3` + 底部 `USB Type-C` | 3 板独立审计 **100% PASS**（[lceda_verification_report.md](verification/lceda_verification_report.md)）：**0 SCH DRC 错误**、**0 PCB DRC 违规**、**0 飞线**；USB 90Ω 共面差分对实测 `|ΔL_total| = 0.016 mm`（Master）/ `0.004 mm`（AIO）；ESP32-C3 天线净空区全层 0 铜皮/走线；12 颗 LED 坐标误差 `0.0000 mm`；`ngspice-47` 瞬态热电核验通过 |
 | **3D 打印结构（CadQuery）** | 4 层三明治模块化暗盒（单模块外廓 `29.5 × 42.5 × 64.2 mm`，含 0.9mm 12 孔微透镜前压盖实现 **13 颗镜片全免胶机械夹紧**）+ 燕尾互锁键 + 4 位桌面并联主控底座；全套 12 个零件 **100% 免支撑 FDM 打印** | `12/12` STL 水密流形、最小壁厚 `0.90 mm ≥ 0.80 mm`；`manifold3d` 单模块 171 对 + 4 位整机 406 对 **0 处干涉碰撞**；有效光锥 0 遮挡、串光 100% 拦截 |
 
 ---
@@ -24,11 +24,22 @@
 ### 2. 光学 + 机械一体化纵横剖面图
 ![方案 A2 垂直与水平工程剖面图](mechanical/renders/cross_section_approach_a.png)
 
-### 3. OpenPE 双板 PCB 布局与 ngspice-47 钨丝余晖瞬态仿真
-![PCB 正反面与主控底板布局](hardware/fig_pcb_layout.png)
+### 3. 嘉立创EDA(专业版) 原生 3 板工程（`IEE-1819B-Replica`，全 0 DRC / 0 飞线）
+- **Board 1 `Backplane_Cascade`（25×38 mm，款式 1 级联背板）**：
+  ![Backplane_Cascade PCB](hardware/lceda_pro/backplane_cascade/Backplane_Cascade_PCB.png)
+- **Board 2 `Master_ESP32C3_TypeC`（72×32 mm，款式 1 ESP32-C3 + USB Type-C 主控底板，`|ΔL|=0.016 mm`）**：
+  ![Master_ESP32C3_TypeC PCB](hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_PCB.png)
+- **Board 3 `AIO_ESP32C3_TypeC`（25×38 mm，款式 2 一体化 ESP32-C3 + USB Type-C 单模块，`|ΔL|=0.004 mm`）**：
+  ![AIO_ESP32C3_TypeC PCB](hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_PCB.png)
+
+### 4. OpenPE / ngspice-47 钨丝余晖瞬态仿真与参考布局
+- **款式 1（多位级联版：驱动背板 + 独立 ESP32 主控底板）**：
+![款式 1 PCB 正反面与主控底板布局](hardware/fig_pcb_layout.png)
+- **款式 2（低成本单模块独立版：25×38 mm 一体内置 ESP32-C3 + USB-C）**：
+![款式 2 内置 ESP32-C3 一体化单模块背板布局](hardware/fig_pcb_aio_esp32.png)
 ![OpenPE ngspice-47 钨丝灯 150ms/100ms 交叉过渡仿真](hardware/fig_ngspice_pwm_thermal.png)
 
-### 4. 四位并联桌面时钟整机与 ESP32 主控底座
+### 5. 四位并联桌面时钟整机与 ESP32 主控底座
 ![4 位并联桌面时钟与主控底座](mechanical/renders/ganged_4digit_clock.png)
 
 ---
@@ -37,15 +48,26 @@
 
 ```text
 .
-├── docs/                              # 原版 IEE 1819-B 与 OpenPE 调研及共享基准规格
+├── docs/                              # 原版 IEE 1819-B 与 OpenPE 调研、共享基准规格及官方手册 PCB 设计规范
 │   ├── research.md
-│   └── master_spec.json
-├── hardware/                          # OpenPE 原生 KiCad 10 电路、BOM/CPL 与 ngspice-47 仿真
-│   ├── generate_openpe_circuits.py
+│   ├── master_spec.json
+│   └── pcb_design_guidelines.md       # ESP32-C3 / TM5020A / USB-C / AP2112K / SN74AHCT125 权威数据手册设计规范
+├── hardware/                          # 嘉立创EDA(专业版) 完整生产包 + OpenPE KiCad 10 电路与 ngspice-47 仿真
+│   ├── lceda_bom_verified.json        # 全立创商城实测核验器件库（LCSC 编号 + 原厂型号 + 封装）
+│   ├── lceda_pro/                     # 【推荐打样】嘉立创EDA(专业版) 原生 3 板工程导出包（Gerber/BOM/CPL/Netlist/PNG/脚本）
+│   │   ├── project_meta.json          # 工程与 3 板 UUID 元数据（IEE-1819B-Replica）
+│   │   ├── backplane_cascade/         # Board 1: 25×38mm 可级联驱动背板（Gerber ZIP + BOM + CPL + Netlist + SCH/PCB PNG）
+│   │   ├── master_esp32c3_typec/      # Board 2: 72×32mm ESP32-C3 + USB-C 主控底板（含 90Ω 等长差分对）
+│   │   ├── aio_esp32c3_typec/         # Board 3: 25×38mm 内置 ESP32-C3 + USB-C 一体化单模块背板
+│   │   └── scripts/                   # LCEDA Pro CLI 可复现全自动构建脚本
+│   ├── generate_openpe_circuits.py    # OpenPE 款式 1（多位级联版）生成与仿真脚本
+│   ├── generate_openpe_aio_esp32.py   # OpenPE 款式 2（单模块内置 ESP32 独立版）生成与仿真脚本
 │   ├── circuit_design_report.md
 │   ├── pcb_mechanical_interface.json
-│   ├── openpe_backplane/              # 25×38mm 单模块驱动背板 (.kicad_pro/.kicad_sch/.kicad_pcb + JLCPCB BOM/CPL)
-│   ├── openpe_master/                 # 72×32mm ESP32-C3 Wi-Fi NTP 主控底板
+│   ├── pcb_aio_mechanical_interface.json
+│   ├── openpe_backplane/              # KiCad 10 参考工程：25×38mm 可级联驱动背板
+│   ├── openpe_master/                 # KiCad 10 参考工程：72×32mm ESP32-C3 主控底板
+│   ├── openpe_aio_esp32/              # KiCad 10 参考工程：25×38mm 一体化单模块背板
 │   └── sim/                           # ngspice-47 仿真网表与实测数据
 ├── optics/                            # 双光学方案 3D 斯涅尔光追建模与对比
 │   ├── optical_comparison_report.md   # 方案 A2 vs 方案 B2 综合对比报告
@@ -58,18 +80,25 @@
 │   ├── stl/                           # 可直接切片打印的 11 个 watertight STL
 │   ├── step/                          # 工业级 B-Rep STEP 源文件
 │   └── renders/                       # 装配图、爆炸图、剖面图、4 位时钟图
-└── verification/                      # 跨子系统端到端自动核验
+└── verification/                      # 跨子系统端到端自动核验 & 嘉立创EDA 专业版 3 板独立审计
     ├── run_e2e_verification.py
-    └── final_verification_report.md
+    ├── final_verification_report.md
+    ├── verify_lceda_boards.js
+    └── lceda_verification_report.md
 ```
 
 ---
 
 ## 复刻物料与 3D 打印制造指南
 
-### 1. 电子物料（立创商城 / JLCPCB SMT）
-- **单模块驱动背板**（约 `$0.85` / 位）：详见 [hardware/openpe_backplane/BOM_JLCPCB.csv](hardware/openpe_backplane/BOM_JLCPCB.csv)，打样时务必选择 **哑光黑阻焊**。
-- **ESP32-C3 主控底板**（约 `$2.55`）：详见 [hardware/openpe_master/BOM_JLCPCB.csv](hardware/openpe_master/BOM_JLCPCB.csv)。
+### 1. 电子物料（嘉立创打样 / 立创商城 SMT，推荐直接使用 `hardware/lceda_pro/` 生产包）
+所有 3 块 PCB 均已在 **嘉立创EDA(专业版)** 中采用立创商城实测核验器件完成原理图绘制、PCB 布局布线、90Ω USB 差分对等长及 0 DRC 违规验证，直接上传对应目录的 `*_Gerber.zip`、`*_PCB_BOM.csv` 与 `*_CPL.csv` 即可打样贴片（**务必选哑光黑阻焊**）：
+- **款式 1（适合做 4 位/6 位桌面时钟）**：
+  - 单模块驱动背板（`Backplane_Cascade`）：[Gerber](hardware/lceda_pro/backplane_cascade/Backplane_Cascade_Gerber.zip) / [BOM](hardware/lceda_pro/backplane_cascade/Backplane_Cascade_PCB_BOM.csv) / [CPL](hardware/lceda_pro/backplane_cascade/Backplane_Cascade_CPL.csv)
+  - ESP32-C3 + USB Type-C 主控底板（`Master_ESP32C3_TypeC`）：[Gerber](hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_Gerber.zip) / [BOM](hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_PCB_BOM.csv) / [CPL](hardware/lceda_pro/master_esp32c3_typec/Master_ESP32C3_TypeC_CPL.csv)
+- **款式 2（预算优先，只做一个独立展示/状态模块）**：
+  - 内置 ESP32-C3 + USB Type-C 一体化背板（`AIO_ESP32C3_TypeC`，免主板、免级联排针）：[Gerber](hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_Gerber.zip) / [BOM](hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_PCB_BOM.csv) / [CPL](hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_CPL.csv)
+  - 3D 打印时只需把 Layer 1 背盖换成 [mechanical/stl/layer1_pcb_carrier_aio_esp32.stl](mechanical/stl/layer1_pcb_carrier_aio_esp32.stl)（底部带 USB-C 穿线口及 RST/BOOT 针孔），**Layer 2、3、4 全部零件 100% 通用！**
 
 ### 2. 光学物料（单模块，方案 A2，全免胶装配）
 - **微透镜**：12× `Ø4.0 mm`、`f = 10.0 mm` 平凸（或双凸）N-BK7/K9 球面镜（若为平凸，装配时**平面朝向菲林、凸面朝向主物镜**）

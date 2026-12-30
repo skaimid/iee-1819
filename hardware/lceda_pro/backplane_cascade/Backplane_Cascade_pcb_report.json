@@ -1,0 +1,6120 @@
+{
+  "boardName": "Backplane_Cascade",
+  "importChangesOk": true,
+  "outlineId": "79644df54f1811f9",
+  "placedCount": 19,
+  "placementReport": [
+    {
+      "ref": "D1",
+      "layer": 1,
+      "xMm": -6.5,
+      "yMm": 9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "D2",
+      "layer": 1,
+      "xMm": 0,
+      "yMm": 9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "D3",
+      "layer": 1,
+      "xMm": 6.5,
+      "yMm": 9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "D4",
+      "layer": 1,
+      "xMm": -6.5,
+      "yMm": 3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D5",
+      "layer": 1,
+      "xMm": 0,
+      "yMm": 3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D6",
+      "layer": 1,
+      "xMm": 6.5,
+      "yMm": 3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D7",
+      "layer": 1,
+      "xMm": -6.5,
+      "yMm": -3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D8",
+      "layer": 1,
+      "xMm": 0,
+      "yMm": -3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D9",
+      "layer": 1,
+      "xMm": 6.5,
+      "yMm": -3.25,
+      "rotation": 0
+    },
+    {
+      "ref": "D10",
+      "layer": 1,
+      "xMm": -6.5,
+      "yMm": -9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "D11",
+      "layer": 1,
+      "xMm": 0,
+      "yMm": -9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "D12",
+      "layer": 1,
+      "xMm": 6.5,
+      "yMm": -9.75,
+      "rotation": 0
+    },
+    {
+      "ref": "U1",
+      "layer": 2,
+      "xMm": 2,
+      "yMm": 0,
+      "rotation": 90
+    },
+    {
+      "ref": "R1",
+      "layer": 2,
+      "xMm": 2,
+      "yMm": -7.5,
+      "rotation": 180
+    },
+    {
+      "ref": "C2",
+      "layer": 2,
+      "xMm": 2,
+      "yMm": -10.5,
+      "rotation": 0
+    },
+    {
+      "ref": "C1",
+      "layer": 2,
+      "xMm": 2,
+      "yMm": -14.2,
+      "rotation": 0
+    },
+    {
+      "ref": "R2",
+      "layer": 2,
+      "xMm": 2,
+      "yMm": 8.5,
+      "rotation": 0
+    },
+    {
+      "ref": "J1",
+      "layer": 2,
+      "xMm": -5.6,
+      "yMm": 0,
+      "rotation": 90
+    },
+    {
+      "ref": "J2",
+      "layer": 2,
+      "xMm": 10.2,
+      "yMm": 0,
+      "rotation": 270
+    }
+  ],
+  "holeCount": 4,
+  "keepoutCount": 0,
+  "diffPairResults": [],
+  "routeResult": {
+    "jobId": "autoroute-1",
+    "status": {
+      "jobId": "autoroute-1",
+      "state": "completed",
+      "progress": 100
+    },
+    "logSnap": {
+      "logs": [
+        {
+          "at": 1798595711809,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Starting loading JSON data of  ......"
+        },
+        {
+          "at": 1798595711818,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: BUS_filter: valid_nets=15, [LED_K11, LED_K9, LED_K3, LED_K6, LED_K5, DATA_OUT, LED_K8, LED_K7, LED_K2, LED_K0, REXT, LED_K1, LED_K10, LED_K4, DATA_IN]"
+        },
+        {
+          "at": 1798595711819,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Load JSON data completed."
+        },
+        {
+          "at": 1798595711820,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Autoroute iteration 1/30 started."
+        },
+        {
+          "at": 1798595711826,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595711826,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595711910,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: Fan-out running time: 0.083005 s."
+        },
+        {
+          "at": 1798595711910,
+          "level": "info",
+          "message": "[2026-12-30 09:55:11] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595712489,
+          "level": "info",
+          "message": "[2026-12-30 09:55:12] [info]: PCB Score: 891.549315"
+        },
+        {
+          "at": 1798595712900,
+          "level": "info",
+          "message": "[2026-12-30 09:55:12] [info]: PCB Score: 924.322792"
+        },
+        {
+          "at": 1798595713180,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 958.916082"
+        },
+        {
+          "at": 1798595713326,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 947.816198"
+        },
+        {
+          "at": 1798595713326,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: Window best score: 958.916082; converged: no"
+        },
+        {
+          "at": 1798595713485,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 970.096822"
+        },
+        {
+          "at": 1798595713610,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 969.860277"
+        },
+        {
+          "at": 1798595713761,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 958.585544"
+        },
+        {
+          "at": 1798595713921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: PCB Score: 958.652141"
+        },
+        {
+          "at": 1798595713921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:13] [info]: Window best score: 970.096822; converged: no"
+        },
+        {
+          "at": 1798595714107,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: PCB Score: 958.826193"
+        },
+        {
+          "at": 1798595714108,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595714175,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: PCB Score: 981.335199"
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Added vars: 26 vars"
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Added traces: 71 traces"
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Total length of all traces: 476.109223"
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Running time: 2.387350 s."
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: End of route."
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Autoroute iteration 1/30 finished, completed: true, time: 2.393635 s."
+        },
+        {
+          "at": 1798595714213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Autoroute iteration 2/30 started."
+        },
+        {
+          "at": 1798595714214,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595714214,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595714266,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: Fan-out running time: 0.051590 s."
+        },
+        {
+          "at": 1798595714266,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595714714,
+          "level": "info",
+          "message": "[2026-12-30 09:55:14] [info]: PCB Score: 784.835647"
+        },
+        {
+          "at": 1798595715031,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: PCB Score: 918.468983"
+        },
+        {
+          "at": 1798595715224,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Added vars: 24 vars"
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Added traces: 75 traces"
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Total length of all traces: 477.013436"
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Running time: 1.010560 s."
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: End of route."
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Autoroute iteration 2/30 finished, completed: true, time: 1.010805 s."
+        },
+        {
+          "at": 1798595715225,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Autoroute iteration 3/30 started."
+        },
+        {
+          "at": 1798595715226,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595715226,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595715277,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: Fan-out running time: 0.051050 s."
+        },
+        {
+          "at": 1798595715277,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595715871,
+          "level": "info",
+          "message": "[2026-12-30 09:55:15] [info]: PCB Score: 672.325046"
+        },
+        {
+          "at": 1798595716481,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 871.922948"
+        },
+        {
+          "at": 1798595716619,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 941.563009"
+        },
+        {
+          "at": 1798595716756,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 963.316371"
+        },
+        {
+          "at": 1798595716756,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: Window best score: 963.316371; converged: no"
+        },
+        {
+          "at": 1798595716788,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 963.743811"
+        },
+        {
+          "at": 1798595716885,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 963.317325"
+        },
+        {
+          "at": 1798595716917,
+          "level": "info",
+          "message": "[2026-12-30 09:55:16] [info]: PCB Score: 963.777501"
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Added vars: 26 vars"
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Added traces: 79 traces"
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Total length of all traces: 497.458984"
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Running time: 1.823745 s."
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: End of route."
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Autoroute iteration 3/30 finished, completed: true, time: 1.823860 s."
+        },
+        {
+          "at": 1798595717049,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Autoroute iteration 4/30 started."
+        },
+        {
+          "at": 1798595717050,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595717050,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595717102,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: Fan-out running time: 0.051385 s."
+        },
+        {
+          "at": 1798595717102,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595717650,
+          "level": "info",
+          "message": "[2026-12-30 09:55:17] [info]: PCB Score: 695.622570"
+        },
+        {
+          "at": 1798595718126,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: PCB Score: 849.109874"
+        },
+        {
+          "at": 1798595718415,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: PCB Score: 939.256082"
+        },
+        {
+          "at": 1798595718578,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: PCB Score: 894.112611"
+        },
+        {
+          "at": 1798595718578,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: Window best score: 939.256082; converged: no"
+        },
+        {
+          "at": 1798595718738,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: PCB Score: 917.598542"
+        },
+        {
+          "at": 1798595718916,
+          "level": "info",
+          "message": "[2026-12-30 09:55:18] [info]: PCB Score: 849.446295"
+        },
+        {
+          "at": 1798595719193,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: PCB Score: 961.082651"
+        },
+        {
+          "at": 1798595719284,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Added vars: 36 vars"
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Added traces: 87 traces"
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Total length of all traces: 511.428219"
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Running time: 2.234625 s."
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: End of route."
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Autoroute iteration 4/30 finished, completed: true, time: 2.234760 s."
+        },
+        {
+          "at": 1798595719285,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Autoroute iteration 5/30 started."
+        },
+        {
+          "at": 1798595719286,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595719286,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595719337,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: Fan-out running time: 0.051625 s."
+        },
+        {
+          "at": 1798595719337,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595719777,
+          "level": "info",
+          "message": "[2026-12-30 09:55:19] [info]: PCB Score: 741.253194"
+        },
+        {
+          "at": 1798595720242,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: PCB Score: 829.169967"
+        },
+        {
+          "at": 1798595720521,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Added vars: 28 vars"
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Total length of all traces: 537.830588"
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Running time: 1.236045 s."
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: End of route."
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Autoroute iteration 5/30 finished, completed: true, time: 1.236220 s."
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Autoroute iteration 6/30 started."
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595720522,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595720578,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: Fan-out running time: 0.055475 s."
+        },
+        {
+          "at": 1798595720578,
+          "level": "info",
+          "message": "[2026-12-30 09:55:20] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595721087,
+          "level": "info",
+          "message": "[2026-12-30 09:55:21] [info]: PCB Score: 739.711601"
+        },
+        {
+          "at": 1798595721579,
+          "level": "info",
+          "message": "[2026-12-30 09:55:21] [info]: PCB Score: 872.536316"
+        },
+        {
+          "at": 1798595721926,
+          "level": "info",
+          "message": "[2026-12-30 09:55:21] [info]: PCB Score: 918.386642"
+        },
+        {
+          "at": 1798595722096,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: PCB Score: 874.153110"
+        },
+        {
+          "at": 1798595722096,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: Window best score: 918.386642; converged: no"
+        },
+        {
+          "at": 1798595722365,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: PCB Score: 918.505226"
+        },
+        {
+          "at": 1798595722521,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: PCB Score: 918.414869"
+        },
+        {
+          "at": 1798595722699,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: PCB Score: 896.341223"
+        },
+        {
+          "at": 1798595722931,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: PCB Score: 918.372126"
+        },
+        {
+          "at": 1798595722931,
+          "level": "info",
+          "message": "[2026-12-30 09:55:22] [info]: Window best score: 918.505226; converged: no"
+        },
+        {
+          "at": 1798595723114,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: PCB Score: 940.128739"
+        },
+        {
+          "at": 1798595723116,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595723263,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: PCB Score: 940.510188"
+        },
+        {
+          "at": 1798595723375,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: PCB Score: 962.192878"
+        },
+        {
+          "at": 1798595723407,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Added vars: 30 vars"
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Added traces: 77 traces"
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Total length of all traces: 478.018491"
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Running time: 2.885305 s."
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: End of route."
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Autoroute iteration 6/30 finished, completed: true, time: 2.885535 s."
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Autoroute iteration 7/30 started."
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595723408,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595723461,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: Fan-out running time: 0.053025 s."
+        },
+        {
+          "at": 1798595723461,
+          "level": "info",
+          "message": "[2026-12-30 09:55:23] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595724015,
+          "level": "info",
+          "message": "[2026-12-30 09:55:24] [info]: PCB Score: 695.763847"
+        },
+        {
+          "at": 1798595724640,
+          "level": "info",
+          "message": "[2026-12-30 09:55:24] [info]: PCB Score: 761.615541"
+        },
+        {
+          "at": 1798595725118,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: PCB Score: 873.794742"
+        },
+        {
+          "at": 1798595725330,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: PCB Score: 895.881416"
+        },
+        {
+          "at": 1798595725330,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Window best score: 895.881416; converged: no"
+        },
+        {
+          "at": 1798595725479,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: PCB Score: 939.839249"
+        },
+        {
+          "at": 1798595725549,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: PCB Score: 939.524001"
+        },
+        {
+          "at": 1798595725647,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: PCB Score: 940.273363"
+        },
+        {
+          "at": 1798595725748,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Added vars: 33 vars"
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Added traces: 79 traces"
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Total length of all traces: 491.283976"
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Running time: 2.340895 s."
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: End of route."
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Autoroute iteration 7/30 finished, completed: true, time: 2.341060 s."
+        },
+        {
+          "at": 1798595725749,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Autoroute iteration 8/30 started."
+        },
+        {
+          "at": 1798595725750,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595725750,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595725800,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: Fan-out running time: 0.050335 s."
+        },
+        {
+          "at": 1798595725800,
+          "level": "info",
+          "message": "[2026-12-30 09:55:25] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595726300,
+          "level": "info",
+          "message": "[2026-12-30 09:55:26] [info]: PCB Score: 785.346730"
+        },
+        {
+          "at": 1798595726675,
+          "level": "info",
+          "message": "[2026-12-30 09:55:26] [info]: PCB Score: 829.373634"
+        },
+        {
+          "at": 1798595727015,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: PCB Score: 920.089501"
+        },
+        {
+          "at": 1798595727198,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: PCB Score: 942.105640"
+        },
+        {
+          "at": 1798595727198,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Window best score: 942.105640; converged: no"
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Added vars: 23 vars"
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Total length of all traces: 457.312386"
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Running time: 1.521555 s."
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: End of route."
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Autoroute iteration 8/30 finished, completed: true, time: 1.521690 s."
+        },
+        {
+          "at": 1798595727271,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Autoroute iteration 9/30 started."
+        },
+        {
+          "at": 1798595727272,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595727272,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595727323,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: Fan-out running time: 0.050995 s."
+        },
+        {
+          "at": 1798595727323,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595727767,
+          "level": "info",
+          "message": "[2026-12-30 09:55:27] [info]: PCB Score: 740.548689"
+        },
+        {
+          "at": 1798595728143,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 852.196096"
+        },
+        {
+          "at": 1798595728464,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.948299"
+        },
+        {
+          "at": 1798595728623,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.718062"
+        },
+        {
+          "at": 1798595728623,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Window best score: 962.948299; converged: no"
+        },
+        {
+          "at": 1798595728665,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.692578"
+        },
+        {
+          "at": 1798595728702,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.701002"
+        },
+        {
+          "at": 1798595728750,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.692261"
+        },
+        {
+          "at": 1798595728800,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.700684"
+        },
+        {
+          "at": 1798595728800,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Window best score: 962.701002; converged: yes"
+        },
+        {
+          "at": 1798595728802,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Signal width stage downgraded to 1 at pass 8"
+        },
+        {
+          "at": 1798595728867,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.692811"
+        },
+        {
+          "at": 1798595728891,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: PCB Score: 962.701106"
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Added vars: 27 vars"
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Added traces: 77 traces"
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Total length of all traces: 517.074378"
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Running time: 1.649120 s."
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: End of route."
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Autoroute iteration 9/30 finished, completed: true, time: 1.649245 s."
+        },
+        {
+          "at": 1798595728921,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Autoroute iteration 10/30 started."
+        },
+        {
+          "at": 1798595728922,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595728922,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595728974,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: Fan-out running time: 0.052300 s."
+        },
+        {
+          "at": 1798595728974,
+          "level": "info",
+          "message": "[2026-12-30 09:55:28] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595729459,
+          "level": "info",
+          "message": "[2026-12-30 09:55:29] [info]: PCB Score: 696.288981"
+        },
+        {
+          "at": 1798595730178,
+          "level": "info",
+          "message": "[2026-12-30 09:55:30] [info]: PCB Score: 760.854823"
+        },
+        {
+          "at": 1798595730745,
+          "level": "info",
+          "message": "[2026-12-30 09:55:30] [info]: PCB Score: 830.002023"
+        },
+        {
+          "at": 1798595731170,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 783.338613"
+        },
+        {
+          "at": 1798595731170,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: Window best score: 830.002023; converged: no"
+        },
+        {
+          "at": 1798595731318,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 918.959259"
+        },
+        {
+          "at": 1798595731559,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 962.264443"
+        },
+        {
+          "at": 1798595731609,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 940.487231"
+        },
+        {
+          "at": 1798595731790,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 939.550291"
+        },
+        {
+          "at": 1798595731790,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: Window best score: 962.264443; converged: no"
+        },
+        {
+          "at": 1798595731936,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: PCB Score: 939.774188"
+        },
+        {
+          "at": 1798595731938,
+          "level": "info",
+          "message": "[2026-12-30 09:55:31] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595732154,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: PCB Score: 940.041015"
+        },
+        {
+          "at": 1798595732315,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: PCB Score: 940.622246"
+        },
+        {
+          "at": 1798595732523,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Added vars: 29 vars"
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Added traces: 78 traces"
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Total length of all traces: 517.002287"
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Running time: 3.602430 s."
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: End of route."
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Autoroute iteration 10/30 finished, completed: true, time: 3.602560 s."
+        },
+        {
+          "at": 1798595732524,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Autoroute iteration 11/30 started."
+        },
+        {
+          "at": 1798595732525,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595732525,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595732576,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: Fan-out running time: 0.050520 s."
+        },
+        {
+          "at": 1798595732576,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595732992,
+          "level": "info",
+          "message": "[2026-12-30 09:55:32] [info]: PCB Score: 718.246769"
+        },
+        {
+          "at": 1798595733501,
+          "level": "info",
+          "message": "[2026-12-30 09:55:33] [info]: PCB Score: 784.570430"
+        },
+        {
+          "at": 1798595734004,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: PCB Score: 897.793772"
+        },
+        {
+          "at": 1798595734213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: PCB Score: 875.156938"
+        },
+        {
+          "at": 1798595734213,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: Window best score: 897.793772; converged: no"
+        },
+        {
+          "at": 1798595734422,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: PCB Score: 897.850495"
+        },
+        {
+          "at": 1798595734775,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: PCB Score: 874.440033"
+        },
+        {
+          "at": 1798595734981,
+          "level": "info",
+          "message": "[2026-12-30 09:55:34] [info]: PCB Score: 940.796128"
+        },
+        {
+          "at": 1798595735130,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: PCB Score: 940.493415"
+        },
+        {
+          "at": 1798595735130,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Window best score: 940.796128; converged: no"
+        },
+        {
+          "at": 1798595735316,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: PCB Score: 962.113231"
+        },
+        {
+          "at": 1798595735318,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595735344,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Added vars: 31 vars"
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Added traces: 83 traces"
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Total length of all traces: 486.319114"
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Running time: 2.819710 s."
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: End of route."
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Autoroute iteration 11/30 finished, completed: true, time: 2.819905 s."
+        },
+        {
+          "at": 1798595735345,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Autoroute iteration 12/30 started."
+        },
+        {
+          "at": 1798595735346,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595735346,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595735395,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: Fan-out running time: 0.049475 s."
+        },
+        {
+          "at": 1798595735395,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595735949,
+          "level": "info",
+          "message": "[2026-12-30 09:55:35] [info]: PCB Score: 740.540661"
+        },
+        {
+          "at": 1798595736360,
+          "level": "info",
+          "message": "[2026-12-30 09:55:36] [info]: PCB Score: 807.452586"
+        },
+        {
+          "at": 1798595736774,
+          "level": "info",
+          "message": "[2026-12-30 09:55:36] [info]: PCB Score: 808.570442"
+        },
+        {
+          "at": 1798595737118,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 874.741699"
+        },
+        {
+          "at": 1798595737118,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: Window best score: 874.741699; converged: no"
+        },
+        {
+          "at": 1798595737403,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 918.429726"
+        },
+        {
+          "at": 1798595737576,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 918.238911"
+        },
+        {
+          "at": 1798595737676,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 940.074438"
+        },
+        {
+          "at": 1798595737837,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 894.701121"
+        },
+        {
+          "at": 1798595737837,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: Window best score: 940.074438; converged: no"
+        },
+        {
+          "at": 1798595737984,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: PCB Score: 960.922595"
+        },
+        {
+          "at": 1798595737987,
+          "level": "info",
+          "message": "[2026-12-30 09:55:37] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595738017,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Routabitity: 95.238098%"
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Added vars: 31 vars"
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Added traces: 84 traces"
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Total length of all traces: 496.688647"
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Running time: 2.672450 s."
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: End of route."
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Autoroute iteration 12/30 finished, completed: true, time: 2.672590 s."
+        },
+        {
+          "at": 1798595738018,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Autoroute iteration 13/30 started."
+        },
+        {
+          "at": 1798595738019,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595738019,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595738070,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: Fan-out running time: 0.051190 s."
+        },
+        {
+          "at": 1798595738070,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595738588,
+          "level": "info",
+          "message": "[2026-12-30 09:55:38] [info]: PCB Score: 762.561768"
+        },
+        {
+          "at": 1798595739003,
+          "level": "info",
+          "message": "[2026-12-30 09:55:39] [info]: PCB Score: 895.054465"
+        },
+        {
+          "at": 1798595739440,
+          "level": "info",
+          "message": "[2026-12-30 09:55:39] [info]: PCB Score: 851.857503"
+        },
+        {
+          "at": 1798595739635,
+          "level": "info",
+          "message": "[2026-12-30 09:55:39] [info]: PCB Score: 852.851506"
+        },
+        {
+          "at": 1798595739635,
+          "level": "info",
+          "message": "[2026-12-30 09:55:39] [info]: Window best score: 895.054465; converged: no"
+        },
+        {
+          "at": 1798595739886,
+          "level": "info",
+          "message": "[2026-12-30 09:55:39] [info]: PCB Score: 918.620406"
+        },
+        {
+          "at": 1798595740067,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: PCB Score: 918.519940"
+        },
+        {
+          "at": 1798595740289,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: PCB Score: 918.583793"
+        },
+        {
+          "at": 1798595740483,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: PCB Score: 918.578510"
+        },
+        {
+          "at": 1798595740483,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Window best score: 918.620406; converged: yes"
+        },
+        {
+          "at": 1798595740485,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Signal width stage downgraded to 1 at pass 8"
+        },
+        {
+          "at": 1798595740645,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: PCB Score: 896.580669"
+        },
+        {
+          "at": 1798595740876,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595740876,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Added vars: 29 vars"
+        },
+        {
+          "at": 1798595740876,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Added traces: 80 traces"
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Total length of all traces: 444.538580"
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Running time: 2.857535 s."
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: End of route."
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Autoroute iteration 13/30 finished, completed: true, time: 2.857830 s."
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Autoroute iteration 14/30 started."
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595740877,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595740927,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: Fan-out running time: 0.049605 s."
+        },
+        {
+          "at": 1798595740927,
+          "level": "info",
+          "message": "[2026-12-30 09:55:40] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595741409,
+          "level": "info",
+          "message": "[2026-12-30 09:55:41] [info]: PCB Score: 806.893016"
+        },
+        {
+          "at": 1798595741974,
+          "level": "info",
+          "message": "[2026-12-30 09:55:41] [info]: PCB Score: 827.131314"
+        },
+        {
+          "at": 1798595742169,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: PCB Score: 919.118965"
+        },
+        {
+          "at": 1798595742421,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: PCB Score: 940.644275"
+        },
+        {
+          "at": 1798595742421,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Window best score: 940.644275; converged: no"
+        },
+        {
+          "at": 1798595742483,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: PCB Score: 963.448776"
+        },
+        {
+          "at": 1798595742579,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Added vars: 26 vars"
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Total length of all traces: 464.950443"
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Running time: 1.703410 s."
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: End of route."
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Autoroute iteration 14/30 finished, completed: true, time: 1.703550 s."
+        },
+        {
+          "at": 1798595742581,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Autoroute iteration 15/30 started."
+        },
+        {
+          "at": 1798595742582,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595742582,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595742633,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: Fan-out running time: 0.050890 s."
+        },
+        {
+          "at": 1798595742633,
+          "level": "info",
+          "message": "[2026-12-30 09:55:42] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595743147,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: PCB Score: 784.677560"
+        },
+        {
+          "at": 1798595743535,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: PCB Score: 895.194012"
+        },
+        {
+          "at": 1798595743613,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: PCB Score: 941.892839"
+        },
+        {
+          "at": 1798595743777,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: PCB Score: 919.699264"
+        },
+        {
+          "at": 1798595743777,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: Window best score: 941.892839; converged: no"
+        },
+        {
+          "at": 1798595743941,
+          "level": "info",
+          "message": "[2026-12-30 09:55:43] [info]: PCB Score: 941.567341"
+        },
+        {
+          "at": 1798595744133,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: PCB Score: 918.241547"
+        },
+        {
+          "at": 1798595744254,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: PCB Score: 963.103699"
+        },
+        {
+          "at": 1798595744337,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Added vars: 31 vars"
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Added traces: 83 traces"
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Total length of all traces: 473.901081"
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Running time: 1.756570 s."
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: End of route."
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Autoroute iteration 15/30 finished, completed: true, time: 1.756780 s."
+        },
+        {
+          "at": 1798595744338,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Autoroute iteration 16/30 started."
+        },
+        {
+          "at": 1798595744339,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595744339,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595744390,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: Fan-out running time: 0.051350 s."
+        },
+        {
+          "at": 1798595744390,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595744941,
+          "level": "info",
+          "message": "[2026-12-30 09:55:44] [info]: PCB Score: 717.534534"
+        },
+        {
+          "at": 1798595750450,
+          "level": "info",
+          "message": "[2026-12-30 09:55:50] [info]: PCB Score: 848.469285"
+        },
+        {
+          "at": 1798595752899,
+          "level": "info",
+          "message": "[2026-12-30 09:55:52] [info]: PCB Score: 851.335177"
+        },
+        {
+          "at": 1798595753081,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 850.810197"
+        },
+        {
+          "at": 1798595753081,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Window best score: 851.335177; converged: no"
+        },
+        {
+          "at": 1798595753321,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 917.987071"
+        },
+        {
+          "at": 1798595753419,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 963.054443"
+        },
+        {
+          "at": 1798595753533,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 940.773272"
+        },
+        {
+          "at": 1798595753608,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 941.498834"
+        },
+        {
+          "at": 1798595753608,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Window best score: 963.054443; converged: no"
+        },
+        {
+          "at": 1798595753778,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 941.830621"
+        },
+        {
+          "at": 1798595753780,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595753883,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: PCB Score: 963.883110"
+        },
+        {
+          "at": 1798595753927,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Added vars: 23 vars"
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Total length of all traces: 475.664487"
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Running time: 9.588710 s."
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: End of route."
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Autoroute iteration 16/30 finished, completed: true, time: 9.588850 s."
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Autoroute iteration 17/30 started."
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595753928,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595753979,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: Fan-out running time: 0.049980 s."
+        },
+        {
+          "at": 1798595753979,
+          "level": "info",
+          "message": "[2026-12-30 09:55:53] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595754451,
+          "level": "info",
+          "message": "[2026-12-30 09:55:54] [info]: PCB Score: 808.220439"
+        },
+        {
+          "at": 1798595754800,
+          "level": "info",
+          "message": "[2026-12-30 09:55:54] [info]: PCB Score: 918.531795"
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Added vars: 31 vars"
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Added traces: 78 traces"
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Total length of all traces: 480.535644"
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Running time: 1.107780 s."
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: End of route."
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Autoroute iteration 17/30 finished, completed: true, time: 1.107975 s."
+        },
+        {
+          "at": 1798595755036,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Autoroute iteration 18/30 started."
+        },
+        {
+          "at": 1798595755037,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595755037,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595755088,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: Fan-out running time: 0.050590 s."
+        },
+        {
+          "at": 1798595755088,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595755739,
+          "level": "info",
+          "message": "[2026-12-30 09:55:55] [info]: PCB Score: 694.544911"
+        },
+        {
+          "at": 1798595756406,
+          "level": "info",
+          "message": "[2026-12-30 09:55:56] [info]: PCB Score: 892.817914"
+        },
+        {
+          "at": 1798595756639,
+          "level": "info",
+          "message": "[2026-12-30 09:55:56] [info]: PCB Score: 917.284849"
+        },
+        {
+          "at": 1798595756757,
+          "level": "info",
+          "message": "[2026-12-30 09:55:56] [info]: PCB Score: 896.036771"
+        },
+        {
+          "at": 1798595756757,
+          "level": "info",
+          "message": "[2026-12-30 09:55:56] [info]: Window best score: 917.284849; converged: no"
+        },
+        {
+          "at": 1798595757052,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 940.416831"
+        },
+        {
+          "at": 1798595757148,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 963.007669"
+        },
+        {
+          "at": 1798595757186,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 963.021039"
+        },
+        {
+          "at": 1798595757281,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 917.484642"
+        },
+        {
+          "at": 1798595757281,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Window best score: 963.021039; converged: no"
+        },
+        {
+          "at": 1798595757331,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 962.959445"
+        },
+        {
+          "at": 1798595757332,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595757420,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 962.554967"
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Added vars: 29 vars"
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Added traces: 79 traces"
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Total length of all traces: 462.600677"
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Running time: 2.409530 s."
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: End of route."
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Autoroute iteration 18/30 finished, completed: true, time: 2.409675 s."
+        },
+        {
+          "at": 1798595757446,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Autoroute iteration 19/30 started."
+        },
+        {
+          "at": 1798595757447,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595757447,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595757500,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: Fan-out running time: 0.052980 s."
+        },
+        {
+          "at": 1798595757500,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595757987,
+          "level": "info",
+          "message": "[2026-12-30 09:55:57] [info]: PCB Score: 762.308410"
+        },
+        {
+          "at": 1798595758489,
+          "level": "info",
+          "message": "[2026-12-30 09:55:58] [info]: PCB Score: 872.495117"
+        },
+        {
+          "at": 1798595758761,
+          "level": "info",
+          "message": "[2026-12-30 09:55:58] [info]: PCB Score: 874.159507"
+        },
+        {
+          "at": 1798595759008,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 807.803668"
+        },
+        {
+          "at": 1798595759008,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: Window best score: 874.159507; converged: no"
+        },
+        {
+          "at": 1798595759364,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 851.350332"
+        },
+        {
+          "at": 1798595759560,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 918.721990"
+        },
+        {
+          "at": 1798595759765,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 917.571806"
+        },
+        {
+          "at": 1798595759867,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 962.607339"
+        },
+        {
+          "at": 1798595759867,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: Window best score: 962.607339; converged: no"
+        },
+        {
+          "at": 1798595759982,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: PCB Score: 961.956907"
+        },
+        {
+          "at": 1798595759984,
+          "level": "info",
+          "message": "[2026-12-30 09:55:59] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595760020,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.578104"
+        },
+        {
+          "at": 1798595760135,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.092646"
+        },
+        {
+          "at": 1798595760178,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.607332"
+        },
+        {
+          "at": 1798595760290,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.034778"
+        },
+        {
+          "at": 1798595760290,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Window best score: 962.607332; converged: yes"
+        },
+        {
+          "at": 1798595760292,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Signal width stage downgraded to 2 at pass 13"
+        },
+        {
+          "at": 1798595760329,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.635398"
+        },
+        {
+          "at": 1798595760430,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.004498"
+        },
+        {
+          "at": 1798595760531,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.492076"
+        },
+        {
+          "at": 1798595760648,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: PCB Score: 962.005530"
+        },
+        {
+          "at": 1798595760648,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Window best score: 962.635398; converged: yes"
+        },
+        {
+          "at": 1798595760652,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Signal width restored on give-up: restored traces=51, stage=2"
+        },
+        {
+          "at": 1798595760661,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Routabitity: 95.238098%"
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Added vars: 30 vars"
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Total length of all traces: 450.161392"
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Running time: 3.214895 s."
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: End of route."
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Autoroute iteration 19/30 finished, completed: false, time: 3.215030 s."
+        },
+        {
+          "at": 1798595760662,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Autoroute iteration 20/30 started."
+        },
+        {
+          "at": 1798595760663,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595760663,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595760713,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: Fan-out running time: 0.050405 s."
+        },
+        {
+          "at": 1798595760713,
+          "level": "info",
+          "message": "[2026-12-30 09:56:00] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595761280,
+          "level": "info",
+          "message": "[2026-12-30 09:56:01] [info]: PCB Score: 695.536219"
+        },
+        {
+          "at": 1798595761937,
+          "level": "info",
+          "message": "[2026-12-30 09:56:01] [info]: PCB Score: 760.353773"
+        },
+        {
+          "at": 1798595762461,
+          "level": "info",
+          "message": "[2026-12-30 09:56:02] [info]: PCB Score: 896.451856"
+        },
+        {
+          "at": 1798595762666,
+          "level": "info",
+          "message": "[2026-12-30 09:56:02] [info]: PCB Score: 918.228162"
+        },
+        {
+          "at": 1798595762666,
+          "level": "info",
+          "message": "[2026-12-30 09:56:02] [info]: Window best score: 918.228162; converged: no"
+        },
+        {
+          "at": 1798595762811,
+          "level": "info",
+          "message": "[2026-12-30 09:56:02] [info]: PCB Score: 918.937808"
+        },
+        {
+          "at": 1798595763004,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: PCB Score: 919.021052"
+        },
+        {
+          "at": 1798595763207,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: PCB Score: 962.645660"
+        },
+        {
+          "at": 1798595763316,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Added vars: 27 vars"
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Added traces: 78 traces"
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Total length of all traces: 502.203740"
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Running time: 2.654505 s."
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: End of route."
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Autoroute iteration 20/30 finished, completed: true, time: 2.654650 s."
+        },
+        {
+          "at": 1798595763317,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Autoroute iteration 21/30 started."
+        },
+        {
+          "at": 1798595763318,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595763318,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595763369,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: Fan-out running time: 0.050880 s."
+        },
+        {
+          "at": 1798595763369,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595763828,
+          "level": "info",
+          "message": "[2026-12-30 09:56:03] [info]: PCB Score: 807.224026"
+        },
+        {
+          "at": 1798595764199,
+          "level": "info",
+          "message": "[2026-12-30 09:56:04] [info]: PCB Score: 828.199215"
+        },
+        {
+          "at": 1798595764558,
+          "level": "info",
+          "message": "[2026-12-30 09:56:04] [info]: PCB Score: 875.774044"
+        },
+        {
+          "at": 1798595764887,
+          "level": "info",
+          "message": "[2026-12-30 09:56:04] [info]: PCB Score: 897.645310"
+        },
+        {
+          "at": 1798595764887,
+          "level": "info",
+          "message": "[2026-12-30 09:56:04] [info]: Window best score: 897.645310; converged: no"
+        },
+        {
+          "at": 1798595765106,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 941.744202"
+        },
+        {
+          "at": 1798595765271,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 919.784072"
+        },
+        {
+          "at": 1798595765445,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 941.886497"
+        },
+        {
+          "at": 1798595765611,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 919.869827"
+        },
+        {
+          "at": 1798595765611,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Window best score: 941.886497; converged: no"
+        },
+        {
+          "at": 1798595765791,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 941.801425"
+        },
+        {
+          "at": 1798595765793,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595765888,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: PCB Score: 964.184029"
+        },
+        {
+          "at": 1798595765960,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Added vars: 24 vars"
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Added traces: 74 traces"
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Total length of all traces: 464.672872"
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Running time: 2.642710 s."
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: End of route."
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Autoroute iteration 21/30 finished, completed: true, time: 2.642860 s."
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Autoroute iteration 22/30 started."
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595765961,
+          "level": "info",
+          "message": "[2026-12-30 09:56:05] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595766012,
+          "level": "info",
+          "message": "[2026-12-30 09:56:06] [info]: Fan-out running time: 0.050005 s."
+        },
+        {
+          "at": 1798595766012,
+          "level": "info",
+          "message": "[2026-12-30 09:56:06] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595766668,
+          "level": "info",
+          "message": "[2026-12-30 09:56:06] [info]: PCB Score: 762.046856"
+        },
+        {
+          "at": 1798595767114,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 894.595435"
+        },
+        {
+          "at": 1798595767368,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.565559"
+        },
+        {
+          "at": 1798595767477,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595767477,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: Window best score: 962.680638; converged: no"
+        },
+        {
+          "at": 1798595767591,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595767693,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595767789,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595767884,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595767884,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: Window best score: 962.680638; converged: yes"
+        },
+        {
+          "at": 1798595767886,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: Signal width stage downgraded to 1 at pass 8"
+        },
+        {
+          "at": 1798595767992,
+          "level": "info",
+          "message": "[2026-12-30 09:56:07] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768097,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768200,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768304,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768304,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Window best score: 962.680638; converged: yes"
+        },
+        {
+          "at": 1798595768306,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Signal width stage downgraded to 2 at pass 12"
+        },
+        {
+          "at": 1798595768407,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768506,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768607,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768706,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: PCB Score: 962.680638"
+        },
+        {
+          "at": 1798595768706,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Window best score: 962.680638; converged: yes"
+        },
+        {
+          "at": 1798595768711,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Signal width restored on give-up: restored traces=73, stage=2"
+        },
+        {
+          "at": 1798595768718,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Routabitity: 95.238098%"
+        },
+        {
+          "at": 1798595768719,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Added vars: 27 vars"
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Added traces: 76 traces"
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Total length of all traces: 514.095745"
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Running time: 2.758060 s."
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: End of route."
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Autoroute iteration 22/30 finished, completed: false, time: 2.758185 s."
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Autoroute iteration 23/30 started."
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595768720,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595768772,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: Fan-out running time: 0.051720 s."
+        },
+        {
+          "at": 1798595768772,
+          "level": "info",
+          "message": "[2026-12-30 09:56:08] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595769344,
+          "level": "info",
+          "message": "[2026-12-30 09:56:09] [info]: PCB Score: 718.884000"
+        },
+        {
+          "at": 1798595769787,
+          "level": "info",
+          "message": "[2026-12-30 09:56:09] [info]: PCB Score: 873.213628"
+        },
+        {
+          "at": 1798595770127,
+          "level": "info",
+          "message": "[2026-12-30 09:56:10] [info]: PCB Score: 897.850792"
+        },
+        {
+          "at": 1798595770448,
+          "level": "info",
+          "message": "[2026-12-30 09:56:10] [info]: PCB Score: 896.510891"
+        },
+        {
+          "at": 1798595770449,
+          "level": "info",
+          "message": "[2026-12-30 09:56:10] [info]: Window best score: 897.850792; converged: no"
+        },
+        {
+          "at": 1798595770670,
+          "level": "info",
+          "message": "[2026-12-30 09:56:10] [info]: PCB Score: 896.984784"
+        },
+        {
+          "at": 1798595770955,
+          "level": "info",
+          "message": "[2026-12-30 09:56:10] [info]: PCB Score: 940.384754"
+        },
+        {
+          "at": 1798595771055,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: PCB Score: 919.491046"
+        },
+        {
+          "at": 1798595771312,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: PCB Score: 918.471101"
+        },
+        {
+          "at": 1798595771312,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: Window best score: 940.384754; converged: no"
+        },
+        {
+          "at": 1798595771423,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: PCB Score: 941.741098"
+        },
+        {
+          "at": 1798595771425,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595771665,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: PCB Score: 940.947135"
+        },
+        {
+          "at": 1798595771833,
+          "level": "info",
+          "message": "[2026-12-30 09:56:11] [info]: PCB Score: 874.931500"
+        },
+        {
+          "at": 1798595772029,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: PCB Score: 963.940881"
+        },
+        {
+          "at": 1798595772065,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595772065,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Added vars: 24 vars"
+        },
+        {
+          "at": 1798595772065,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Added traces: 78 traces"
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Total length of all traces: 499.904527"
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Running time: 3.345160 s."
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: End of route."
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Autoroute iteration 23/30 finished, completed: true, time: 3.345315 s."
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Autoroute iteration 24/30 started."
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595772066,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595772117,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: Fan-out running time: 0.050970 s."
+        },
+        {
+          "at": 1798595772117,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595772778,
+          "level": "info",
+          "message": "[2026-12-30 09:56:12] [info]: PCB Score: 717.132763"
+        },
+        {
+          "at": 1798595773153,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: PCB Score: 805.619130"
+        },
+        {
+          "at": 1798595773451,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: PCB Score: 896.159494"
+        },
+        {
+          "at": 1798595773605,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: PCB Score: 918.300086"
+        },
+        {
+          "at": 1798595773605,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Window best score: 918.300086; converged: no"
+        },
+        {
+          "at": 1798595773704,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: PCB Score: 962.506690"
+        },
+        {
+          "at": 1798595773782,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: PCB Score: 962.547393"
+        },
+        {
+          "at": 1798595773843,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Added vars: 29 vars"
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Added traces: 77 traces"
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Total length of all traces: 502.705157"
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Running time: 1.777515 s."
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: End of route."
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Autoroute iteration 24/30 finished, completed: true, time: 1.777675 s."
+        },
+        {
+          "at": 1798595773844,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Autoroute iteration 25/30 started."
+        },
+        {
+          "at": 1798595773845,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595773845,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595773896,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: Fan-out running time: 0.051320 s."
+        },
+        {
+          "at": 1798595773896,
+          "level": "info",
+          "message": "[2026-12-30 09:56:13] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595774348,
+          "level": "info",
+          "message": "[2026-12-30 09:56:14] [info]: PCB Score: 763.882590"
+        },
+        {
+          "at": 1798595774849,
+          "level": "info",
+          "message": "[2026-12-30 09:56:14] [info]: PCB Score: 805.067060"
+        },
+        {
+          "at": 1798595775036,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 941.193620"
+        },
+        {
+          "at": 1798595775238,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 940.239158"
+        },
+        {
+          "at": 1798595775238,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Window best score: 941.193620; converged: no"
+        },
+        {
+          "at": 1798595775320,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 962.569029"
+        },
+        {
+          "at": 1798595775396,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 940.241838"
+        },
+        {
+          "at": 1798595775519,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 961.918861"
+        },
+        {
+          "at": 1798595775585,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 961.864784"
+        },
+        {
+          "at": 1798595775585,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Window best score: 962.569029; converged: no"
+        },
+        {
+          "at": 1798595775637,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: PCB Score: 962.019778"
+        },
+        {
+          "at": 1798595775639,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595775714,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Added vars: 32 vars"
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Added traces: 81 traces"
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Total length of all traces: 514.527498"
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Running time: 1.870125 s."
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: End of route."
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Autoroute iteration 25/30 finished, completed: true, time: 1.870270 s."
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Autoroute iteration 26/30 started."
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595775715,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595775767,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: Fan-out running time: 0.051265 s."
+        },
+        {
+          "at": 1798595775767,
+          "level": "info",
+          "message": "[2026-12-30 09:56:15] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595776266,
+          "level": "info",
+          "message": "[2026-12-30 09:56:16] [info]: PCB Score: 696.051011"
+        },
+        {
+          "at": 1798595776957,
+          "level": "info",
+          "message": "[2026-12-30 09:56:16] [info]: PCB Score: 761.289401"
+        },
+        {
+          "at": 1798595778387,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: PCB Score: 875.240660"
+        },
+        {
+          "at": 1798595778589,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: PCB Score: 941.927984"
+        },
+        {
+          "at": 1798595778589,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Window best score: 941.927984; converged: no"
+        },
+        {
+          "at": 1798595778694,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: PCB Score: 918.397368"
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Added vars: 22 vars"
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Added traces: 74 traces"
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Total length of all traces: 495.974366"
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Running time: 3.027030 s."
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: End of route."
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Autoroute iteration 26/30 finished, completed: true, time: 3.027170 s."
+        },
+        {
+          "at": 1798595778742,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Autoroute iteration 27/30 started."
+        },
+        {
+          "at": 1798595778743,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595778743,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595778795,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: Fan-out running time: 0.052360 s."
+        },
+        {
+          "at": 1798595778795,
+          "level": "info",
+          "message": "[2026-12-30 09:56:18] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595779361,
+          "level": "info",
+          "message": "[2026-12-30 09:56:19] [info]: PCB Score: 673.316177"
+        },
+        {
+          "at": 1798595779819,
+          "level": "info",
+          "message": "[2026-12-30 09:56:19] [info]: PCB Score: 873.104226"
+        },
+        {
+          "at": 1798595780193,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 897.148376"
+        },
+        {
+          "at": 1798595780339,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 941.712741"
+        },
+        {
+          "at": 1798595780339,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Window best score: 941.712741; converged: no"
+        },
+        {
+          "at": 1798595780554,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 919.532898"
+        },
+        {
+          "at": 1798595780692,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 941.629482"
+        },
+        {
+          "at": 1798595780779,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 963.896356"
+        },
+        {
+          "at": 1798595780881,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: PCB Score: 963.515046"
+        },
+        {
+          "at": 1798595780881,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Window best score: 963.896356; converged: no"
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Added vars: 25 vars"
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Added traces: 80 traces"
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Total length of all traces: 478.821033"
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Running time: 2.164355 s."
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: End of route."
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Autoroute iteration 27/30 finished, completed: true, time: 2.164485 s."
+        },
+        {
+          "at": 1798595780907,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Autoroute iteration 28/30 started."
+        },
+        {
+          "at": 1798595780908,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595780908,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595780960,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: Fan-out running time: 0.051565 s."
+        },
+        {
+          "at": 1798595780960,
+          "level": "info",
+          "message": "[2026-12-30 09:56:20] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595781474,
+          "level": "info",
+          "message": "[2026-12-30 09:56:21] [info]: PCB Score: 718.135458"
+        },
+        {
+          "at": 1798595782141,
+          "level": "info",
+          "message": "[2026-12-30 09:56:22] [info]: PCB Score: 827.420990"
+        },
+        {
+          "at": 1798595782626,
+          "level": "info",
+          "message": "[2026-12-30 09:56:22] [info]: PCB Score: 874.917566"
+        },
+        {
+          "at": 1798595782854,
+          "level": "info",
+          "message": "[2026-12-30 09:56:22] [info]: PCB Score: 852.549013"
+        },
+        {
+          "at": 1798595782854,
+          "level": "info",
+          "message": "[2026-12-30 09:56:22] [info]: Window best score: 874.917566; converged: no"
+        },
+        {
+          "at": 1798595783013,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: PCB Score: 941.606617"
+        },
+        {
+          "at": 1798595783165,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: PCB Score: 896.894666"
+        },
+        {
+          "at": 1798595783407,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: PCB Score: 940.578050"
+        },
+        {
+          "at": 1798595783502,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: PCB Score: 918.380873"
+        },
+        {
+          "at": 1798595783502,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Window best score: 941.606617; converged: no"
+        },
+        {
+          "at": 1798595783583,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: PCB Score: 962.985314"
+        },
+        {
+          "at": 1798595783585,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595783648,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Added vars: 27 vars"
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Added traces: 75 traces"
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Total length of all traces: 498.048672"
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Running time: 2.740475 s."
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: End of route."
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Autoroute iteration 28/30 finished, completed: true, time: 2.740660 s."
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Autoroute iteration 29/30 started."
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595783649,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595783701,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: Fan-out running time: 0.051670 s."
+        },
+        {
+          "at": 1798595783701,
+          "level": "info",
+          "message": "[2026-12-30 09:56:23] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595784304,
+          "level": "info",
+          "message": "[2026-12-30 09:56:24] [info]: PCB Score: 739.061356"
+        },
+        {
+          "at": 1798595784987,
+          "level": "info",
+          "message": "[2026-12-30 09:56:24] [info]: PCB Score: 759.089333"
+        },
+        {
+          "at": 1798595785441,
+          "level": "info",
+          "message": "[2026-12-30 09:56:25] [info]: PCB Score: 851.206982"
+        },
+        {
+          "at": 1798595785683,
+          "level": "info",
+          "message": "[2026-12-30 09:56:25] [info]: PCB Score: 917.281438"
+        },
+        {
+          "at": 1798595785683,
+          "level": "info",
+          "message": "[2026-12-30 09:56:25] [info]: Window best score: 917.281438; converged: no"
+        },
+        {
+          "at": 1798595785915,
+          "level": "info",
+          "message": "[2026-12-30 09:56:25] [info]: PCB Score: 895.694419"
+        },
+        {
+          "at": 1798595786105,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: PCB Score: 939.940861"
+        },
+        {
+          "at": 1798595786185,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: PCB Score: 940.321677"
+        },
+        {
+          "at": 1798595786260,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Routabitity: 100.000000%"
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Added vars: 26 vars"
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Added traces: 78 traces"
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Total length of all traces: 498.422783"
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Running time: 2.611535 s."
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: End of route."
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Autoroute iteration 29/30 finished, completed: true, time: 2.611740 s."
+        },
+        {
+          "at": 1798595786261,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Autoroute iteration 30/30 started."
+        },
+        {
+          "at": 1798595786262,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Starting auto-routing..."
+        },
+        {
+          "at": 1798595786262,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Auto fan-out running..."
+        },
+        {
+          "at": 1798595786314,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: Fan-out running time: 0.052410 s."
+        },
+        {
+          "at": 1798595786314,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: End of fan-out."
+        },
+        {
+          "at": 1798595786727,
+          "level": "info",
+          "message": "[2026-12-30 09:56:26] [info]: PCB Score: 718.287109"
+        },
+        {
+          "at": 1798595787271,
+          "level": "info",
+          "message": "[2026-12-30 09:56:27] [info]: PCB Score: 849.910306"
+        },
+        {
+          "at": 1798595787435,
+          "level": "info",
+          "message": "[2026-12-30 09:56:27] [info]: PCB Score: 875.255665"
+        },
+        {
+          "at": 1798595787661,
+          "level": "info",
+          "message": "[2026-12-30 09:56:27] [info]: PCB Score: 852.904502"
+        },
+        {
+          "at": 1798595787661,
+          "level": "info",
+          "message": "[2026-12-30 09:56:27] [info]: Window best score: 875.255665; converged: no"
+        },
+        {
+          "at": 1798595787883,
+          "level": "info",
+          "message": "[2026-12-30 09:56:27] [info]: PCB Score: 873.972158"
+        },
+        {
+          "at": 1798595788184,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 895.913777"
+        },
+        {
+          "at": 1798595788471,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 895.860558"
+        },
+        {
+          "at": 1798595788689,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 940.248461"
+        },
+        {
+          "at": 1798595788689,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: Window best score: 940.248461; converged: no"
+        },
+        {
+          "at": 1798595788779,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 962.664002"
+        },
+        {
+          "at": 1798595788781,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: Signal width stage downgraded to 1 at pass 9"
+        },
+        {
+          "at": 1798595788829,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 940.869016"
+        },
+        {
+          "at": 1798595788992,
+          "level": "info",
+          "message": "[2026-12-30 09:56:28] [info]: PCB Score: 962.738831"
+        },
+        {
+          "at": 1798595789073,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: PCB Score: 962.233160"
+        },
+        {
+          "at": 1798595789211,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: PCB Score: 962.829359"
+        },
+        {
+          "at": 1798595789211,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: Window best score: 962.829359; converged: no"
+        },
+        {
+          "at": 1798595789300,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: PCB Score: 962.726788"
+        },
+        {
+          "at": 1798595789420,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: PCB Score: 940.716735"
+        },
+        {
+          "at": 1798595789518,
+          "level": "info",
+          "message": "[2026-12-30 09:56:29] [info]: PCB Score: 962.530116"
+        }
+      ],
+      "result": {
+        "iterationId": 30,
+        "routabitity": 1,
+        "traces": [
+          {
+            "path": [
+              [
+                54.01307083294175,
+                51.883027983164894
+              ],
+              [
+                54.68286847125103,
+                51.21323034485562
+              ],
+              [
+                54.68286847125103,
+                45.04458967592158
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K11",
+            "id": 352971
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                52.38772571062812
+              ],
+              [
+                54.232018714709895,
+                52.38772571062812
+              ],
+              [
+                54.01307083294175,
+                52.16877782885997
+              ],
+              [
+                54.01307083294175,
+                51.883027983164894
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K11",
+            "id": 352128
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                41.05018783289857
+              ],
+              [
+                45.377329496242076,
+                42.56682101391665
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346623
+          },
+          {
+            "path": [
+              [
+                54.58609452350896,
+                42.316377149156345
+              ],
+              [
+                54.58609452350896,
+                41.168043769256364
+              ],
+              [
+                54.47560458317353,
+                41.05755382892094
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "OE_N",
+            "id": 353660
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                54.292724681928675
+              ],
+              [
+                56.53833746929777,
+                54.292724681928675
+              ],
+              [
+                56.750173354906394,
+                54.08088879632005
+              ],
+              [
+                56.750173354906394,
+                51.39204624829503
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K8",
+            "id": 350827
+          },
+          {
+            "path": [
+              [
+                51.87743998618241,
+                54.050154812916404
+              ],
+              [
+                51.87743998618241,
+                47.55004432297607
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 360919
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                49.21272742512719
+              ],
+              [
+                54.18756873871288,
+                49.21272742512719
+              ],
+              [
+                54.01840483006139,
+                49.04356351647571
+              ],
+              [
+                53.87057690988847,
+                49.04356351647571
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "OE_N",
+            "id": 352966
+          },
+          {
+            "path": [
+              [
+                45.2000375919797,
+                44.450229996875805
+              ],
+              [
+                46.483244899047754,
+                44.450229996875805
+              ],
+              [
+                49.08293349521592,
+                41.85054140070765
+              ],
+              [
+                53.903596892057685,
+                41.85054140070765
+              ],
+              [
+                54.369432640506375,
+                42.316377149156345
+              ],
+              [
+                54.58609452350896,
+                42.316377149156345
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "OE_N",
+            "id": 348969
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                60.5500113029939
+              ],
+              [
+                58.37729647625991,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346646
+          },
+          {
+            "path": [
+              [
+                49.7230131495729,
+                54.050154812916404
+              ],
+              [
+                49.7230131495729,
+                52.64147157360535
+              ],
+              [
+                49.64351119250396,
+                52.56196961653641
+              ],
+              [
+                49.01130553389501,
+                52.56196961653641
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K4",
+            "id": 346958
+          },
+          {
+            "path": [
+              [
+                61.000099059946514,
+                57.15022313887951
+              ],
+              [
+                61.000099059946514,
+                59.06030210743687
+              ],
+              [
+                59.510389864389474,
+                60.5500113029939
+              ]
+            ],
+            "width": 0.5079997256801482,
+            "layer": 2,
+            "net": "+5V",
+            "id": 357037
+          },
+          {
+            "path": [
+              [
+                51.87743998618241,
+                41.05018783289857
+              ],
+              [
+                56.790305333235125,
+                45.96305317995129
+              ],
+              [
+                58.24343854854319,
+                45.96305317995129
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 350586
+          },
+          {
+            "path": [
+              [
+                53.87057690988847,
+                46.76924874460568
+              ],
+              [
+                56.85558329798502,
+                43.78424235650913
+              ],
+              [
+                56.85558329798502,
+                43.16753068953343
+              ],
+              [
+                56.00442975760794,
+                42.316377149156345
+              ],
+              [
+                54.58609452350896,
+                42.316377149156345
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "OE_N",
+            "id": 353707
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                58.440288442244245
+              ],
+              [
+                45.377329496242076,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346715
+          },
+          {
+            "path": [
+              [
+                56.750173354906394,
+                51.39204624829503
+              ],
+              [
+                56.2228696396504,
+                50.864742533039035
+              ],
+              [
+                56.2228696396504,
+                47.55004432297607
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K8",
+            "id": 346674
+          },
+          {
+            "path": [
+              [
+                56.2228696396504,
+                41.05018783289857
+              ],
+              [
+                56.2228696396504,
+                43.50458850752221
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K11",
+            "id": 352104
+          },
+          {
+            "path": [
+              [
+                51.02323844745124,
+                45.21553158361295
+              ],
+              [
+                52.51015364451703,
+                46.70244678067874
+              ],
+              [
+                52.51015364451703,
+                49.68567516973541
+              ],
+              [
+                53.228465256628766,
+                50.40398678184714
+              ],
+              [
+                53.228465256628766,
+                52.659505563867
+              ],
+              [
+                54.22668471759025,
+                53.65772502482849
+              ],
+              [
+                55.385178092003834,
+                53.65772502482849
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K9",
+            "id": 361481
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                47.55004432297607
+              ],
+              [
+                58.37729647625991,
+                49.003177538284135
+              ],
+              [
+                58.65593432579547,
+                49.28181538781969
+              ],
+              [
+                58.65593432579547,
+                52.318383748072776
+              ],
+              [
+                58.37729647625991,
+                52.59702159760834
+              ],
+              [
+                58.37729647625991,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 360944
+          },
+          {
+            "path": [
+              [
+                46.82716071333322,
+                54.24370270840054
+              ],
+              [
+                46.82716071333322,
+                53.20382726993328
+              ],
+              [
+                48.91326158683874,
+                51.11772639642775
+              ],
+              [
+                50.215264883756966,
+                51.11772639642775
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K2",
+            "id": 361510
+          },
+          {
+            "path": [
+              [
+                43.87771430603428,
+                45.15812761461109
+              ],
+              [
+                43.87771430603428,
+                43.910734288203486
+              ],
+              [
+                43.98642624732983,
+                43.80202234690793
+              ],
+              [
+                45.47054744590438,
+                43.80202234690793
+              ],
+              [
+                48.23939995072403,
+                41.033169842088284
+              ],
+              [
+                52.76720150571119,
+                41.033169842088284
+              ],
+              [
+                53.50024510986764,
+                40.300126237931835
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 357408
+          },
+          {
+            "path": [
+              [
+                51.87743998618241,
+                60.5500113029939
+              ],
+              [
+                51.87743998618241,
+                58.54468238587152
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346696
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                49.84772708222738
+              ],
+              [
+                48.0072440760882,
+                49.84772708222738
+              ],
+              [
+                47.053728590986566,
+                50.80124256732902
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K0",
+            "id": 357464
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                58.440288442244245
+              ],
+              [
+                45.377329496242076,
+                60.5500113029939
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346709
+          },
+          {
+            "path": [
+              [
+                43.22290265963257,
+                41.05018783289857
+              ],
+              [
+                44.67603587494063,
+                39.59705461759051
+              ],
+              [
+                46.04407913619727,
+                39.59705461759051
+              ],
+              [
+                46.257185021120094,
+                39.810160502513334
+              ],
+              [
+                46.257185021120094,
+                40.449478157281796
+              ],
+              [
+                51.02323844745124,
+                45.21553158361295
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K9",
+            "id": 352834
+          },
+          {
+            "path": [
+              [
+                43.22290265963257,
+                47.55004432297607
+              ],
+              [
+                43.22290265963257,
+                52.36689772187523
+              ],
+              [
+                43.261002639058574,
+                52.40499770130124
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K6",
+            "id": 355973
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                42.56682101391665
+              ],
+              [
+                45.377329496242076,
+                47.55004432297607
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346732
+          },
+          {
+            "path": [
+              [
+                43.22290265963257,
+                60.5500113029939
+              ],
+              [
+                43.22290265963257,
+                61.958694542304954
+              ],
+              [
+                43.26735263562958,
+                62.003144518301966
+              ],
+              [
+                46.194955054724275,
+                62.003144518301966
+              ],
+              [
+                46.27699701042162,
+                61.92110256260462
+              ],
+              [
+                46.27699701042162,
+                51.57797414789396
+              ],
+              [
+                47.053728590986566,
+                50.80124256732902
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K0",
+            "id": 359561
+          },
+          {
+            "path": [
+              [
+                49.7230131495729,
+                60.5500113029939
+              ],
+              [
+                48.42227985196888,
+                60.5500113029939
+              ],
+              [
+                48.37782987597187,
+                60.50556132699689
+              ],
+              [
+                48.37782987597187,
+                55.049644273192094
+              ],
+              [
+                47.167774529401754,
+                53.839588926621985
+              ],
+              [
+                47.167774529401754,
+                51.60515213321785
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K1",
+            "id": 357585
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                43.017670770457784
+              ],
+              [
+                58.37729647625991,
+                41.05018783289857
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 346744
+          },
+          {
+            "path": [
+              [
+                45.2000375919797,
+                49.53022725367729
+              ],
+              [
+                46.483244899047754,
+                49.53022725367729
+              ],
+              [
+                48.07074404179822,
+                47.94272811092682
+              ],
+              [
+                50.215264883756966,
+                47.94272811092682
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "DATA_IN",
+            "id": 358849
+          },
+          {
+            "path": [
+              [
+                54.47560458317353,
+                41.05755382892094
+              ],
+              [
+                58.52563239615851,
+                41.05755382892094
+              ],
+              [
+                61.000099059946514,
+                43.53202049270894
+              ],
+              [
+                61.000099059946514,
+                44.450229996875805
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "OE_N",
+            "id": 353691
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                52.38772571062812
+              ],
+              [
+                49.06210550646303,
+                52.38772571062812
+              ],
+              [
+                49.01130553389501,
+                52.43852568319613
+              ],
+              [
+                49.01130553389501,
+                52.56196961653641
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K4",
+            "id": 346956
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                54.292724681928675
+              ],
+              [
+                48.96837955707504,
+                54.292724681928675
+              ],
+              [
+                47.770770203784096,
+                53.095115328637725
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K7",
+            "id": 357566
+          },
+          {
+            "path": [
+              [
+                48.66967571837512,
+                49.181485441997864
+              ],
+              [
+                48.161421992832125,
+                48.67323171645488
+              ],
+              [
+                48.161421992832125,
+                46.76874074488
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "SPI_LATCH",
+            "id": 353339
+          },
+          {
+            "path": [
+              [
+                45.2000375919797,
+                54.610224510478766
+              ],
+              [
+                44.006492236494196,
+                54.610224510478766
+              ],
+              [
+                43.91708428477449,
+                54.52081655875906
+              ],
+              [
+                43.91708428477449,
+                52.22846779662739
+              ],
+              [
+                43.45175653605148,
+                51.76314004790438
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 347958
+          },
+          {
+            "path": [
+              [
+                45.2000375919797,
+                46.99022862527654
+              ],
+              [
+                47.93993411243558,
+                46.99022862527654
+              ],
+              [
+                48.161421992832125,
+                46.76874074488
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_LATCH",
+            "id": 353349
+          },
+          {
+            "path": [
+              [
+                61.000099059946514,
+                54.610224510478766
+              ],
+              [
+                60.914755106032246,
+                54.610224510478766
+              ],
+              [
+                55.403974081854,
+                60.121005534657016
+              ],
+              [
+                46.09360910945109,
+                60.121005534657016
+              ],
+              [
+                42.614064988404905,
+                56.64146141361084
+              ],
+              [
+                42.614064988404905,
+                52.21983180129083
+              ],
+              [
+                43.070756741791364,
+                51.76314004790438
+              ],
+              [
+                43.45175653605148,
+                51.76314004790438
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 355983
+          },
+          {
+            "path": [
+              [
+                61.000099059946514,
+                46.99022862527654
+              ],
+              [
+                59.07554209920727,
+                45.065671664537305
+              ],
+              [
+                59.07554209920727,
+                42.818026878265485
+              ],
+              [
+                57.903332732200326,
+                41.64581751125855
+              ],
+              [
+                54.232018714709895,
+                41.64581751125855
+              ],
+              [
+                54.07809479782881,
+                41.49189359437746
+              ],
+              [
+                48.6125257492361,
+                41.49189359437746
+              ],
+              [
+                47.32220644600852,
+                42.782212897605035
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_LATCH",
+            "id": 353623
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                54.050154812916404
+              ],
+              [
+                45.377329496242076,
+                47.55004432297607
+              ]
+            ],
+            "width": 0.5079997256801482,
+            "layer": 1,
+            "net": "+5V",
+            "id": 347883
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                48.57772776802701
+              ],
+              [
+                48.44158384154473,
+                48.57772776802701
+              ],
+              [
+                45.2000375919797,
+                51.819274017592036
+              ],
+              [
+                45.2000375919797,
+                52.07022588207803
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_CLK",
+            "id": 358848
+          },
+          {
+            "path": [
+              [
+                61.000099059946514,
+                52.07022588207803
+              ],
+              [
+                59.164950050926976,
+                52.07022588207803
+              ],
+              [
+                58.41412645637172,
+                51.31940228752277
+              ],
+              [
+                57.97140469544147,
+                51.31940228752277
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_CLK",
+            "id": 360965
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                51.75272605352794
+              ],
+              [
+                52.0364439003203,
+                51.75272605352794
+              ],
+              [
+                52.70370154000117,
+                52.419983693208806
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K3",
+            "id": 361472
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                49.21272742512719
+              ],
+              [
+                56.582787445294784,
+                49.21272742512719
+              ],
+              [
+                57.42251099184407,
+                50.05245097167648
+              ],
+              [
+                57.42251099184407,
+                55.43750206374889
+              ],
+              [
+                53.55993507763506,
+                59.3000779779579
+              ],
+              [
+                53.55358508106406,
+                59.3000779779579
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "OE_N",
+            "id": 347155
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                53.65772502482849
+              ],
+              [
+                51.368424261050905,
+                53.65772502482849
+              ],
+              [
+                51.412874237047916,
+                53.702175000825505
+              ],
+              [
+                51.412874237047916,
+                54.49643257192641
+              ],
+              [
+                50.6661146402981,
+                55.24319216867623
+              ],
+              [
+                44.030622223464,
+                55.24319216867623
+              ],
+              [
+                43.261002639058574,
+                54.473572584270805
+              ],
+              [
+                43.261002639058574,
+                52.40499770130124
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K6",
+            "id": 355972
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                48.57772776802701
+              ],
+              [
+                60.9658090784631,
+                48.57772776802701
+              ],
+              [
+                61.000099059946514,
+                48.61201774951042
+              ],
+              [
+                61.000099059946514,
+                49.53022725367729
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "DATA_OUT",
+            "id": 352865
+          },
+          {
+            "path": [
+              [
+                51.87743998618241,
+                41.05018783289857
+              ],
+              [
+                51.87743998618241,
+                47.55004432297607
+              ]
+            ],
+            "width": 0.3195318274528132,
+            "layer": 1,
+            "net": "+5V",
+            "id": 352836
+          },
+          {
+            "path": [
+              [
+                52.04685789469674,
+                43.30011861793595
+              ],
+              [
+                50.1888488980216,
+                45.15812761461109
+              ],
+              [
+                43.87771430603428,
+                45.15812761461109
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 350960
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                53.022725367728306
+              ],
+              [
+                52.75475551243203,
+                53.022725367728306
+              ],
+              [
+                55.590917980904294,
+                55.85888783620057
+              ],
+              [
+                56.2228696396504,
+                55.85888783620057
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K5",
+            "id": 361291
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                60.5500113029939
+              ],
+              [
+                59.510389864389474,
+                60.5500113029939
+              ]
+            ],
+            "width": 0.5079997256801482,
+            "layer": 1,
+            "net": "+5V",
+            "id": 357028
+          },
+          {
+            "path": [
+              [
+                43.22290265963257,
+                55.87412782797097
+              ],
+              [
+                43.22290265963257,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K3",
+            "id": 361507
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                50.48272673932756
+              ],
+              [
+                48.29019992329204,
+                50.48272673932756
+              ],
+              [
+                47.167774529401754,
+                51.60515213321785
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K1",
+            "id": 359593
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                47.55004432297607
+              ],
+              [
+                58.37729647625991,
+                46.09691110766801
+              ],
+              [
+                58.24343854854319,
+                45.96305317995129
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 351048
+          },
+          {
+            "path": [
+              [
+                55.385178092003834,
+                47.94272811092682
+              ],
+              [
+                54.18756873871288,
+                47.94272811092682
+              ],
+              [
+                53.28231322755086,
+                47.0374725997648
+              ],
+              [
+                53.28231322755086,
+                43.57139047144915
+              ],
+              [
+                53.55358508106406,
+                43.30011861793595
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "REXT",
+            "id": 352948
+          },
+          {
+            "path": [
+              [
+                49.7230131495729,
+                47.55004432297607
+              ],
+              [
+                49.7230131495729,
+                50.525144716421856
+              ],
+              [
+                47.770770203784096,
+                52.47738766221067
+              ],
+              [
+                47.770770203784096,
+                53.095115328637725
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K7",
+            "id": 358422
+          },
+          {
+            "path": [
+              [
+                49.7230131495729,
+                42.541421027632644
+              ],
+              [
+                52.575431609266936,
+                42.541421027632644
+              ],
+              [
+                52.86880145084722,
+                42.83479086921293
+              ],
+              [
+                52.86880145084722,
+                49.64224119318976
+              ],
+              [
+                53.45935113195039,
+                50.23279087429293
+              ],
+              [
+                53.45935113195039,
+                52.302127756851014
+              ],
+              [
+                54.17994874282768,
+                53.022725367728306
+              ],
+              [
+                55.385178092003834,
+                53.022725367728306
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K10",
+            "id": 361484
+          },
+          {
+            "path": [
+              [
+                52.70370154000117,
+                52.419983693208806
+              ],
+              [
+                53.15353529709094,
+                52.86981745029858
+              ],
+              [
+                53.15353529709094,
+                54.34403265422237
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K3",
+            "id": 361490
+          },
+          {
+            "path": [
+              [
+                53.50024510986764,
+                40.300126237931835
+              ],
+              [
+                53.800218947881774,
+                40.00015239991771
+              ],
+              [
+                53.800218947881774,
+                36.60011023594048
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 347863
+          },
+          {
+            "path": [
+              [
+                56.2228696396504,
+                60.5500113029939
+              ],
+              [
+                54.87768636604937,
+                60.5500113029939
+              ],
+              [
+                53.427347149232546,
+                62.00035051981072
+              ],
+              [
+                48.49746381136954,
+                62.00035051981072
+              ],
+              [
+                46.82716071333322,
+                60.330047421774395
+              ],
+              [
+                46.82716071333322,
+                54.24370270840054
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K2",
+            "id": 359591
+          },
+          {
+            "path": [
+              [
+                44.358028046664856,
+                48.46749182755442
+              ],
+              [
+                43.91708428477449,
+                48.908435589444785
+              ],
+              [
+                43.91708428477449,
+                51.29781229918136
+              ],
+              [
+                43.45175653605148,
+                51.76314004790438
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 361521
+          },
+          {
+            "path": [
+              [
+                52.04685789469674,
+                59.3000779779579
+              ],
+              [
+                51.87743998618241,
+                59.130660069443564
+              ],
+              [
+                51.87743998618241,
+                58.54468238587152
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347824
+          },
+          {
+            "path": [
+              [
+                51.800224027879025,
+                40.00015239991771
+              ],
+              [
+                51.800224027879025,
+                36.60011023594048
+              ]
+            ],
+            "width": 0.5079997256801482,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347899
+          },
+          {
+            "path": [
+              [
+                51.87743998618241,
+                58.54468238587152
+              ],
+              [
+                51.87743998618241,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 347832
+          },
+          {
+            "path": [
+              [
+                46.483244899047754,
+                57.33437303943856
+              ],
+              [
+                50.66713063974946,
+                57.33437303943856
+              ],
+              [
+                51.87743998618241,
+                58.54468238587152
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347861
+          },
+          {
+            "path": [
+              [
+                45.2000375919797,
+                57.15022313887951
+              ],
+              [
+                46.393836947328055,
+                57.15022313887951
+              ],
+              [
+                46.483244899047754,
+                57.23963109059922
+              ],
+              [
+                46.483244899047754,
+                57.33437303943856
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347836
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                43.017670770457784
+              ],
+              [
+                55.385178092003834,
+                46.00978915471386
+              ],
+              [
+                55.385178092003834,
+                47.30772845382664
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 353523
+          },
+          {
+            "path": [
+              [
+                52.69760554329301,
+                50.651382648253374
+              ],
+              [
+                52.69760554329301,
+                51.48653419727154
+              ],
+              [
+                53.64604103113785,
+                52.43496968511637
+              ],
+              [
+                56.85583729784786,
+                52.43496968511637
+              ],
+              [
+                57.97140469544147,
+                51.31940228752277
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "SPI_CLK",
+            "id": 361515
+          },
+          {
+            "path": [
+              [
+                45.377329496242076,
+                58.440288442244245
+              ],
+              [
+                46.483244899047754,
+                57.33437303943856
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347850
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                48.57772776802701
+              ],
+              [
+                51.32930828217353,
+                48.57772776802701
+              ],
+              [
+                51.37375825817055,
+                48.62217774402402
+              ],
+              [
+                51.37375825817055,
+                49.327535363130906
+              ],
+              [
+                52.69760554329301,
+                50.651382648253374
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_CLK",
+            "id": 361512
+          },
+          {
+            "path": [
+              [
+                51.800224027879025,
+                40.00015239991771
+              ],
+              [
+                47.943998110241026,
+                40.00015239991771
+              ],
+              [
+                45.377329496242076,
+                42.56682101391665
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347904
+          },
+          {
+            "path": [
+              [
+                52.10019786589316,
+                40.300126237931835
+              ],
+              [
+                51.800224027879025,
+                40.00015239991771
+              ]
+            ],
+            "width": 0.5079997256801482,
+            "layer": 2,
+            "net": "+5V",
+            "id": 347905
+          },
+          {
+            "path": [
+              [
+                58.37729647625991,
+                43.017670770457784
+              ],
+              [
+                58.24343854854319,
+                43.1515286981745
+              ],
+              [
+                58.24343854854319,
+                45.96305317995129
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 1,
+            "net": "+5V",
+            "id": 353552
+          },
+          {
+            "path": [
+              [
+                56.2228696396504,
+                55.85888783620057
+              ],
+              [
+                56.2228696396504,
+                54.050154812916404
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K5",
+            "id": 361294
+          },
+          {
+            "path": [
+              [
+                49.7230131495729,
+                41.05018783289857
+              ],
+              [
+                49.7230131495729,
+                42.541421027632644
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "LED_K10",
+            "id": 352585
+          },
+          {
+            "path": [
+              [
+                56.2228696396504,
+                43.50458850752221
+              ],
+              [
+                54.68286847125103,
+                45.04458967592158
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K11",
+            "id": 353569
+          },
+          {
+            "path": [
+              [
+                53.15353529709094,
+                54.34403265422237
+              ],
+              [
+                51.623440123342334,
+                55.87412782797097
+              ],
+              [
+                43.22290265963257,
+                55.87412782797097
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "LED_K3",
+            "id": 361504
+          },
+          {
+            "path": [
+              [
+                44.358028046664856,
+                48.46749182755442
+              ],
+              [
+                43.87771430603428,
+                47.987178086923834
+              ],
+              [
+                43.87771430603428,
+                45.15812761461109
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 358884
+          },
+          {
+            "path": [
+              [
+                50.215264883756966,
+                49.21272742512719
+              ],
+              [
+                48.700917701504444,
+                49.21272742512719
+              ],
+              [
+                48.66967571837512,
+                49.181485441997864
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 2,
+            "net": "SPI_LATCH",
+            "id": 353327
+          },
+          {
+            "path": [
+              [
+                44.358028046664856,
+                48.46749182755442
+              ],
+              [
+                47.038742599079,
+                48.46749182755442
+              ],
+              [
+                48.1492299994158,
+                47.35700442721761
+              ],
+              [
+                48.96837955707504,
+                47.35700442721761
+              ],
+              [
+                49.017655530466016,
+                47.30772845382664
+              ],
+              [
+                50.215264883756966,
+                47.30772845382664
+              ]
+            ],
+            "width": 0.2539998628400741,
+            "layer": 2,
+            "net": "GND",
+            "id": 358886
+          },
+          {
+            "path": [
+              [
+                48.161421992832125,
+                46.76874074488
+              ],
+              [
+                48.161421992832125,
+                43.621428444428645
+              ],
+              [
+                47.32220644600852,
+                42.782212897605035
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "SPI_LATCH",
+            "id": 353498
+          },
+          {
+            "path": [
+              [
+                53.87057690988847,
+                46.76924874460568
+              ],
+              [
+                53.87057690988847,
+                49.04356351647571
+              ]
+            ],
+            "width": 0.12699993142003704,
+            "layer": 1,
+            "net": "OE_N",
+            "id": 352964
+          }
+        ],
+        "vias": [
+          {
+            "location": [
+              45.377329496242076,
+              42.56682101391665
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "+5V",
+            "id": 346618
+          },
+          {
+            "location": [
+              54.58609452350896,
+              42.316377149156345
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "OE_N",
+            "id": 353652
+          },
+          {
+            "location": [
+              47.32220644600852,
+              42.782212897605035
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "SPI_LATCH",
+            "id": 353504
+          },
+          {
+            "location": [
+              49.01130553389501,
+              52.56196961653641
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K4",
+            "id": 346647
+          },
+          {
+            "location": [
+              56.2228696396504,
+              43.50458850752221
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K11",
+            "id": 352100
+          },
+          {
+            "location": [
+              56.750173354906394,
+              51.39204624829503
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K8",
+            "id": 346664
+          },
+          {
+            "location": [
+              54.68286847125103,
+              45.04458967592158
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K11",
+            "id": 352089
+          },
+          {
+            "location": [
+              51.87743998618241,
+              58.54468238587152
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "+5V",
+            "id": 346691
+          },
+          {
+            "location": [
+              47.053728590986566,
+              50.80124256732902
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K0",
+            "id": 350541
+          },
+          {
+            "location": [
+              45.377329496242076,
+              58.440288442244245
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "+5V",
+            "id": 346705
+          },
+          {
+            "location": [
+              54.01307083294175,
+              51.883027983164894
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K11",
+            "id": 352078
+          },
+          {
+            "location": [
+              49.7230131495729,
+              42.541421027632644
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K10",
+            "id": 352559
+          },
+          {
+            "location": [
+              43.261002639058574,
+              52.40499770130124
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K6",
+            "id": 346725
+          },
+          {
+            "location": [
+              58.37729647625991,
+              43.017670770457784
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "+5V",
+            "id": 346740
+          },
+          {
+            "location": [
+              48.161421992832125,
+              46.76874074488
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "SPI_LATCH",
+            "id": 353345
+          },
+          {
+            "location": [
+              52.70370154000117,
+              52.419983693208806
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K3",
+            "id": 361485
+          },
+          {
+            "location": [
+              54.47560458317353,
+              41.05755382892094
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "OE_N",
+            "id": 353678
+          },
+          {
+            "location": [
+              47.770770203784096,
+              53.095115328637725
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K7",
+            "id": 357215
+          },
+          {
+            "location": [
+              48.66967571837512,
+              49.181485441997864
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "SPI_LATCH",
+            "id": 353333
+          },
+          {
+            "location": [
+              56.2228696396504,
+              55.85888783620057
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K5",
+            "id": 361288
+          },
+          {
+            "location": [
+              43.22290265963257,
+              55.87412782797097
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K3",
+            "id": 361501
+          },
+          {
+            "location": [
+              46.82716071333322,
+              54.24370270840054
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K2",
+            "id": 359562
+          },
+          {
+            "location": [
+              57.97140469544147,
+              51.31940228752277
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "SPI_CLK",
+            "id": 360945
+          },
+          {
+            "location": [
+              47.167774529401754,
+              51.60515213321785
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K1",
+            "id": 357450
+          },
+          {
+            "location": [
+              52.69760554329301,
+              50.651382648253374
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "SPI_CLK",
+            "id": 360903
+          },
+          {
+            "location": [
+              59.510389864389474,
+              60.5500113029939
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "+5V",
+            "id": 357024
+          },
+          {
+            "location": [
+              51.02323844745124,
+              45.21553158361295
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K9",
+            "id": 352801
+          },
+          {
+            "location": [
+              53.15353529709094,
+              54.34403265422237
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "LED_K3",
+            "id": 361491
+          },
+          {
+            "location": [
+              53.87057690988847,
+              49.04356351647571
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "OE_N",
+            "id": 352954
+          },
+          {
+            "location": [
+              53.87057690988847,
+              46.76924874460568
+            ],
+            "size": [
+              0.610107670541858,
+              0.305053835270929
+            ],
+            "net": "OE_N",
+            "id": 352949
+          }
+        ],
+        "jobId": "autoroute-1",
+        "progress": 1
+      },
+      "progress": {
+        "progress": 1,
+        "routabitity": 1
+      }
+    }
+  },
+  "pourCount": 2,
+  "drcBool": true,
+  "drcDetail": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798595793538
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "lineCount": 217,
+  "netLengthsMm": {
+    "LED_K11": 13.497,
+    "+5V": 98.932,
+    "OE_N": 44.986,
+    "LED_K8": 8.202,
+    "LED_K4": 3.502,
+    "LED_K9": 22.032,
+    "LED_K2": 22.067,
+    "GND": 70.474,
+    "LED_K0": 19.513,
+    "LED_K6": 17.73,
+    "LED_K1": 14.278,
+    "DATA_IN": 5.673,
+    "LED_K7": 9.294,
+    "SPI_LATCH": 29.375,
+    "SPI_CLK": 20.667,
+    "LED_K3": 17.264,
+    "DATA_OUT": 6.547,
+    "LED_K5": 8.991,
+    "REXT": 6.328,
+    "LED_K10": 16.695
+  },
+  "pinCoords": {
+    "U1": [
+      {
+        "num": "1",
+        "net": "GND",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -3.4925
+      },
+      {
+        "num": "2",
+        "net": "DATA_IN",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -2.8575
+      },
+      {
+        "num": "3",
+        "net": "SPI_CLK",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -2.2225
+      },
+      {
+        "num": "4",
+        "net": "SPI_LATCH",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -1.5875
+      },
+      {
+        "num": "5",
+        "net": "LED_K0",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -0.9525
+      },
+      {
+        "num": "6",
+        "net": "LED_K1",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": -0.3175
+      },
+      {
+        "num": "7",
+        "net": "LED_K2",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 0.3175
+      },
+      {
+        "num": "8",
+        "net": "LED_K3",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 0.9525
+      },
+      {
+        "num": "9",
+        "net": "LED_K4",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 1.5875
+      },
+      {
+        "num": "10",
+        "net": "LED_K5",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 2.2225
+      },
+      {
+        "num": "11",
+        "net": "LED_K6",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 2.8575
+      },
+      {
+        "num": "12",
+        "net": "LED_K7",
+        "layer": 2,
+        "xMm": -0.5842,
+        "yMm": 3.4925
+      },
+      {
+        "num": "13",
+        "net": "LED_K8",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 3.4925
+      },
+      {
+        "num": "14",
+        "net": "LED_K9",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 2.8575
+      },
+      {
+        "num": "15",
+        "net": "LED_K10",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 2.2225
+      },
+      {
+        "num": "16",
+        "net": "LED_K11",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 1.5875
+      },
+      {
+        "num": "17",
+        "net": "",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 0.9525
+      },
+      {
+        "num": "18",
+        "net": "",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": 0.3175
+      },
+      {
+        "num": "19",
+        "net": "",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -0.3175
+      },
+      {
+        "num": "20",
+        "net": "",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -0.9525
+      },
+      {
+        "num": "21",
+        "net": "OE_N",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -1.5875
+      },
+      {
+        "num": "22",
+        "net": "DATA_OUT",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -2.2225
+      },
+      {
+        "num": "23",
+        "net": "REXT",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -2.8575
+      },
+      {
+        "num": "24",
+        "net": "+5V",
+        "layer": 2,
+        "xMm": 4.5847,
+        "yMm": -3.4925
+      }
+    ],
+    "R1": [
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 2,
+        "xMm": 1.2471,
+        "yMm": -7.5006
+      },
+      {
+        "num": "1",
+        "net": "REXT",
+        "layer": 2,
+        "xMm": 2.7534,
+        "yMm": -7.5006
+      }
+    ],
+    "J1": [
+      {
+        "num": "6",
+        "net": "OE_N",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": -6.35
+      },
+      {
+        "num": "5",
+        "net": "SPI_LATCH",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": -3.81
+      },
+      {
+        "num": "4",
+        "net": "DATA_IN",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": -1.27
+      },
+      {
+        "num": "3",
+        "net": "SPI_CLK",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": 1.27
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": 3.81
+      },
+      {
+        "num": "1",
+        "net": "+5V",
+        "layer": 2,
+        "xMm": -5.6007,
+        "yMm": 6.35
+      }
+    ],
+    "J2": [
+      {
+        "num": "6",
+        "net": "OE_N",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": -6.35
+      },
+      {
+        "num": "5",
+        "net": "SPI_LATCH",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": -3.81
+      },
+      {
+        "num": "4",
+        "net": "DATA_OUT",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": -1.27
+      },
+      {
+        "num": "3",
+        "net": "SPI_CLK",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": 1.27
+      },
+      {
+        "num": "2",
+        "net": "GND",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": 3.81
+      },
+      {
+        "num": "1",
+        "net": "+5V",
+        "layer": 2,
+        "xMm": 10.2006,
+        "yMm": 6.35
+      }
+    ],
+    "D1": [
+      {
+        "num": "1",
+        "net": "+5V",
+        "layer": 1,
+        "xMm": -5.4229,
+        "yMm": 9.7511
+      },
+      {
+        "num": "2",
+        "net": "LED_K0",
+        "layer": 1,
+        "xMm": -7.5768,
+        "yMm": 9.7511
+      }
+    ],
+    "D12": [
+      {
+        "num": "1",
+        "net": "+5V",
+        "layer": 1,
+        "xMm": 7.5768,
+        "yMm": -9.7511
+      },
+      {
+        "num": "2",
+        "net": "LED_K11",
+        "layer": 1,
+        "xMm": 5.4229,
+        "yMm": -9.7511
+      }
+    ]
+  },
+  "_files": [
+    {
+      "name": "Backplane_Cascade_PCB.png",
+      "bytes": 777932,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_PCB.png"
+    },
+    {
+      "name": "Backplane_Cascade_Gerber.zip",
+      "bytes": 38046,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_Gerber.zip"
+    },
+    {
+      "name": "Backplane_Cascade_CPL.csv",
+      "bytes": 9522,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_CPL.csv"
+    },
+    {
+      "name": "Backplane_Cascade_PCB_BOM.csv",
+      "bytes": 1660,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/backplane_cascade/Backplane_Cascade_PCB_BOM.csv"
+    }
+  ]
+}

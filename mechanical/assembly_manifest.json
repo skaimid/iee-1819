@@ -78,6 +78,18 @@
         "dovetail_z1": -2.0
       }
     },
+    "layer1_pcb_carrier_aio_esp32": {
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer1_pcb_carrier_aio_esp32.stl",
+      "step": "/Users/rico/Desktop/iee-1819/mechanical/step/layer1_pcb_carrier_aio_esp32.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "variant": "aio_esp32_standalone",
+        "z_min": -8.95,
+        "z_max": 1.4000000000000001,
+        "z_cavity_floor": -6.95,
+        "z_pcb_seat": -1.62
+      }
+    },
     "layer2_approach_a_honeycomb_baffle": {
       "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer2_approach_a_honeycomb_baffle.stl",
       "step": "/Users/rico/Desktop/iee-1819/mechanical/step/layer2_approach_a_honeycomb_baffle.step",

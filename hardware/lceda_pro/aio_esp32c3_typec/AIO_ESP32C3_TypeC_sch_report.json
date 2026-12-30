@@ -1,0 +1,58 @@
+{
+  "boardName": "AIO_ESP32C3_TypeC",
+  "placedCount": 35,
+  "wireErrors": [],
+  "ncErrors": [],
+  "drcBool": false,
+  "drcViolationCount": 1,
+  "drcViolations": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "4f7e45978fb06692",
+          "sheet": "0880afaa9632a42a",
+          "name": "C2($1I83)"
+        },
+        {
+          "primitiveId": "87daedce63fd56bc",
+          "sheet": "0880afaa9632a42a",
+          "name": "C1($1I86)"
+        },
+        {
+          "primitiveId": "ab91673f613929db",
+          "sheet": "0880afaa9632a42a",
+          "name": "C4($1I89)"
+        },
+        {
+          "primitiveId": "f82c78904f1ccffd",
+          "sheet": "0880afaa9632a42a",
+          "name": "U1($1I94)"
+        },
+        {
+          "primitiveId": "22847982ba71147e",
+          "sheet": "0880afaa9632a42a",
+          "name": "C3($1I110)"
+        }
+      ]
+    }
+  ],
+  "_files": [
+    {
+      "name": "AIO_ESP32C3_TypeC_netlist.net",
+      "bytes": 47807,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_netlist.net"
+    },
+    {
+      "name": "AIO_ESP32C3_TypeC_SCH_BOM.csv",
+      "bytes": 2746,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_SCH_BOM.csv"
+    },
+    {
+      "name": "AIO_ESP32C3_TypeC_SCH.png",
+      "bytes": 917460,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_SCH.png"
+    }
+  ]
+}

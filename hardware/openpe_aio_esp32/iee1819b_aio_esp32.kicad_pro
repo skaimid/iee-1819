@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "filename": "iee1819b_aio_esp32.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "OPENPE_PROJECT_NAME": "IEE 1819-B All-in-One Standalone ESP32-C3 Backplane",
+    "OPENPE_SIMULATION_MODELS": "[\"models/iee1819b_aio_3v3.lib\"]"
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15
+      }
+    }
+  }
+}

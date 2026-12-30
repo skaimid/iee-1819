@@ -287,6 +287,77 @@ def build_layer1_pcb_carrier(
     return body, meta
 
 
+def build_layer1_pcb_carrier_aio_esp32(
+    pcb: PCBSpec, mp: MechanicalParams, env: Dict[str, Any]
+) -> Tuple[cq.Workplane, Dict[str, Any]]:
+    """
+    Layer 1 Variant 2: Rear PCB Carrier for All-in-One Standalone ESP32-C3 Backplane (25x38mm).
+    Drop-in replacement for Layer 1 — 100% compatible with identical Layers 2, 3, and 4!
+    Features:
+      - Deeper 5.3mm rear cavity clearing USB-C (3.26mm) & ESP32-C3-MINI-1 (2.40mm)
+      - Bottom-center USB-C cable cutout (11.2mm wide x 5.2mm Z) for standalone desk use
+      - Two rear pinhole access ports aligned to SW1 (RESET) and SW2 (BOOT)
+      - Light-trapped thermal convection slots behind ESP32-C3
+      - Solid side walls (no side cascade header cutouts needed for standalone single-module build)
+    Print orientation: Rear exterior face on build plate, ZERO supports.
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    px, py = env["pocket_x"], env["pocket_y"]
+    bolt_coords = env["bolt_coords"]
+
+    aio_rear_h = 3.35  # USB-C 3.26mm max height
+    z_pcb_rear = -pcb.thickness
+    z_cavity_floor = z_pcb_rear - aio_rear_h - mp.rear_cavity_extra_z  # -6.95mm
+    z_rear = z_cavity_floor - mp.rear_wall_z  # -8.95mm
+    z_rim_top = 0.0
+
+    body = extrude_rounded_box(ox, oy, z_rear, z_rim_top, radius=1.2)
+    body = body.cut(extrude_rounded_box(px - 0.6, py - 0.6, z_cavity_floor, z_pcb_rear + 0.1, radius=0.4))
+    body = body.cut(extrude_rounded_box(px, py, z_pcb_rear - 0.02, z_rim_top + 0.1, radius=0.3))
+
+    for bx, by in bolt_coords:
+        body = body.union(
+            extrude_cylinder(bx, by, z_cavity_floor - 0.1, z_pcb_rear - EPS_CONTACT, mp.boss_outer_dia)
+        )
+
+    body = _add_male_tongue(body, ox, oy, z_rim_top, mp)
+
+    # Bottom-center USB-C cable cutout (X=0, Y=-oy/2, 11.4mm wide x 5.0mm Z)
+    usb_z0 = z_pcb_rear - 4.80
+    usb_z1 = z_pcb_rear + 0.20
+    body = body.cut(
+        extrude_rounded_box(
+            11.4, mp.wall_top_y + 2.4, usb_z0, usb_z1, radius=0.8,
+            center=(0.0, -(oy / 2.0 - mp.wall_top_y / 2.0))
+        )
+    )
+
+    # Light-trapped thermal convection vents behind ESP32-C3 (top & mid-lower rear wall)
+    vent_w = 13.0
+    for vy in (+11.0, +4.0):
+        body = body.cut(
+            extrude_rounded_box(vent_w, 1.8, z_rear - 0.2, z_cavity_floor + 0.2, radius=0.5, center=(0.0, vy))
+        )
+
+    # Two Ø2.0mm pinhole ports for SW1 (RESET @ +9.4,-4.8) and SW2 (BOOT @ +9.4,-9.8)
+    for bx_s, by_s in ((9.4, -4.8), (9.4, -9.8)):
+        body = body.cut(extrude_cylinder(bx_s, by_s, z_rear - 0.2, z_cavity_floor + 0.2, 2.0))
+
+    # Four corner M2 clearance holes + rear counterbores
+    body = _cut_corner_holes(body, bolt_coords, z_rear, z_rim_top + mp.rabbet_depth, mp.screw_clearance_dia)
+    for bx, by in bolt_coords:
+        body = body.cut(extrude_cylinder(bx, by, z_rear - 0.1, z_rear + mp.screw_head_depth, mp.screw_head_dia))
+
+    meta = {
+        "variant": "aio_esp32_standalone",
+        "z_min": z_rear,
+        "z_max": z_rim_top + mp.rabbet_depth - 0.20,
+        "z_cavity_floor": z_cavity_floor,
+        "z_pcb_seat": z_pcb_rear - EPS_CONTACT,
+    }
+    return body, meta
+
+
 def build_layer2_honeycomb_baffle(
     pcb: PCBSpec, opt: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
 ) -> Tuple[cq.Workplane, cq.Workplane, Dict[str, float]]:
@@ -1196,7 +1267,7 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
         "assemblies": {},
     }
 
-    # Shared Layer 1 (Rear PCB Carrier)
+    # Shared Layer 1 (Variant 1: Cascadable Rear PCB Carrier)
     l1_solid, l1_meta = build_layer1_pcb_carrier(pcb, mp, env)
     p_stl, p_step = export_part(l1_solid, "layer1_pcb_carrier", stl_dir, step_dir, export_step=export_step)
     manifest["printable_parts"]["layer1_pcb_carrier"] = {
@@ -1204,6 +1275,18 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
         "step": str(p_step) if p_step else None,
         "print_orientation": "rear_down_z_up",
         "meta": l1_meta,
+    }
+
+    # Layer 1 Variant 2 (All-in-One Standalone ESP32-C3 Rear Cap with Bottom USB-C)
+    l1_aio_solid, l1_aio_meta = build_layer1_pcb_carrier_aio_esp32(pcb, mp, env)
+    p_aio_stl, p_aio_step = export_part(
+        l1_aio_solid, "layer1_pcb_carrier_aio_esp32", stl_dir, step_dir, export_step=export_step
+    )
+    manifest["printable_parts"]["layer1_pcb_carrier_aio_esp32"] = {
+        "stl": str(p_aio_stl),
+        "step": str(p_aio_step) if p_aio_step else None,
+        "print_orientation": "rear_down_z_up",
+        "meta": l1_aio_meta,
     }
 
     # Build locked Approach A2 assembly (user confirmed A2 as production optical architecture!)

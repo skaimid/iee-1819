@@ -1,0 +1,90 @@
+{
+  "boardName": "AIO_ESP32C3_TypeC",
+  "inspected": [
+    {
+      "id": "76f1fe817ecf451d",
+      "net": "GND",
+      "x": 4.35,
+      "y": -13.226
+    },
+    {
+      "id": "b1e6f83b570d2aba",
+      "net": "GND",
+      "x": -4.8,
+      "y": -12.576
+    }
+  ],
+  "deletedViaIds": [
+    "76f1fe817ecf451d",
+    "b1e6f83b570d2aba"
+  ],
+  "lineCount": 783,
+  "drcBool": true,
+  "drcDetail": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798602034047
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "netLengthsMm": {
+    "ESP_USB_DP": 3.061,
+    "ESP_USB_DN": 3.036,
+    "USB_DP": 31.909,
+    "USB_DN": 31.938,
+    "VBUS": 56.833,
+    "GND": 161.927,
+    "+3V3": 73.015,
+    "+5V": 110.129,
+    "ESP_BOOT": 57.015,
+    "ESP_EN": 16.85,
+    "LED_K0": 17.808,
+    "LED_K1": 13.019,
+    "LED_K10": 9.896,
+    "LED_K11": 9.793,
+    "LED_K2": 11.376,
+    "LED_K3": 10.909,
+    "LED_K4": 8.867,
+    "LED_K5": 5.252,
+    "LED_K6": 12.428,
+    "LED_K7": 6.734,
+    "LED_K8": 2.211,
+    "LED_K9": 20.839,
+    "OE_N": 21.681,
+    "REXT": 4.565,
+    "SPI_CLK": 11.225,
+    "SPI_DATA": 3.167,
+    "SPI_LATCH": 2.72,
+    "STRAPPING_GPIO2": 5.966,
+    "STRAPPING_GPIO8": 15.08,
+    "USB_CC1": 14.825,
+    "USB_CC2": 16.658
+  },
+  "_files": [
+    {
+      "name": "AIO_ESP32C3_TypeC_PCB.png",
+      "bytes": 1181378,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_PCB.png"
+    },
+    {
+      "name": "AIO_ESP32C3_TypeC_Gerber.zip",
+      "bytes": 83166,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_Gerber.zip"
+    },
+    {
+      "name": "AIO_ESP32C3_TypeC_CPL.csv",
+      "bytes": 16002,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_CPL.csv"
+    },
+    {
+      "name": "AIO_ESP32C3_TypeC_PCB_BOM.csv",
+      "bytes": 2746,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_esp32c3_typec/AIO_ESP32C3_TypeC_PCB_BOM.csv"
+    }
+  ]
+}

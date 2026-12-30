@@ -1,0 +1,8 @@
+* OpenPE Simulation Model: IEE 1819-B All-in-One 3.3V-Logic TM5020A + 5V LED Sink
+.model D_BXEN2835 D(Is=1.2e-18 N=2.65 Rs=3.2 Cjo=18p BV=5.0 IBV=10u)
+
+* TM5020A operated at VDD = 3.3V (V_IH = 2.31V, direct 3.3V ESP32-C3 GPIO drive, 5V LED anode rail)
+.subckt TM5020A_3V3_CH OUT GND OE_N CH_EN REXT_NODE
+B_SINK OUT GND I = (15.0 * V(REXT_NODE)) * (0.5 * (1 + tanh((V(CH_EN) - 1.65)/0.08))) * (0.5 * (1 + tanh((1.65 - V(OE_N))/0.08))) * tanh(max(V(OUT,GND), 0) / 0.18)
+R_LEAK OUT GND 10Meg
+.ends TM5020A_3V3_CH

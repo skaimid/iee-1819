@@ -1,0 +1,30 @@
+* OpenPE ngspice-47 Verification: All-in-One ESP32-C3 (3.3V Direct /OE PWM) + TM5020A + 5V LED
+.include "/Users/rico/Desktop/iee-1819/hardware/openpe_aio_esp32/models/iee1819b_aio_3v3.lib"
+
+V_USB v_usb 0 DC 5.0
+R_USB v_usb vcc5 0.12
+C_IN vcc5 0 22u IC=5.0
+
+* 3.3V LDO output rail (AP2112K-3.3) with ESP32-C3 average Wi-Fi/MCU load (~85mA) + 22uF cap
+V_LDO vdd33 0 DC 3.3
+R_ESP vdd33 0 38.8
+
+B_IREXT rext_i 0 V = 1.24 / 536.0
+V_SENSE vcc5 anode0 DC 0
+D_LED0 anode0 out0 D_BXEN2835
+V_EN ch0 0 DC 3.3
+* 3.3V ESP32-C3 hardware PWM on /OE (0V..3.3V, 20% nominal duty -> 150ms decay)
+B_TRI tri 0 V = abs(2*(time*1000 - floor(time*1000 + 0.5)))
+B_ENV env 0 V = (time < 0.02) ? 0.20 : 0.20 * exp(-(time - 0.02)/0.050)
+B_OE oe_3v3 0 V = (V(tri) < V(env)) ? 0.0 : 3.3
+X_CH0 out0 0 oe_3v3 ch0 rext_i TM5020A_3V3_CH
+
+.control
+set wr_vecnames
+set wr_singlescale
+option numdgt=6
+tran 0.05m 100m uic
+wrdata /Users/rico/Desktop/iee-1819/hardware/sim/aio_ngspice_tmp.txt v(vcc5) v(out0) v(oe_3v3) i(v_sense)
+quit
+.endc
+.end
