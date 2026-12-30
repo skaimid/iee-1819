@@ -575,7 +575,8 @@ def build_layer3_optics_cartridge(
             ledge_z0 = round(z_l2_tongue_top + 0.15, 3)  # 13.55mm (clear of Layer 2 tongue!)
             ledge_z1 = round(ledge_z0 + 0.80, 3)         # 14.35mm (0.80mm thick shelf!)
             plate_z0 = round(ledge_z1 + EPS_CONTACT, 3)  # 14.37mm
-            plate_z1 = round(z_edge_f + 0.25, 3)         # 22.89mm (clear below main lens chamfer!)
+            # Top of seat plate ends just below z_edge_f so the 0.90mm front cover clamps all 12 lens rims cleanly!
+            plate_z1 = round(z_edge_f - EPS_CONTACT, 3)
             plate_w = inner_x - 2.0 * mp.clearance_rabbet
             plate_h = inner_y - 2.0 * mp.clearance_rabbet
 
@@ -596,7 +597,7 @@ def build_layer3_optics_cartridge(
 
             bore_d = lens.diameter + 2.0 * mp.clearance_lens_rad  # 4.30mm for Ø4.0mm lens
             lip_d = lens.diameter - 0.60  # 3.40mm clear aperture lip
-            # Cut 12 planar tapered frustum tunnels + spherical dome relief + precision micro-lens pockets
+            # Cut 12 planar tapered frustum tunnels + optional rear dome relief + precision micro-lens pockets
             tunnels_union = None
             for led, (lx, ly) in zip(pcb.leds, lens.positions):
                 t_loft = (
@@ -610,16 +611,41 @@ def build_layer3_optics_cartridge(
                     .loft(combine=True, ruled=True)
                 )
                 c_bore = extrude_cylinder(lx, ly, lens.z_rear_vertex - 0.20, plate_z1 + 0.2, lip_d)
-                # Conical spherical-belly relief below z_edge_r so convex dome clears lip cleanly!
-                c_relief = extrude_frustum(
-                    lx, ly, lens.z_rear_vertex - 0.12, z_edge_r - EPS_CONTACT + 0.03, lip_d, lens.diameter - 0.15
-                )
                 c_pock = extrude_cylinder(lx, ly, z_edge_r - EPS_CONTACT, plate_z1 + 0.2, bore_d)
-                cell_cut = t_loft.union(c_bore).union(c_relief).union(c_pock)
+                cell_cut = t_loft.union(c_bore).union(c_pock)
+                if lens.z_rear_vertex < z_edge_r - 0.03:
+                    c_relief = extrude_frustum(
+                        lx, ly, lens.z_rear_vertex - 0.12, z_edge_r - EPS_CONTACT + 0.03, lip_d, lens.diameter - 0.10
+                    )
+                    cell_cut = cell_cut.union(c_relief)
                 tunnels_union = cell_cut if tunnels_union is None else tunnels_union.union(cell_cut)
             plate = plate.cut(tunnels_union)
 
             parts[f"{prefix}_lenslet_plate"] = plate
+
+            # NEW: 0.90mm-thick 12-hole Front Micro-Lens Retaining Cover Plate (100% glue-free clamping!)
+            # Print orientation: flat front face down -> ZERO overhangs, ZERO supports!
+            cover_z0 = round(z_edge_f + EPS_CONTACT, 3)
+            cover_z1 = round(cover_z0 + 0.90, 3)
+            cover = extrude_rounded_box(plate_w, plate_h, cover_z0, cover_z1, radius=0.4)
+            for bx, by in bolt_coords:
+                cover = cover.cut(
+                    extrude_cylinder(bx, by, cover_z0 - 0.2, cover_z1 + 0.2, mp.boss_outer_dia + 0.5)
+                )
+            cover_cuts = None
+            for lx, ly in lens.positions:
+                c_thru = extrude_cylinder(lx, ly, cover_z0 - 0.2, cover_z1 + 0.2, lip_d)
+                if lens.z_front_vertex > z_edge_f + 0.03:
+                    # Conical clearance relief on lens-facing (-Z) side so convex dome clears plastic cleanly!
+                    dome_top = min(cover_z1 + 0.15, lens.z_front_vertex + 0.08)
+                    c_front_rel = extrude_frustum(
+                        lx, ly, cover_z0 - 0.05, dome_top, lens.diameter - 0.06, lip_d
+                    )
+                    c_thru = c_thru.union(c_front_rel)
+                cover_cuts = c_thru if cover_cuts is None else cover_cuts.union(c_thru)
+            cover = cover.cut(cover_cuts)
+            parts[f"{prefix}_lenslet_cover"] = cover
+
             lens_seats_meta.append(
                 {
                     "name": lens.name,
@@ -628,7 +654,10 @@ def build_layer3_optics_cartridge(
                     "lip_d": lip_d,
                     "plate_z0": plate_z0,
                     "plate_z1": plate_z1,
+                    "cover_z0": cover_z0,
+                    "cover_z1": cover_z1,
                     "integrated_front_anti_ghosting_baffle": True,
+                    "glue_free_front_cover": True,
                 }
             )
 

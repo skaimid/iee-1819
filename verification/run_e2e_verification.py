@@ -90,8 +90,9 @@ def verify_optics_a2() -> Dict[str, Any]:
     checks: List[Dict[str, Any]] = []
 
     # 1. Independently re-run raytrace_engine physics self-test (Snell's law + thick lens BFL + spherical aberration)
+    py_exec = OPT_A_DIR / ".venv" / "bin" / "python"
     res = subprocess.run(
-        [str(OPT_A_DIR / ".venv" / "bin" / "python"), str(OPT_A_DIR / "raytrace_engine.py")],
+        [str(py_exec) if py_exec.exists() else sys.executable, str(OPT_A_DIR / "raytrace_engine.py")],
         capture_output=True, text=True, timeout=30
     )
     checks.append({

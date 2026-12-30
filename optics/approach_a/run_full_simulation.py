@@ -210,29 +210,31 @@ def run_a1_baselines(channels: List[Dict]) -> Dict:
 
 def optimize_a2_winner(channels: List[Dict]) -> Dict:
     """
-    Optimize A2 Winner:
-      - Strict 25.0 x 38.0 x 57.0 mm outer module (within 55 +/- 3 mm spec, keeps full 12.0 mm baffle!)
-      - 12x COTS Ø4.0 mm, f=9.0 mm biconvex N-BK7 micro-lenses on a single flat coplanar 3D-printed plate
-      - 1x COTS Ø22.0 mm, f=45.0 mm plano-convex N-BK7 main lens (convex toward micro-lenses)
-      - Z_film = 12.0 mm, Throw = 36.0 mm -> Z_screen = 48.0 mm (from LED PCB front)
-        Outer Z = 4.4mm rear pocket + 1.6mm PCB + 48.0mm optical path + 3.0mm screen/bezel = 57.0 mm.
+    Optimize A2 Winner (User Ordered COTS Lenses):
+      - 12x COTS Ø4.0 mm, f=10.0 mm plano-convex N-BK7 micro-lenses (flat toward film, convex toward main)
+        on a coplanar 3D-printed plate with 0.90mm 12-hole snap-on front retaining cover (100% glue-free!)
+      - 1x COTS Ø20.0 mm, f=50.0 mm plano-convex N-BK7 main lens (convex toward micro-lenses)
+      - Z_film = 12.0 mm, Throw = 38.0 mm -> Z_screen = 50.0 mm (from LED PCB front)
+        Gap between micro-lens & main lens = 2.6 mm (room for 0.90mm front micro-lens cover + air gap).
+        Outer Z = 4.4mm rear pocket + 1.6mm PCB + 50.0mm optical path + 3.0mm screen/bezel = 59.0 mm.
     """
-    d_micro, f_micro, mat_micro = 4.0, 9.0, "N-BK7"
-    d_main, f_main, mat_main = 22.0, 45.0, "N-BK7"
+    d_micro, f_micro, mat_micro = 4.0, 10.0, "N-BK7"
+    d_main, f_main, mat_main = 20.0, 50.0, "N-BK7"
     z_film = BAFFLE_H
-    throw_mm = 36.0
+    throw_mm = 38.0
     z_screen = z_film + throw_mm
-    gap_mm = 2.0
-    target_char_h = 13.5  # mm on screen (uniform across all 12 channels!)
+    gap_mm = 2.6
+    target_char_h = 10.5  # mm on screen (uniform across all 12 channels, 98% corner throughput!)
 
-    micro_proto = make_biconvex_lens(
-        diameter=d_micro, efl_target=f_micro, material=mat_micro, et_min=0.7, clear_aperture=3.6
+    micro_proto = make_planoconvex_lens(
+        diameter=d_micro, efl_target=f_micro, convex_side="rear",
+        material=mat_micro, et_min=0.8, clear_aperture=3.6, name="Micro_PCX_4_f10"
     )
 
     def make_main(z_m: float) -> SphericalLens:
         return make_planoconvex_lens(
             diameter=d_main, efl_target=f_main, convex_side="front",
-            material=mat_main, et_min=1.3, clear_aperture=21.0, z_front=z_m, name="Main_PCX_22_f45"
+            material=mat_main, et_min=1.5, clear_aperture=19.0, z_front=z_m, name="Main_PCX_20_f50"
         )
 
     ch_c = [c for c in channels if c["type"] == "center"][0]
@@ -256,7 +258,7 @@ def optimize_a2_winner(channels: List[Dict]) -> Dict:
         reg_cor = np.hypot(rcor["cx"], rcor["cy"])
         return 10.0 * (rc["rms"] ** 2 + rt["rms"] ** 2) + 80.0 * reg_cor ** 2 + 2.0 * rcor["rms"] ** 2
 
-    opt = minimize(obj, x0=[z_film + 9.6, 0.825], method="Nelder-Mead", options={"xatol": 1e-5, "fatol": 1e-7})
+    opt = minimize(obj, x0=[z_film + 10.6, 0.795], method="Nelder-Mead", options={"xatol": 1e-5, "fatol": 1e-7})
     z_micro, alpha = float(opt.x[0]), float(opt.x[1])
     z_main = z_micro + micro_proto.ct + gap_mm
     main = make_main(z_main)
@@ -777,7 +779,7 @@ def make_plots(a1: Dict, a2: Dict, tol: Dict, screen_imgs: List[np.ndarray]) -> 
     ax.axvline(z_f, color="#555", ls="--", lw=1.2, label=f"Film (z={z_f:.1f}mm)")
     ax.axvline(z_s, color="#27ae60", ls="-", lw=2.2, label=f"Screen (z={z_s:.1f}mm)")
     # Draw main lens
-    ax.add_patch(patches.Ellipse(((main.z_front + main.z_rear)/2, 0), main.ct, main.diameter, fc="#85c1e9", ec="#1b4f72", alpha=0.6, label="Main Ø22 f=45 PCX"))
+    ax.add_patch(patches.Ellipse(((main.z_front + main.z_rear)/2, 0), main.ct, main.diameter, fc="#85c1e9", ec="#1b4f72", alpha=0.6, label=f"Main Ø{main.diameter:.0f} f={main.efl:.0f} PCX"))
 
     # Trace 4 channels along x=0 (ids 1, 4, 7, 10)
     for idx_y, cid in enumerate([1, 4, 7, 10]):
@@ -800,7 +802,7 @@ def make_plots(a1: Dict, a2: Dict, tol: Dict, screen_imgs: List[np.ndarray]) -> 
                     ax.plot(arr[:, 2], arr[:, 1], color=colors_y[idx_y], lw=1.0, alpha=0.75)
 
     ax.set_title(
-        f"A2 Winner: Decentered 3×4 Ø4 f=9 N-BK7 + Ø22 f=45 PCX N-BK7\n"
+        f"A2 Winner: Decentered 3×4 Ø{micro_p.diameter:.0f} f={micro_p.efl:.0f} PCX N-BK7 + Ø{main.diameter:.0f} f={main.efl:.0f} PCX N-BK7\n"
         f"All 12 Channels Superpose at (0,0) ±0.001mm | Outer Z = {a2['outer_z_mm']:.1f}mm",
         fontsize=10.5, fontweight="bold"
     )
@@ -854,7 +856,8 @@ def make_plots(a1: Dict, a2: Dict, tol: Dict, screen_imgs: List[np.ndarray]) -> 
     ax_ov.imshow(rgb, extent=[-9.5, 9.5, -13.5, 13.5])
     ax_ov.add_patch(patches.Rectangle((-a2["target_char_w_mm"]/2, -a2["target_char_h_mm"]/2),
                                       a2["target_char_w_mm"], a2["target_char_h_mm"],
-                                      fill=False, ec="#00ff88", lw=1.2, ls="--", label="Target 8.4×13.5mm Box"))
+                                      fill=False, ec="#00ff88", lw=1.2, ls="--",
+                                      label=f"Target {a2['target_char_w_mm']:.1f}×{a2['target_char_h_mm']:.1f}mm Box"))
     ax_ov.axhline(0, color="#888", lw=0.6, ls=":")
     ax_ov.axvline(0, color="#888", lw=0.6, ls=":")
     ax_ov.set_title("Multi-Channel Alignment Overlay\nRed=Corner '0', Green=V-Edge '1'\nBlue=H-Edge '3', White=Center '4'", color="white", fontsize=9.5, fontweight="bold")
@@ -916,7 +919,7 @@ def main():
     print(f"   A1-Condenser corner reg err = {a1['a1_condenser']['channels']['corner']['reg_err']:.2f} mm, Z_outer = {a1['a1_condenser']['z_outer']:.1f} mm")
     print(f"   A1-Centered-Relay (Ø22) corner reg err = {a1['a1_centered_relay_22mm']['channels']['corner']['reg_err']:.2f} mm, corner hit = {a1['a1_centered_relay_22mm']['channels']['corner']['throughput_pct']:.1f}%")
 
-    print("2. Optimizing A2 Winner (strict 25x38x57mm, 12mm baffle, Ø4 f=9 + Ø22 f=45 N-BK7)...")
+    print("2. Optimizing A2 Winner (Ø4 f=10 PCX + Ø20 f=50 PCX N-BK7, 12mm baffle, 2.6mm cover gap)...")
     a2 = optimize_a2_winner(channels)
     print(f"   alpha = {a2['alpha']:.4f} -> Lenslet pitch = {a2['lens_pitch_mm']:.2f} mm (3D-print wall = {a2['lens_wall_mm']:.2f} mm)")
     print(f"   Z-stack (from PCB front): film={a2['z_film']:.2f}, micro={a2['z_micro']:.2f}..{a2['z_micro']+a2['micro_proto'].ct:.2f}, "
@@ -967,14 +970,14 @@ def main():
         },
         "micro_lens_prescription": {
             "count": 12,
-            "type": "symmetric_biconvex",
+            "type": "plano_convex_flat_toward_film",
             "material": mp.material,
             "nd": MATERIALS[mp.material]["nd"],
             "diameter_mm": mp.diameter,
             "clear_aperture_mm": mp.clear_aperture,
             "efl_mm": round(mp.efl, 4),
-            "R1_mm": round(mp.R1, 4),
-            "R2_mm": round(mp.R2, 4),
+            "R1_mm": "inf" if np.isinf(mp.R1) else round(mp.R1, 4),
+            "R2_mm": "inf" if np.isinf(mp.R2) else round(mp.R2, 4),
             "center_thickness_mm": round(mp.ct, 4),
             "edge_thickness_mm": round(mp.edge_thickness, 4),
             "decenter_scale_alpha": round(a2["alpha"], 5),

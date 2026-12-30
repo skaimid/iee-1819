@@ -244,7 +244,7 @@ def _color_for_part(name: str) -> Tuple[Tuple[float, float, float], float]:
         return COLORS["layer2_clamp"], 1.0
     if "layer2" in n:
         return COLORS["layer2"], 1.0
-    if "lenslet_plate" in n or "retainer" in n:
+    if "lenslet_plate" in n or "lenslet_cover" in n or "retainer" in n:
         return COLORS["layer3_inner"], 1.0
     if "layer3" in n:
         return COLORS["layer3"], 1.0
@@ -464,14 +464,16 @@ def render_all() -> List[Path]:
         "layer2_approach_a_honeycomb": 0.0,
         "ref_film_mask": 12.0,
         "layer2_approach_a_film_clamp": 18.0,
-        "lenslet": 30.0,
-        "layer3_approach_a_barrel": 44.0,
-        "main_objective": 58.0,
-        "main_retainer": 68.0,
-        "screen_retainer": 82.0,
-        "ref_frosted_screen": 92.0,
-        "ref_m2_inserts": 102.0,
-        "layer4_approach_a_front_bezel": 104.0,
+        "layer3_approach_a_lenslet_plate": 30.0,
+        "ref_lens_micro_lenslet_array": 36.0,
+        "layer3_approach_a_lenslet_cover": 42.0,
+        "layer3_approach_a_barrel": 52.0,
+        "main_objective": 66.0,
+        "main_retainer": 76.0,
+        "screen_retainer": 90.0,
+        "ref_frosted_screen": 100.0,
+        "ref_m2_inserts": 110.0,
+        "layer4_approach_a_front_bezel": 112.0,
     }
     exp_items = _load_assembly_items(manifest, "approach_a", explode_map=explode_a)
     img_exp = render_scene_zbuffer(

@@ -42,18 +42,18 @@
       },
       {
         "gate": "a2_registration_and_sharpness",
-        "max_reg_err_mm": 0.00098,
-        "max_center_poly_rms_mm": 0.2,
+        "max_reg_err_mm": 0.00418,
+        "max_center_poly_rms_mm": 0.159,
         "char_height_range_mm": [
-          13.49,
-          13.5
+          10.49,
+          10.5
         ],
         "passed": true
       },
       {
         "gate": "a2_zero_crosstalk_with_front_baffle",
         "ghost_pct": 0.0,
-        "micro_lens_inter_wall_mm": 1.3571,
+        "micro_lens_inter_wall_mm": 1.1465,
         "passed": true
       },
       {
@@ -88,7 +88,7 @@
     "checks": [
       {
         "gate": "all_stls_watertight_manifold_bedfit",
-        "part_count": 11,
+        "part_count": 12,
         "passed": true
       },
       {
@@ -98,7 +98,7 @@
       },
       {
         "gate": "single_module_a2_zero_collisions",
-        "pairs_checked": 153,
+        "pairs_checked": 171,
         "collisions": 0,
         "passed": true
       },

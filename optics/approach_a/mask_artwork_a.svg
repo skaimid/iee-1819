@@ -7,16 +7,16 @@
   <circle cx="23.00" cy="2.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
   <circle cx="2.00" cy="36.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
   <circle cx="23.00" cy="36.00" r="0.6" fill="none" stroke="#FFFFFF" stroke-width="0.08"/>
-  <g transform="translate(6.000,9.250) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">0</text></g>
-  <g transform="translate(12.500,9.207) rotate(180) scale(1.0743,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.308" text-anchor="middle" dominant-baseline="central">1</text></g>
-  <g transform="translate(19.000,9.250) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">2</text></g>
-  <g transform="translate(5.943,15.722) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">3</text></g>
-  <g transform="translate(12.500,15.708) rotate(180) scale(1.0066,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.895" text-anchor="middle" dominant-baseline="central">4</text></g>
-  <g transform="translate(19.057,15.722) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">5</text></g>
-  <g transform="translate(5.943,22.278) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">6</text></g>
-  <g transform="translate(12.500,22.292) rotate(180) scale(1.0066,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.895" text-anchor="middle" dominant-baseline="central">7</text></g>
-  <g transform="translate(19.057,22.278) rotate(180) scale(0.9770,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.799" text-anchor="middle" dominant-baseline="central">8</text></g>
-  <g transform="translate(6.000,28.750) rotate(180) scale(1.0370,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6.231" text-anchor="middle" dominant-baseline="central">9</text></g>
-  <circle cx="12.500" cy="27.257" r="0.768" fill="#FFFFFF"/>
-  <rect x="17.746" y="28.398" width="2.508" height="0.704" fill="#FFFFFF"/>
+  <g transform="translate(5.999,9.250) rotate(180) scale(1.0243,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.515" text-anchor="middle" dominant-baseline="central">0</text></g>
+  <g transform="translate(12.500,9.224) rotate(180) scale(1.0557,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.561" text-anchor="middle" dominant-baseline="central">1</text></g>
+  <g transform="translate(19.001,9.250) rotate(180) scale(1.0243,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.515" text-anchor="middle" dominant-baseline="central">2</text></g>
+  <g transform="translate(5.957,15.728) rotate(180) scale(0.9804,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.907" text-anchor="middle" dominant-baseline="central">3</text></g>
+  <g transform="translate(12.500,15.716) rotate(180) scale(1.0025,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.975" text-anchor="middle" dominant-baseline="central">4</text></g>
+  <g transform="translate(19.043,15.728) rotate(180) scale(0.9804,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.907" text-anchor="middle" dominant-baseline="central">5</text></g>
+  <g transform="translate(5.957,22.272) rotate(180) scale(0.9804,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.907" text-anchor="middle" dominant-baseline="central">6</text></g>
+  <g transform="translate(12.500,22.284) rotate(180) scale(1.0025,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.975" text-anchor="middle" dominant-baseline="central">7</text></g>
+  <g transform="translate(19.043,22.272) rotate(180) scale(0.9804,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.907" text-anchor="middle" dominant-baseline="central">8</text></g>
+  <g transform="translate(5.999,28.750) rotate(180) scale(1.0243,1)"><text x="0" y="0" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="5.515" text-anchor="middle" dominant-baseline="central">9</text></g>
+  <circle cx="12.500" cy="27.422" r="0.677" fill="#FFFFFF"/>
+  <rect x="17.904" y="28.438" width="2.193" height="0.623" fill="#FFFFFF"/>
 </svg>

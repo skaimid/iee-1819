@@ -10,9 +10,9 @@
 
 | 子系统 | 锁定方案与关键指标 | 验证结果 |
 | :--- | :--- | :---: |
-| **光学系统（锁定方案 A2）** | `12×` Ø4.0 mm `f = 9.0 mm` 双凸 N-BK7 内缩共面微透镜（`α = 0.8242`，节距 `5.36 mm`）+ `1×` Ø22.0 mm `f = 45.0 mm` 平凸 N-BK7 公共主物镜；全现货标准球面镜 | 12 通道中心重合误差 **`≤ 0.001 mm`**，投影字高统一 **`13.5 mm`**，集成前防重影光栅后邻道重影 **`0.00%`** |
+| **光学系统（锁定方案 A2）** | `12×` Ø4.0 mm `f = 10.0 mm` 平凸 N-BK7 内缩共面微透镜（`α = 0.7918`，节距 `5.15 mm`）+ `1×` Ø20.0 mm `f = 50.0 mm` 平凸 N-BK7 公共主物镜；全现货标准球面镜 | 12 通道中心重合误差 **`≤ 0.004 mm`**，投影字高统一 **`10.5 mm`**，多色 RMS **`0.09–0.16 mm`**，集成前防重影光栅后邻道重影 **`0.00%`** |
 | **硬件电路（OpenPE）** | 25×38 mm 哑光黑 12 通道驱动背板（`12×` Bridgelux 2835 2700K CRI≥95 LED + `TM5020A` 恒流 SPI 驱动 + 左右 SMD 2.54mm 级联排针）+ 72×32 mm `ESP32-C3` Wi-Fi NTP 主控底板（含 `SN74AHCT125` 3.3V→5V 电平转换） | `ngspice-47` 实测 `I_LED = 35.29 mA`、纹波 `12.47 mV`；150ms 衰减 / 100ms 渐亮钨丝余晖平滑；黑 PETG 封闭盒最恶劣双通道常亮温升 `42.2 °C < 65 °C` |
-| **3D 打印结构（CadQuery）** | 4 层三明治模块化暗盒（单模块外廓 `29.5 × 42.5 × 62.2 mm`）+ 燕尾互锁键 + 4 位桌面并联主控底座；全套 11 个零件 **100% 免支撑 FDM 打印** | `11/11` STL 水密流形、最小壁厚 `0.90 mm ≥ 0.80 mm`；`manifold3d` 单模块 153 对 + 4 位整机 406 对 **0 处干涉碰撞**；有效光锥 0 遮挡、串光 100% 拦截 |
+| **3D 打印结构（CadQuery）** | 4 层三明治模块化暗盒（单模块外廓 `29.5 × 42.5 × 64.2 mm`，含 0.9mm 12 孔微透镜前压盖实现 **13 颗镜片全免胶机械夹紧**）+ 燕尾互锁键 + 4 位桌面并联主控底座；全套 12 个零件 **100% 免支撑 FDM 打印** | `12/12` STL 水密流形、最小壁厚 `0.90 mm ≥ 0.80 mm`；`manifold3d` 单模块 171 对 + 4 位整机 406 对 **0 处干涉碰撞**；有效光锥 0 遮挡、串光 100% 拦截 |
 
 ---
 
@@ -71,23 +71,24 @@
 - **单模块驱动背板**（约 `$0.85` / 位）：详见 [hardware/openpe_backplane/BOM_JLCPCB.csv](hardware/openpe_backplane/BOM_JLCPCB.csv)，打样时务必选择 **哑光黑阻焊**。
 - **ESP32-C3 主控底板**（约 `$2.55`）：详见 [hardware/openpe_master/BOM_JLCPCB.csv](hardware/openpe_master/BOM_JLCPCB.csv)。
 
-### 2. 光学物料（单模块，方案 A2）
-- **微透镜**：12× `Ø4.0 mm`、`f = 9.0 mm` 双凸 N-BK7 球面镜（淘宝/光学现货）
-- **主物镜**：1× `Ø22.0 mm`、`f = 45.0 mm` 平凸（PCX）N-BK7 球面镜（安装时**凸面朝向菲林**）
+### 2. 光学物料（单模块，方案 A2，全免胶装配）
+- **微透镜**：12× `Ø4.0 mm`、`f = 10.0 mm` 平凸（或双凸）N-BK7/K9 球面镜（若为平凸，装配时**平面朝向菲林、凸面朝向主物镜**）
+- **主物镜**：1× `Ø20.0 mm`、`f = 50.0 mm` 平凸（PCX）N-BK7/K9 球面镜（安装时**凸面朝向微透镜、平面朝向磨砂屏**）
 - **字模菲林**：交付 [optics/approach_a/mask_artwork_a.svg](optics/approach_a/mask_artwork_a.svg) 至淘宝激光照排/PCB 菲林出片服务（4000 DPI 高反差负片，黑度 OD ≥ 3.8），裁切为 `22.4 × 29.2 mm`
 - **背投磨砂屏**：`22.4 × 29.4 × 1.8 mm` 单面磨砂亚克力或喷砂 K9 玻璃（**磨砂面朝内对着透镜**，光面朝外）
 
 ### 3. 3D 打印参数与免支撑清单
-- **推荐耗材**：哑光黑 PETG 或 ABS（0.4 mm 喷嘴，0.20 mm 层高，3 圈外壁，100% 填充防漏光，**全套免支撑**）。
-- **单模块打印件**（`mechanical/stl/`）：
+- **推荐耗材**：哑光黑 PETG 或 ABS（0.4 mm 喷嘴，0.20 mm 层高，3 圈外壁，100% 填充防漏光，**全套 12 件免支撑**）。
+- **单模块打印件**（`mechanical/stl/`，共 9 件）：
   1. `layer1_pcb_carrier.stl`（背面朝下）
   2. `layer2_approach_a_honeycomb_baffle.stl`（背面朝下）
   3. `layer2_approach_a_film_clamp.stl`（平放）
-  4. `layer3_approach_a_lenslet_plate.stl`（集成 3×4 锥形前防重影光栅，菲林面朝下）
-  5. `layer3_approach_a_barrel.stl`（后端朝下）
-  6. `layer3_approach_a_main_retainer.stl`（平放，开口卡环）
-  7. `layer4_approach_a_front_bezel.stl`（正面遮光罩朝下压在纹理 PEI 板上）
-  8. `layer4_approach_a_screen_retainer.stl`（平放）
+  4. `layer3_approach_a_lenslet_plate.stl`（集成 3×4 锥形前防重影光栅与 12 沉孔微透镜座，菲林面朝下）
+  5. `layer3_approach_a_lenslet_cover.stl`（**0.9 mm 厚 12 孔微透镜前压盖**，平放打印 0% 悬垂，免胶三明治夹紧全部 12 颗微透镜）
+  6. `layer3_approach_a_barrel.stl`（后端朝下）
+  7. `layer3_approach_a_main_retainer.stl`（平放，开口弹性卡环）
+  8. `layer4_approach_a_front_bezel.stl`（正面遮光罩朝下压在纹理 PEI 板上）
+  9. `layer4_approach_a_screen_retainer.stl`（平放）
 - **标准紧固件（每位）**：4× M2×3.2×4.0 mm 黄铜热熔螺母（压入 Layer 4 四角）+ 4× M2 圆柱头内六角螺丝（从 Layer 1 背面锁紧）。
 - **4 位时钟拼装件**：`ganging_dovetail_key_rear.stl` × 6、`ganging_dovetail_key_front.stl` × 6、`master_baseboard_cradle_4digit.stl` × 1。
 
