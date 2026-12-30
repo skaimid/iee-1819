@@ -1,0 +1,48 @@
+{
+  "boardName": "AIO_XIAO_TypeC",
+  "placedCount": 19,
+  "wireErrors": [],
+  "ncErrors": [],
+  "drcBool": false,
+  "drcViolationCount": 1,
+  "drcViolations": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "2529a9b197a70ab7",
+          "sheet": "44e6870e0886e369",
+          "name": "U1($1I65)"
+        },
+        {
+          "primitiveId": "8b779b293787c0d3",
+          "sheet": "44e6870e0886e369",
+          "name": "C2($1I74)"
+        },
+        {
+          "primitiveId": "d697676c31d8c03b",
+          "sheet": "44e6870e0886e369",
+          "name": "C3($1I77)"
+        }
+      ]
+    }
+  ],
+  "_files": [
+    {
+      "name": "AIO_XIAO_TypeC_netlist.net",
+      "bytes": 26567,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_netlist.net"
+    },
+    {
+      "name": "AIO_XIAO_TypeC_SCH_BOM.csv",
+      "bytes": 1538,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_SCH_BOM.csv"
+    },
+    {
+      "name": "AIO_XIAO_TypeC_SCH.png",
+      "bytes": 705341,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_SCH.png"
+    }
+  ]
+}

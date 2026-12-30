@@ -173,10 +173,30 @@ for (const comp of args.components) {
   placedReport.push({ ref: comp.ref, name: comp.name, primitiveId, pinCount: pins.length });
 }
 
-// 3. Wait for persist & canvas rebuild, then save
+// 3. Wait for persist & canvas rebuild, apply optional BOM/comment metadata overrides, then save
 await eda.sch_SourceDocument.waitForPersistReady({ projectId: ctx.projectId, timeoutMs: 60000 }).catch(() => {});
 await sleep(1500);
 await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 }).catch(() => {});
+
+const compsWithOverrides = args.components.filter((c) => c.modifyProps && Object.keys(c.modifyProps).length > 0);
+if (compsWithOverrides.length > 0) {
+  const canvasComps = await eda.sch_PrimitiveComponent.getAll().catch(() => []);
+  const byDes = {};
+  for (const cc of canvasComps) {
+    const d = cc.getState_Designator ? cc.getState_Designator() : '';
+    if (d) byDes[d] = cc.getState_PrimitiveId();
+  }
+  for (const c of compsWithOverrides) {
+    const pid = byDes[c.ref];
+    if (pid) {
+      await eda.sch_PrimitiveComponent.modify(pid, c.modifyProps).catch((e) => {
+        wireErrors.push({ ref: c.ref, modifyProps: String(e) });
+      });
+    }
+  }
+  await sleep(500);
+}
+
 await eda.sch_Document.save();
 await sleep(1000);
 await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 }).catch(() => {});

@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MECHANICAL_DIR = PROJECT_ROOT / "mechanical"
 PCB_JSON_PATH = PROJECT_ROOT / "hardware" / "pcb_mechanical_interface.json"
+XIAO_JSON_PATH = PROJECT_ROOT / "hardware" / "pcb_xiao_mechanical_interface.json"
 OPTICS_A_JSON_PATH = PROJECT_ROOT / "optics" / "approach_a" / "optical_interface.json"
 OPTICS_B_JSON_PATH = PROJECT_ROOT / "optics" / "approach_b" / "optical_interface.json"
 
@@ -540,6 +541,13 @@ def load_optical_spec(approach: str, pcb: PCBSpec) -> OpticalSpec:
         ]
 
     return spec
+
+
+def load_xiao_interface_spec(path: Path = XIAO_JSON_PATH) -> Dict[str, Any]:
+    """Load hardware/pcb_xiao_mechanical_interface.json for Variant 3 (AIO_XIAO_TypeC)."""
+    if not path.exists():
+        raise FileNotFoundError(f"Variant 3 XIAO mechanical interface JSON not found: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def compute_housing_envelope(pcb: PCBSpec, mp: MechanicalParams) -> Dict[str, float]:

@@ -240,3 +240,74 @@ Reference: *Shenzhen Titan Micro Electronics TM5020A Official Datasheet*.
 - [ ] **USB-C & Diff Pair:** Two **independent** `5.1 kΩ` pulldowns on `A5` (`CC1`) and `B5` (`CC2`); `A6↔B6` and `A7↔B7` tightly bridged (`<= 1.0 mm`); `USBLC6-2SC6` (`C7519`) inline at connector; `2× 22 Ω` (`C23345`) near ESP32; `D+/D-` routed as `90 Ω` GCPW (`W=0.35`, `S=0.18`, `G=0.22 mm`), `|ΔL| <= 0.50 mm`, uninterrupted GND reference plane.
 - [ ] **TM5020A & Power:** `R_EXT` Kelvin-routed directly to Pin 1 (`GND`); `/OE` pulled up `10 kΩ` to `VDD`; `R_EXT = 510 Ω` (`C23193`) for V1 `5V` (`34.7 mA`) and `910 Ω` (`C23264`) or `1 kΩ` (`C21190`) for V2 AIO `3.3V` (`<= 20 mA` datasheet-strict); `AMS1117-3.3` Tab Pin 4 poured to `+3.3V` (NOT `GND`); `SN74AHCT125PWR` (`C36365`) all `OE#` tied to `GND`.
 - [ ] **Zero DRC / ERC Errors:** Zero unrouted ratsnest airwires, zero courtyard overlaps (`>= 0.25 mm` body gap), zero silkscreen-on-pad, zero copper-to-edge `< 0.30 mm` (except edge-aligned connectors/antenna cutout).
+
+---
+
+## 8. Variant 3 (`AIO_XIAO_TypeC`) — Hand-Solder-Friendly Seeed Studio XIAO Backplane Specification
+
+> **Design Goal:** Ultra-simple, beginner-friendly single-module `25.0 × 38.0 mm` standalone backplane (**only 19 total components / 6 unique BOM lines**, zero fine-pitch LGA, zero USB-C / LDO / ESD soldering) using a **Seeed Studio XIAO** module (**ESP32C3 / ESP32C6 / ESP32S3 pin-compatible**) mounted horizontally on `B.Cu` via **14-pin castellated SMD pads**, with its built-in **USB Type-C port exiting cleanly from the right (`+X`) side edge** so the module sits flat on a desk. Synchronized mechanical spec: [pcb_xiao_mechanical_interface.json](file:///Users/rico/Desktop/iee-1819/hardware/pcb_xiao_mechanical_interface.json).
+
+### 8.1 Official Seeed Studio XIAO Mechanical & Castellated SMD Footprint Spec
+Verified from Seeed Studio official XIAO ESP32C3 (`113991054`, LCSC **`C18212168`**), XIAO ESP32S3 (`113991114`, LCSC **`C20467913`**), XIAO ESP32C6 (`113991254`), and live LCEDA Pro footprint geometry:
+
+| Parameter | Official Verified Specification | Design / Layout Rule |
+| :--- | :---: | :--- |
+| **XIAO PCB Outline (`L × W`)** | **`21.00 × 17.80 mm`** *(nominal `21.0 × 17.5–17.8 mm`)* | Oriented **horizontally**: `21.0 mm` along `X`, `17.8 mm` along `Y` |
+| **XIAO PCB Thickness** | **`1.20–1.60 mm`** (budget `1.60 mm` worst-case) | Total height from `B.Cu` to top of XIAO USB-C shell = **`5.00 mm`** (`5.20 mm` with solder fillet) |
+| **Castellated Pin Grid** | **2 × 7 pins**, **`2.54 mm` pitch**, **`15.24 mm` hole-row spacing** | Universal carrier SMD pads: **`3.00 × 1.70 mm`** at `±8.64 mm` (`17.28 mm` center-to-center -> extends **`1.24 mm` proud** past the `±8.90 mm` XIAO edge for effortless hand-iron fillets, `0.84 mm` pad-to-pad gap) |
+| **USB Type-C Protrusion** | **`+1.38 mm`** past XIAO PCB edge (`8.94 mm` wide × `3.26 mm` tall) | Pure single-sided SMD receptacle on XIAO — **NO underside protruding shield legs**, so **zero PCB cutout slot required** |
+| **Underside Test/BAT/JTAG Pads** | **Model-dependent!** C3 (`BAT±/JTAG/PAD`), S3 (`D±/EPAD`), C6 (`BAT±/BOOT/3V3/JTAG`) sit at **different coordinates** | **MANDATORY UNIVERSAL RULE:** Use a **14-pad-only** SMD footprint (e.g. LCEDA ref `C9900180491` `COMM-SMD_14P-L21.2-W17.8-P2.54-TL` or clone `C18212168` omitting pads `15–23`) and enforce a **100% solder-mask-covered `B.Cu` copper & untented-via keepout** over the entire inner `19.0 × 14.0 mm` window (`X ∈ [-7.50, +11.50] mm`, `Y ∈ [-9.50, +4.50] mm`)! |
+| **Antenna / IPEX End (`-X`)** | XIAO C6 ceramic antenna & C3/S3 u.FL connector sit at `-X` short edge (`X = -8.50 mm`) | Reserve `4.00 mm` wide RF/coax zone **`X ∈ [-12.50, -8.00] mm`**, **`Y ∈ [-11.40, +6.40] mm`** copper-free on `B.Cu` (gives unobstructed ceramic radiation on C6 and `R >= 3 mm` coax bend radius for C3/S3 u.FL pigtail routed to inner rear PETG wall) |
+
+### 8.2 Cross-Model Safe GPIO Mapping (XIAO ESP32C3 + ESP32C6 + ESP32S3)
+Every strapping, USB, UART0 boot-log, and RF-switch hazard across all three Espressif SoCs was audited (`D0`: C3 `GPIO2` strap / C6 `GPIO0` strap; `D2`: S3 `GPIO3` JTAG strap; `D6/D7`: UART0 TX/RX boot log; `D8`: C3 `GPIO8` strap; `D9`: C3 `GPIO9` BOOT strap). All 3 SoCs feature a full GPIO Matrix supporting hardware SPI + 20 kHz LEDC PWM on any general-purpose pin:
+
+| Function | XIAO Pin (Pad #) | XIAO ESP32C3 | XIAO ESP32C6 | XIAO ESP32S3 | TM5020A Pin | Pull-Up / Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`OE_N` (20 kHz PWM)** | **`D1` (Pad 2)** | `GPIO3` | `GPIO1` | `GPIO2` | Pin `21` (`OE`) | **Mandatory `10 kΩ` (`R2`, `C25804`) pull-up to `+3V3`** so LEDs stay cleanly OFF during boot/reset |
+| **`SPI_LATCH`** | **`D3` (Pad 4)** | `GPIO5` | `GPIO21` | `GPIO4` | Pin `4` (`LE`) | Strapping-free across C3, C6, S3 |
+| **`SPI_DATA`** | **`D4` (Pad 5)** | `GPIO6` | `GPIO22` | `GPIO5` | Pin `2` (`SDI`) | Strapping-free across C3, C6, S3 |
+| **`SPI_CLK`** | **`D5` (Pad 6)** | `GPIO7` | `GPIO23` | `GPIO6` | Pin `3` (`CLK`) | Strapping-free across C3, C6, S3 |
+| **`+3V3` Logic** | **`3V3` (Pad 12)** | `3V3` out (`500–700 mA`) | `3V3` out (`600–700 mA`) | `3V3` out (`600–700 mA`) | Pin `24` (`VDD`) | Decouple with `C3 = 100 nF` (`C14663`) within `<= 2 mm` of Pin 24 |
+| **`+5V` LED Rail** | **`5V` (Pad 14)** | `VBUS` via `500 mA` F1 | `VBUS` (`~4.6–4.9 V`) | `VBUS` (`~4.85–5.0 V`) | `D1–D12` Anodes (`+`) | Decouple with `C1 = 10 µF` (`C15850`) + `C2 = 100 nF` (`C14663`) |
+| **`GND`** | **`GND` (Pad 13)** | `GND` | `GND` | `GND` | Pin `1` (`GND`) | Solid GND plane + isolated Kelvin trace from `R1` (`R_EXT`) to Pin 1 |
+
+> [!NOTE]
+> **Power & TM5020A Headroom Check:** On XIAO C3/S3/C6, the `5V` pin sources USB `VBUS` (`~4.6–5.0 V` accounting for C3 `500 mA` fuse or C6 `LMBR4010` 1A Schottky drop). With `TM5020A` at `VDD = 3.3 V` (`V_IH = 2.31 V`, direct 3.3V XIAO GPIO drive, `V_OUT` withstand `11 V` official datasheet limit > `5 V` LED rail) and **`R_EXT = 910 Ω 1%` (`C23264`) -> `I_LED = 19.45 mA <= 20 mA` datasheet limit** (or Basic `1.0 kΩ` `C21190` -> `17.70 mA`):
+> - Worst-case 2-digit cross-fade LED draw = **`38.9 mA`** (`<< 500 mA` fuse / `1 A` Schottky limit; nominal 1-digit @ `36%` PWM = **`7.0 mA` avg**, identical luminance to Variant 1/2!).
+> - Minimum LED headroom = `4.60 V - 2.90 V = 1.70 V >> 0.50 V` TM5020A saturation knee -> rock-solid constant-current regulation across all 3 XIAO models.
+> - **Back-feed note:** Variant 3 is powered exclusively via XIAO's built-in USB Type-C port (no external 5V supply connected to the `5V` pin), so no external back-feed Schottky diode is required on the carrier PCB.
+
+### 8.3 Exact `25.0 × 38.0 mm` PCB Floorplan & `layer1_pcb_carrier_xiao.stl` Housing Cutout
+Board coordinate system: Origin `(0, 0)` = PCB center, `X ∈ [-12.50, +12.50] mm`, `Y ∈ [-19.00, +19.00] mm`, `Z = 0.00 mm` at PCB front (`F.Cu`), `Z = -1.60 mm` at PCB rear (`B.Cu`).
+
+- **Top Layer (`F.Cu` ONLY):** Identical to Variant 1 & 2 — 12× Bridgelux 2835 LEDs (`C21639175`) at exact `6.50 × 6.50 mm` pitch (`0.0000 mm` error vs `optical_interface.json`), matte-black solder mask, zero other components, all vias tented.
+- **4× M2 Mounting Holes (`Ø2.20 mm` NPTH, `Ø4.50 mm` screw keepout, `Ø5.40 mm` housing standoff boss):** `(±10.30, ±16.80) mm`.
+- **Bottom Layer (`B.Cu`) Exact Component Placement:**
+  - **`U1` (Seeed Studio XIAO, horizontal, USB-C pointing `+X`):**
+    - Geometric PCB center = **`(+2.00, -2.50) mm`** -> XIAO PCB spans **`X ∈ [-8.50, +12.50] mm`**, **`Y ∈ [-11.40, +6.40] mm`**; outer 14 castellated pads span **`X ∈ [-6.47, +10.47] mm`**, **`Y ∈ [-12.64, +7.64] mm`** (stays **`>= 1.63 mm` clear** of bottom M2 `Ø5.40 mm` housing bosses!).
+    - **Pad Row Polarity on `B.Cu` (USB-C facing `+X`):**
+      - **Top row (`Y = +6.14 mm`, pads `+4.64..+7.64 mm`, directly facing `TM5020A`!):** Left-to-Right = `D7(8), D8(9), D9(10), D10(11), 3V3(12), GND(13), 5V(14)`.
+      - **Bottom row (`Y = -11.14 mm`, pads `-12.64..-9.64 mm`):** Left-to-Right = `D6(7), D5(6), D4(5), D3(4), D2(3), D1(2), D0(1)`.
+    - **Note for `C18212168` footprint origin:** Because `C18212168` origin is shifted `+0.64 mm` toward USB-C (`Y_body_center = -0.64 mm` in footprint local coords), if placing `C18212168` directly on `B.Cu` rotated so USB-C faces `+X`, place its footprint origin at **`(+2.64, -2.50) mm`** so its physical PCB right edge lands at exact `X = +12.50 mm`! (If using centered `COMM-SMD_14P-L21.2-W17.8-P2.54-TL` / custom centered 14P footprint, place origin at exact `(+2.00, -2.50) mm`.)
+  - **`U2` (`TM5020A` SSOP-24, `C2980109`, horizontal `rot = 0°`):** Centered at **`(0.00, +13.00) mm`** (`X ∈ [-4.35, +4.35] mm`, `Y ∈ [+10.00, +16.00] mm` -> `2.36 mm` clear of XIAO top pads, `3.00 mm` from top edge, `3.30 mm` clear of top M2 `Ø5.40 mm` bosses!).
+  - **Passives (`B.Cu`, flanking `U2` below `Y = +13.6 mm` to clear top M2 bosses):**
+    - Left of `U2` (`X ∈ [-11.50, -5.00] mm`, `Y ∈ [+8.80, +13.60] mm`): `C1` (`10 µF 0805`), `C2` (`100 nF 0603`), `C3` (`100 nF 0603` adjacent to Pin 24 `VDD`).
+    - Right of `U2` (`X ∈ [+5.00, +11.50] mm`, `Y ∈ [+8.80, +13.60] mm`): `R1` (`910 Ω 0603`, adjacent to Pin 23 `R-EXT` with Kelvin trace directly to Pin 1 `GND`), `R2` (`10 kΩ 0603`, adjacent to Pin 21 `/OE`).
+- **3D-Printed Rear Cap (`layer1_pcb_carrier_xiao.stl`) Cutout & Envelope Spec:**
+  - Outer envelope matches identical `29.5 × 42.5 mm` Layers 2–4 drop-in interface (`wall_side_x = 2.00 mm`, `+X` wall spans `X ∈ [+12.75, +14.75] mm`).
+  - Rear cavity floor `Z_cavity_floor = -8.40 mm` (`6.80 mm` clear behind `B.Cu`, clearing `5.20 mm` XIAO height + internal FPC antenna clearance), rear exterior wall `Z_rear = -10.40 mm` (`2.00 mm` solid backplate).
+  - **Right-Edge (`+X`) USB Type-C Cable-Boot Cutout:**
+    - `Y_center = -2.50 mm`, **`width_y = 13.00 mm`** (`Y ∈ [-9.00, +4.00] mm` — clears `12.0 mm` cable overmolds and stays `0.70 mm` clear of lower dovetail boss `Y = -9.70 mm` and `5.70 mm` clear of upper dovetail boss `Y = +9.70 mm`!).
+    - `Z_center = -5.00 mm`, **`height_z = 6.80 mm`** (`Z ∈ [-8.40, -1.60] mm`, corner radius `1.2 mm` — clears `6.5 mm` cable overmold while leaving `1.60 mm` solid top lip `[ -1.60, 0.00 ]` for the Layer 1–2 light-trap tongue and `2.00 mm` solid rear backplate!).
+
+### 8.4 Variant 3 (`AIO_XIAO_TypeC`) Verified LCSC BOM (19 Components / 6 Unique Lines)
+| Designators | Qty | Component | Verified LCSC | Layer | Key Requirement |
+| :--- | :-: | :--- | :---: | :---: | :--- |
+| `D1–D12` | 12 | Bridgelux Thrive 2835 2700K CRI 97 LED | **`C21639175`** | Top (`F.Cu`) | Exact `6.50 × 6.50 mm` grid |
+| `U1` | 1 | Seeed Studio XIAO ESP32C3 (`113991054`) *(or C6 / S3 `C20467913`)* | **`C18212168`** | Bottom (`B.Cu`) | 14-pad castellated SMD (`3.0×1.7 mm`), central keepout |
+| `U2` | 1 | Titan Micro `TM5020A` 16-ch CC Driver (SSOP-24) | **`C2980109`** | Bottom (`B.Cu`) | `VDD = +3V3`, Pin 5 symbol name `"OUTO"` |
+| `R1` | 1 | `910 Ω ±1% 0603` (`R_EXT`, `19.45 mA <= 20 mA`) *(alt Basic `1 kΩ` `C21190`)* | **`C23264`** | Bottom (`B.Cu`) | Kelvin GND trace directly to `U2` Pin 1 |
+| `R2` | 1 | `10 kΩ ±1% 0603` Basic (`/OE` pull-up to `+3V3`) | **`C25804`** | Bottom (`B.Cu`) | Prevents LED flash during MCU boot |
+| `C1` | 1 | `10 µF 25V X5R 0805` Basic (`+5V` LED rail bulk) | **`C15850`** | Bottom (`B.Cu`) | Close to XIAO `5V`/`GND` pads |
+| `C2`, `C3` | 2 | `100 nF 50V X7R 0603` Basic (`C2`: `+5V`, `C3`: `U2 VDD`) | **`C14663`** | Bottom (`B.Cu`) | `C3` within `<= 2 mm` of `U2` Pin 24 |

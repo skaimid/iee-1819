@@ -39,6 +39,55 @@ def extrude_rounded_box(
     return rounded_rect_wire(wp, width, height, radius).extrude(dz)
 
 
+def extrude_rounded_box_x(
+    x0: float,
+    x1: float,
+    width_y: float,
+    height_z: float,
+    radius: float = 0.0,
+    center_yz: Tuple[float, float] = (0.0, 0.0),
+) -> cq.Workplane:
+    """Create a solid prism spanning [x0, x1] along +X with rounded YZ corners."""
+    dx = x1 - x0
+    assert dx > 0, f"Invalid X span [{x0}, {x1}]"
+    wp = cq.Workplane("YZ").workplane(offset=x0).center(center_yz[0], center_yz[1])
+    return rounded_rect_wire(wp, width_y, height_z, radius).extrude(dx)
+
+
+def loft_rounded_box_x(
+    x0: float,
+    x1: float,
+    w0_y: float,
+    h0_z: float,
+    r0: float,
+    w1_y: float,
+    h1_z: float,
+    r1: float,
+    center_yz: Tuple[float, float] = (0.0, 0.0),
+) -> cq.Workplane:
+    """Create a ruled loft spanning [x0, x1] along +X between two rounded YZ rectangles."""
+    dx = x1 - x0
+    assert dx > 0, f"Invalid X loft span [{x0}, {x1}]"
+
+    def _yz_wire(x: float, wy: float, hz: float, r: float) -> cq.Wire:
+        rc = min(max(r, 0.0), wy / 2.0 - 0.05, hz / 2.0 - 0.05)
+        sk = cq.Sketch().rect(wy, hz).vertices().fillet(rc) if rc > 0.02 else cq.Sketch().rect(wy, hz)
+        face = (
+            cq.Workplane("YZ")
+            .workplane(offset=x)
+            .center(center_yz[0], center_yz[1])
+            .placeSketch(sk)
+            .extrude(0.01)
+            .faces("<X")
+            .val()
+        )
+        return face.outerWire()
+
+    w0 = _yz_wire(x0, w0_y, h0_z, r0)
+    w1 = _yz_wire(x1, w1_y, h1_z, r1)
+    return cq.Workplane(obj=cq.Solid.makeLoft([w0, w1], ruled=True))
+
+
 def extrude_rect_tube(
     outer_x: float,
     outer_y: float,

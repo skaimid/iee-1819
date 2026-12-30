@@ -1,6 +1,7 @@
 {
   "synced": {
     "pcb": true,
+    "pcb_xiao": true,
     "approach_a": true,
     "approach_b": true
   },
@@ -88,6 +89,51 @@
         "z_max": 1.4000000000000001,
         "z_cavity_floor": -6.95,
         "z_pcb_seat": -1.62
+      }
+    },
+    "layer1_pcb_carrier_xiao": {
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer1_pcb_carrier_xiao.stl",
+      "step": "/Users/rico/Desktop/iee-1819/mechanical/step/layer1_pcb_carrier_xiao.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "variant": "aio_xiao_typec",
+        "z_min": -10.4,
+        "z_max": 1.4000000000000001,
+        "z_cavity_floor": -8.4,
+        "z_pcb_seat": -1.62,
+        "dovetail_ys": [
+          -12.8,
+          12.8
+        ],
+        "dovetail_z0": -10.4,
+        "dovetail_z1": -2.0,
+        "dovetail_backing_wall_mm": 0.95,
+        "usbc_cutout_inner_mm": {
+          "y_min": -9.0,
+          "y_max": 4.0,
+          "z_min": -8.4,
+          "z_max": -1.6,
+          "corner_radius": 1.2
+        },
+        "usbc_cutout_outer_step_mm": {
+          "x_start": 13.8,
+          "x_chamfer_start": 14.55,
+          "inner_wall_step_mm": 1.05,
+          "y_min": -9.3,
+          "y_max": 4.3,
+          "z_min": -8.700000000000001,
+          "z_max": -1.1,
+          "outer_chamfer_y_range": [
+            -9.5,
+            4.5
+          ],
+          "outer_chamfer_z_range": [
+            -8.9,
+            -0.9
+          ],
+          "top_rim_min_wall_mm": 0.9,
+          "bottom_rim_min_wall_mm": 1.5
+        }
       }
     },
     "layer2_approach_a_honeycomb_baffle": {

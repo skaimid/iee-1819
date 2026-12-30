@@ -31,6 +31,16 @@
       "pageUuid": "9e3c7e83baa21413",
       "pcbName": "PCB_Master_ESP32C3_TypeC",
       "pcbUuid": "b5d66ef4a9c30304"
+    },
+    "AIO_XIAO_TypeC": {
+      "boardName": "AIO_XIAO_TypeC",
+      "boardUuid": "bdc58bdb3b825f11",
+      "schematicName": "SCH_AIO_XIAO_TypeC",
+      "schematicUuid": "4a971a67b441b2e9",
+      "pageName": "P1",
+      "pageUuid": "44e6870e0886e369",
+      "pcbName": "PCB_AIO_XIAO_TypeC",
+      "pcbUuid": "cbaa8f83acf59afe"
     }
   }
 }

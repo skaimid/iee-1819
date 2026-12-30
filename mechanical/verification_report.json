@@ -2,6 +2,7 @@
   "overall_pass": true,
   "synced": {
     "pcb": true,
+    "pcb_xiao": true,
     "approach_a": true,
     "approach_b": true
   },
@@ -73,6 +74,41 @@
       "fits_fdm_bed": true,
       "overhang_area_mm2": 74.29,
       "overhang_pct": 1.39,
+      "wall_ge_080_slices_ok": true,
+      "passed": true
+    },
+    "layer1_pcb_carrier_xiao": {
+      "name": "layer1_pcb_carrier_xiao",
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer1_pcb_carrier_xiao.stl",
+      "orientation": "rear_down_z_up",
+      "watertight": true,
+      "winding_consistent": true,
+      "manifold_edges_ok": true,
+      "non_manifold_edges": 0,
+      "volume_mm3": 4916.03,
+      "triangles": 10642,
+      "bbox_assembled_mm": {
+        "x": [
+          -14.75,
+          14.75
+        ],
+        "y": [
+          -21.25,
+          21.25
+        ],
+        "z": [
+          -10.4,
+          1.4
+        ]
+      },
+      "print_extents_mm": [
+        29.5,
+        42.5,
+        11.8
+      ],
+      "fits_fdm_bed": true,
+      "overhang_area_mm2": 92.75,
+      "overhang_pct": 1.54,
       "wall_ge_080_slices_ok": true,
       "passed": true
     },
@@ -472,7 +508,12 @@
       "rabbet_tongue_and_skirt_mm": 0.95,
       "main_lens_barrel_min_wall_mm": 2.1,
       "dovetail_backing_wall_l4_mm": 2.1,
-      "bezel_front_wall_mm": 1.8
+      "bezel_front_wall_mm": 1.8,
+      "xiao_rear_wall_mm": 2.0,
+      "xiao_dovetail_backing_wall_mm": 0.95,
+      "xiao_usbc_inner_step_wall_mm": 1.05,
+      "xiao_usbc_top_rim_min_wall_mm": 0.9,
+      "xiao_usbc_bottom_rim_min_wall_mm": 1.5
     },
     "min_wall_mm": 0.9,
     "walls_ge_080_ok": true,
@@ -515,7 +556,49 @@
       "collision_count": 0,
       "collisions": [],
       "passed": true
+    },
+    "variant3_aio_xiao_typec": {
+      "assembly": "variant3_aio_xiao_typec_full_module",
+      "part_count": 20,
+      "total_pairs": 190,
+      "aabb_overlapping_pairs": 43,
+      "collision_count": 0,
+      "collisions": [],
+      "passed": true
     }
+  },
+  "variant3_usbc_clearance": {
+    "usbc_shell_vs_layer1_overlap_mm3": 0.0,
+    "overmold_12x6p5_coaxial_vs_layer1_mm3": 0.0,
+    "overmold_12x6p5_coaxial_vs_layer2_mm3": 0.0,
+    "overmold_12x6p5_coaxial_vs_dovetail_keys_mm3": 0.0,
+    "overmold_12x6p5_cutout_centered_vs_layer1_mm3": 0.0,
+    "overmold_12x6p5_cutout_centered_vs_layer2_mm3": 0.0,
+    "overmold_12x6p5_cutout_centered_vs_dovetail_keys_mm3": 0.0,
+    "clearances_mm": {
+      "xiao_to_cavity_floor_z_mm": 1.8,
+      "xiao_pcb_x_to_inner_wall_mm": 0.25,
+      "rf_left_pocket_width_x_mm": 4.25,
+      "usbc_shell_to_inner_cutout_y_mm": 2.0,
+      "usbc_shell_to_inner_cutout_z_min_mm": 1.9,
+      "usbc_shell_to_inner_cutout_z_max_mm": 1.2,
+      "overmold_12x6p5_coaxial_to_outer_step_y_mm": 0.8,
+      "overmold_12x6p5_coaxial_to_outer_step_z_min_mm": 0.8,
+      "overmold_12x6p5_coaxial_to_outer_step_z_max_mm": 0.3,
+      "overmold_axial_to_inner_step_x_mm": 0.08,
+      "outer_chamfer_to_lower_dovetail_slot_y_mm": 1.4,
+      "outer_chamfer_to_upper_dovetail_slot_y_mm": 6.4,
+      "outer_chamfer_to_lower_m2_boss_y_mm": 4.6,
+      "outer_chamfer_to_upper_m2_boss_y_mm": 9.6
+    },
+    "printability": {
+      "orientation": "rear_down_z_up",
+      "usbc_top_bridge_span_mm": 10.6,
+      "supports_required": 0,
+      "dense_10slice_wall_ge_080_ok": true,
+      "support_free_ok": true
+    },
+    "passed": true
   },
   "optical_clearance": {
     "approach_a": {

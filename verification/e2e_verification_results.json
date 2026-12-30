@@ -78,10 +78,21 @@
         "passed": true
       },
       {
+        "gate": "variant3_xiao_pcb_vs_optics_12led_xy_alignment",
+        "max_err_mm": 0.0,
+        "passed": true
+      },
+      {
         "gate": "optics_vs_cad_z_stack_alignment",
         "z_film_err_mm": 0.0,
         "z_screen_err_mm": 0.0,
         "synced": true,
+        "passed": true
+      },
+      {
+        "gate": "variant3_xiao_cad_envelope_sync",
+        "z_cavity_floor_mm": -8.4,
+        "z_rear_mm": -10.4,
         "passed": true
       },
       {
@@ -95,7 +106,7 @@
     "checks": [
       {
         "gate": "all_stls_watertight_manifold_bedfit",
-        "part_count": 13,
+        "part_count": 14,
         "passed": true
       },
       {
@@ -113,6 +124,26 @@
         "gate": "ganged_4digit_cradle_zero_collisions",
         "pairs_checked": 406,
         "collisions": 0,
+        "passed": true
+      },
+      {
+        "gate": "variant3_xiao_stl_watertight_and_support_free",
+        "watertight": true,
+        "overhang_pct": 1.54,
+        "supports_required": 0,
+        "passed": true
+      },
+      {
+        "gate": "variant3_xiao_full_assembly_zero_collisions",
+        "part_count": 20,
+        "pairs_checked": 190,
+        "collisions": 0,
+        "passed": true
+      },
+      {
+        "gate": "variant3_xiao_usbc_shell_and_overmold_clearance",
+        "shell_overlap_mm3": 0.0,
+        "overmold_overlap_mm3": 0.0,
         "passed": true
       },
       {

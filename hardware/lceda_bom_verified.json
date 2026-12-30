@@ -71,7 +71,8 @@
       "datasheetUrl": "https://item.szlcsc.com/datasheet/BXEN-27S-11M-3C-00-0-3/23064832.html",
       "boards": [
         "backplane_v1",
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "ANODE (+, smaller pad at x=+1.08mm, connect to +5V)",
@@ -447,7 +448,8 @@
       "datasheetUrl": "https://item.szlcsc.com/datasheet/TM5020A/3400188.html",
       "boards": [
         "backplane_v1",
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "GND (Kelvin return for R_EXT & logic/LED sink ground)",
@@ -1644,7 +1646,8 @@
       "boards": [
         "backplane_v1",
         "master_v1",
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "TERM_1",
@@ -1765,7 +1768,8 @@
       "boards": [
         "backplane_v1",
         "master_v1",
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "TERM_1",
@@ -1942,7 +1946,8 @@
       "jlcpcbPartClass": "Extended Part",
       "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF9100T5E/23991.html",
       "boards": [
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "TERM_1",
@@ -2001,7 +2006,8 @@
       "jlcpcbPartClass": "Basic Part",
       "datasheetUrl": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
       "boards": [
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "TERM_1",
@@ -2122,7 +2128,8 @@
       "boards": [
         "backplane_v1",
         "master_v1",
-        "aio_v2"
+        "aio_v2",
+        "aio_xiao_typec"
       ],
       "pinMap": {
         "1": "TERM_1",
@@ -2354,6 +2361,279 @@
         }
       },
       "notes": "Compact 2-pin 3.95x2.90x2.00mm SMD tactile switch fitting the 25x38mm Variant 2 AIO rear floorplan (replaces oversized 5.1x5.1mm C318884 on AIO)."
+    },
+    "mcu_xiao_esp32c3": {
+      "lcsc": "C18212168",
+      "name": "113991054",
+      "uuid": "7aad61223aa5499e82505c9d14818573",
+      "symbolUuid": "1c43cfbb3e264fc5a980389b87c64a99",
+      "symbolName": "113991054",
+      "footprintUuid": "0273c63d94854a628e4cc044312d97fc",
+      "footprintName": "CONN-SMD_113991054",
+      "model3DName": "CONN-SMD_113991054",
+      "manufacturer": "Seeed(矽递科技)",
+      "mpn": "113991054",
+      "supplierFootprint": "SMD,21x17.8mm",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/113991054/19380951.html",
+      "boards": [
+        "aio_xiao_typec"
+      ],
+      "originNote": "In C18212168 (CONN-SMD_113991054), PCB body spans X=[-8.9,+8.9]mm, Y=[-11.14,+9.86]mm (center Y=-0.64mm); USB-C shell protrudes to Y=+11.24mm (+1.38mm past PCB edge). Pins 1..14 are outer 2x7 castellated SMD pads (3.0x2.0mm at X=+/-8.50mm, 2.54mm pitch). Pins 15..23 are C3-specific underside test/BAT/JTAG pads — LEAVE STRICTLY NC (or use 14-pad-only universal footprint) for full C3/C6/S3 cross-compatibility!",
+      "pinMap": {
+        "1": "D0 (C3=GPIO2 [STRAPPING - DO NOT USE], C6=GPIO0, S3=GPIO1) -> NC",
+        "2": "D1 (C3=GPIO3, C6=GPIO1, S3=GPIO2 — 100% SAFE) -> TM5020A OE_N (20kHz PWM + 10k pull-up to 3V3)",
+        "3": "D2 (C3=GPIO4, C6=GPIO2, S3=GPIO3 [JTAG STRAP]) -> NC",
+        "4": "D3 (C3=GPIO5, C6=GPIO21, S3=GPIO4 — 100% SAFE) -> TM5020A LE (SPI_LATCH)",
+        "5": "D4 (C3=GPIO6, C6=GPIO22, S3=GPIO5 — 100% SAFE) -> TM5020A SDI (SPI_DATA)",
+        "6": "D5 (C3=GPIO7, C6=GPIO23, S3=GPIO6 — 100% SAFE) -> TM5020A CLK (SPI_CLK)",
+        "7": "D6 (U0TXD boot log) -> NC",
+        "8": "D7 (U0RXD) -> NC",
+        "9": "D8 (C3=GPIO8 [STRAPPING]) -> NC",
+        "10": "D9 (C3=GPIO9 [BOOT STRAPPING]) -> NC",
+        "11": "D10 (C3=GPIO10, C6=GPIO18, S3=GPIO9) -> NC (spare safe GPIO)",
+        "12": "3V3 (Onboard 3.3V regulated output, 500-700mA) -> +3V3 rail (TM5020A VDD + R2 pull-up)",
+        "13": "GND -> Main GND plane",
+        "14": "5V (USB VBUS output, ~4.6-4.9V) -> +5V LED anode rail (12x 2835 LEDs + C1/C2 decoupling)",
+        "15": "BAT+ (Underside C3 pad — DO NOT CONNECT / NC)",
+        "16": "BAT- (Underside C3 pad — DO NOT CONNECT / NC)",
+        "17": "PAD (Underside C3 pad — DO NOT CONNECT / NC)",
+        "18": "MTCK (Underside C3 pad — DO NOT CONNECT / NC)",
+        "19": "MTMS (Underside C3 pad — DO NOT CONNECT / NC)",
+        "20": "GND_TEST (Underside C3 pad — DO NOT CONNECT / NC)",
+        "21": "EN_TEST (Underside C3 pad — DO NOT CONNECT / NC)",
+        "22": "MTDO (Underside C3 pad — DO NOT CONNECT / NC)",
+        "23": "MTDI (Underside C3 pad — DO NOT CONNECT / NC)"
+      },
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 21.0,
+          "width": 17.8,
+          "usbc_protrusion": 1.38,
+          "pcb_thickness": 1.6,
+          "height": 5.0
+        },
+        "zHeight_mm": 5.0,
+        "footprintPadCount": 23,
+        "footprintBodyBBox": {
+          "minX": -9.02,
+          "maxX": 9.02,
+          "minY": -11.27,
+          "maxY": 11.58
+        },
+        "footprintFullBBox": {
+          "minX": -10,
+          "maxX": 10,
+          "minY": -11.27,
+          "maxY": 11.58
+        }
+      },
+      "notes": "Official Seeed Studio LCSC part with 3D model. For universal C3/C6/S3 hand-solderability without underside pad shorting risk, remove/omit underside pads 15..23 in a 14-pad-only castellated SMD footprint (see fp_ref_xiao_14p_smd) and enforce a central B.Cu solder-mask keepout."
+    },
+    "mcu_xiao_esp32s3": {
+      "lcsc": "C20467913",
+      "name": "113991114",
+      "uuid": "a5c7752fae7d45f7bd8691a48f3cbd4f",
+      "symbolUuid": "d01d2ae12199442e91b0c957b72de540",
+      "symbolName": "113991114",
+      "footprintUuid": "8f9dc5d5571445bfb66055d27a755dd7",
+      "footprintName": "COMM-SMD_L21.1-W17.8-P2.54_113991114_XIAO-ESP32-S3",
+      "model3DName": "",
+      "manufacturer": "Seeed(矽递科技)",
+      "mpn": "113991114",
+      "supplierFootprint": "SMD,21x17.8mm",
+      "jlcpcbPartClass": "Extended Part",
+      "datasheetUrl": "https://item.szlcsc.com/datasheet/113991114/21806543.html",
+      "boards": [
+        "aio_xiao_typec"
+      ],
+      "pinMap": {
+        "1": "D0 (GPIO1)",
+        "2": "D1 (GPIO2 -> OE_N)",
+        "3": "D2 (GPIO3 [JTAG strap])",
+        "4": "D3 (GPIO4 -> SPI_LATCH)",
+        "5": "D4 (GPIO5 -> SPI_DATA)",
+        "6": "D5 (GPIO6 -> SPI_CLK)",
+        "7": "D6 (GPIO43/TX)",
+        "8": "D7 (GPIO44/RX)",
+        "9": "D8 (GPIO7)",
+        "10": "D9 (GPIO8)",
+        "11": "D10 (GPIO9)",
+        "12": "3V3",
+        "13": "GND",
+        "14": "5V"
+      },
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 21.0,
+          "width": 17.8,
+          "usbc_protrusion": 1.38,
+          "pcb_thickness": 1.6,
+          "height": 5.0
+        },
+        "zHeight_mm": 5.0,
+        "footprintPadCount": 25,
+        "footprintBodyBBox": {
+          "minX": -9.01,
+          "maxX": 9.02,
+          "minY": -11.23,
+          "maxY": 11.7
+        },
+        "footprintFullBBox": {
+          "minX": -9.43,
+          "maxX": 9.43,
+          "minY": -11.23,
+          "maxY": 11.7
+        }
+      },
+      "notes": "Official Seeed Studio XIAO ESP32S3 LCSC drop-in pin-compatible alternative for Variant 3."
+    },
+    "fp_ref_xiao_14p_smd": {
+      "lcsc": "C9900180491",
+      "name": "XIAO-14P-UNIVERSAL-SMD-REF (XIAO-RA4M1 footprint)",
+      "uuid": "dad68f9ef615462d907a1894282117fd",
+      "symbolUuid": "5bff3d48263f4993aa1b91bdd3c17b16",
+      "symbolName": "XIAO-RA4M1",
+      "footprintUuid": "176809c6586b42759221a2aa653ae4d4",
+      "footprintName": "COMM-SMD_14P-L21.2-W17.8-P2.54-TL",
+      "manufacturer": "Seeed Studio (Universal 14-Pad Reference)",
+      "mpn": "XIAO-SMD-14P",
+      "supplierFootprint": "COMM-SMD_14P-L21.2-W17.8-P2.54-TL",
+      "boards": [
+        "aio_xiao_typec"
+      ],
+      "pinMap": {
+        "1": "D0",
+        "2": "D1 (OE_N)",
+        "3": "D2",
+        "4": "D3 (SPI_LATCH)",
+        "5": "D4 (SPI_DATA)",
+        "6": "D5 (SPI_CLK)",
+        "7": "D6",
+        "8": "D7",
+        "9": "D8",
+        "10": "D9",
+        "11": "D10",
+        "12": "3V3",
+        "13": "GND",
+        "14": "5V"
+      },
+      "packageDimensionsMm": {
+        "nominalBody": {
+          "length": 21.2,
+          "width": 17.8,
+          "pad_pitch": 2.54,
+          "pad_row_spacing": 17.28,
+          "pad_size_w_h": [
+            3.0,
+            1.7
+          ]
+        },
+        "zHeight_mm": 5.0,
+        "footprintPadCount": 14,
+        "footprintBodyBBox": {
+          "minX": -9.02,
+          "maxX": 9.02,
+          "minY": -10.79,
+          "maxY": 11.81
+        }
+      },
+      "notes": "Clean 14-pad-only SMD footprint in LCEDA Pro system library (ZERO underside test pads, centered at (0,0), 3.0x1.7mm castellated pads extending 1.24mm proud of XIAO edge for effortless hand soldering). Ideal footprint reference for universal C3/C6/S3 compatibility!"
     }
+  },
+  "aio_xiao_typec": {
+    "boardName": "AIO_XIAO_TypeC",
+    "outlineMm": [
+      25.0,
+      38.0
+    ],
+    "thicknessMm": 1.6,
+    "totalComponentCount": 19,
+    "uniqueBomLines": 6,
+    "bom": [
+      {
+        "designators": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "qty": 12,
+        "role": "led_2835_2700k",
+        "lcsc": "C21639175",
+        "mpn": "BXEN-27S-11M-3C-00-0-3",
+        "layer": "Top (F.Cu)"
+      },
+      {
+        "designators": [
+          "U1"
+        ],
+        "qty": 1,
+        "role": "mcu_xiao_esp32c3",
+        "lcsc": "C18212168",
+        "mpn": "113991054 (XIAO ESP32C3; drop-in C6 / S3 C20467913)",
+        "layer": "Bottom (B.Cu)",
+        "footprintNote": "14-pad-only castellated SMD recommended (ref C9900180491 COMM-SMD_14P-L21.2-W17.8-P2.54-TL) so underside pads of C3/C6/S3 never short"
+      },
+      {
+        "designators": [
+          "U2"
+        ],
+        "qty": 1,
+        "role": "led_driver_tm5020a",
+        "lcsc": "C2980109",
+        "mpn": "TM5020A (SSOP-24-150mil)",
+        "layer": "Bottom (B.Cu)"
+      },
+      {
+        "designators": [
+          "R1"
+        ],
+        "qty": 1,
+        "role": "res_910r_0603",
+        "lcsc": "C23264",
+        "mpn": "0603WAF9100T5E (910R 1%, I_LED=19.45mA <= 20mA @ 3.3V; alt Basic 1k C21190=17.7mA)",
+        "layer": "Bottom (B.Cu)"
+      },
+      {
+        "designators": [
+          "R2"
+        ],
+        "qty": 1,
+        "role": "res_10k_0603",
+        "lcsc": "C25804",
+        "mpn": "0603WAF1002T5E (10k 1% Basic, /OE pull-up to +3V3)",
+        "layer": "Bottom (B.Cu)"
+      },
+      {
+        "designators": [
+          "C1"
+        ],
+        "qty": 1,
+        "role": "cap_10uf_0805",
+        "lcsc": "C15850",
+        "mpn": "CL21A106KAYNNNE (10uF 25V 0805 Basic, +5V LED rail bulk)",
+        "layer": "Bottom (B.Cu)"
+      },
+      {
+        "designators": [
+          "C2",
+          "C3"
+        ],
+        "qty": 2,
+        "role": "cap_100nf_0603",
+        "lcsc": "C14663",
+        "mpn": "CC0603KRX7R9BB104 (100nF 50V 0603 Basic: C2 +5V HF bypass, C3 TM5020A VDD bypass <=2mm)",
+        "layer": "Bottom (B.Cu)"
+      }
+    ]
   }
 }

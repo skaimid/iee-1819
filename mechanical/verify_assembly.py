@@ -33,6 +33,7 @@ from config_loader import (
     compute_housing_envelope,
     load_optical_spec,
     load_pcb_spec,
+    load_xiao_interface_spec,
 )
 
 
@@ -376,7 +377,12 @@ def check_optical_path_clearance(
 
 
 def check_clearances_and_walls(
-    pcb: PCBSpec, opt_a: OpticalSpec, opt_b: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
+    pcb: PCBSpec,
+    opt_a: OpticalSpec,
+    opt_b: OpticalSpec,
+    mp: MechanicalParams,
+    env: Dict[str, Any],
+    manifest: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Explicit analytical audit of minimum wall thicknesses (>=0.80mm) and FDM clearances (0.20-0.35mm)."""
     baffle_w_x = round(pcb.pitch_x - (pcb.pitch_x - mp.baffle_wall_min), 3)
@@ -406,6 +412,15 @@ def check_clearances_and_walls(
         "dovetail_backing_wall_l4_mm": dovetail_back_wall_l4,
         "bezel_front_wall_mm": mp.bezel_front_wall,
     }
+    if manifest and "layer1_pcb_carrier_xiao" in manifest.get("printable_parts", {}):
+        xm = manifest["printable_parts"]["layer1_pcb_carrier_xiao"]["meta"]
+        ostep = xm["usbc_cutout_outer_step_mm"]
+        walls["xiao_rear_wall_mm"] = round(xm["z_cavity_floor"] - xm["z_min"], 3)
+        walls["xiao_dovetail_backing_wall_mm"] = float(xm["dovetail_backing_wall_mm"])
+        walls["xiao_usbc_inner_step_wall_mm"] = float(ostep["inner_wall_step_mm"])
+        walls["xiao_usbc_top_rim_min_wall_mm"] = float(ostep["top_rim_min_wall_mm"])
+        walls["xiao_usbc_bottom_rim_min_wall_mm"] = float(ostep["bottom_rim_min_wall_mm"])
+
     min_wall_found = min(walls.values())
 
     clearances = {
@@ -430,11 +445,263 @@ def check_clearances_and_walls(
     }
 
 
+def _make_box_from_bbox(
+    x_min: float, x_max: float, y_min: float, y_max: float, z_min: float, z_max: float
+) -> trimesh.Trimesh:
+    ext = [x_max - x_min, y_max - y_min, z_max - z_min]
+    ctr = [0.5 * (x_min + x_max), 0.5 * (y_min + y_max), 0.5 * (z_min + z_max)]
+    return trimesh.creation.box(
+        extents=ext,
+        transform=trimesh.transformations.translation_matrix(ctr),
+    )
+
+
+def _make_m2_screws_mesh(
+    bolt_coords: List[Tuple[float, float]], z_l1_rear: float, z_l4_rear: float, mp: MechanicalParams
+) -> trimesh.Trimesh:
+    parts: List[trimesh.Trimesh] = []
+    head_h = 2.0
+    head_zc = z_l1_rear + 0.15 + head_h / 2.0
+    shank_z0 = z_l1_rear + 2.15
+    shank_z1 = z_l4_rear + mp.insert_depth - 0.40
+    shank_h = shank_z1 - shank_z0
+    shank_zc = 0.5 * (shank_z0 + shank_z1)
+    for bx, by in bolt_coords:
+        head = trimesh.creation.cylinder(
+            radius=3.80 / 2.0,
+            height=head_h,
+            sections=24,
+            transform=trimesh.transformations.translation_matrix([bx, by, head_zc]),
+        )
+        shank = trimesh.creation.cylinder(
+            radius=1.96 / 2.0,
+            height=shank_h,
+            sections=20,
+            transform=trimesh.transformations.translation_matrix([bx, by, shank_zc]),
+        )
+        parts.extend([head, shank])
+    return trimesh.util.concatenate(parts)
+
+
+def check_variant3_xiao_assembly_and_usbc(
+    manifest: Dict[str, Any],
+    xiao_spec: Dict[str, Any],
+    mp: MechanicalParams,
+    env: Dict[str, Any],
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """
+    Full Variant 3 (`AIO_XIAO_TypeC`) verification:
+      1. Exact 3D pairwise collision check across the complete Variant 3 single-module assembly
+         (Layer 1 XIAO carrier + PCB + 12 LEDs + horizontal XIAO module + protruding USB-C shell
+         + TM5020A + Layers 2, 3, 4 + optics + M2 inserts & screws).
+      2. Explicit 3D boolean & analytical clearance check verifying that the right-side (+X)
+         USB-C cutout + outer chamfer/step clears BOTH the XIAO USB-C receptacle shell AND a
+         standard 12.0 x 6.5 mm USB-C plug overmold without touching any housing wall, M2 corner
+         boss, Layer 2 skirt, or rear ganging dovetail key!
+      3. Dense 10-slice wall check & support-free FDM bridge-span audit on layer1_pcb_carrier_xiao.
+    """
+    eps = 0.02
+    asm_a = manifest["assemblies"]["approach_a"]
+    xiao_part_info = manifest["printable_parts"]["layer1_pcb_carrier_xiao"]
+    xiao_meta = xiao_part_info["meta"]
+    l1_xiao = trimesh.load(xiao_part_info["stl"], force="mesh")
+    l2_baffle = trimesh.load(manifest["printable_parts"]["layer2_approach_a_honeycomb_baffle"]["stl"], force="mesh")
+
+    # Build exact 3D reference solids from hardware/pcb_xiao_mechanical_interface.json
+    xb = xiao_spec["xiao_module"]["pcb_bbox_mm"]
+    sb = xiao_spec["usb_c_port"]["shell_bbox_mm"]
+    tb = xiao_spec["tm5020a_placement"]["bbox_mm"]
+    l1_env = xiao_spec["rear_carrier_layer1_xiao_envelope"]
+    cut_spec = xiao_spec["usb_c_port"]["housing_cutout_mm"]
+    bolt_coords = [(float(h["x_mm"]), float(h["y_mm"])) for h in xiao_spec["mounting_holes"]]
+
+    # Offset component Z_max by -eps from PCB B.Cu (-1.60) so nominal solder contact doesn't graze ref_pcb
+    ref_xiao_module = _make_box_from_bbox(
+        float(xb["x_min"]), float(xb["x_max"]),
+        float(xb["y_min"]), float(xb["y_max"]),
+        float(xb["z_min"]) - eps, float(xb["z_max"]) - eps,
+    )
+    # Protruding USB-C metal shell portion past XIAO PCB edge (X in [+12.52, +13.88]) for pairwise check
+    ref_xiao_usbc_protruding = _make_box_from_bbox(
+        float(xb["x_max"]) + eps, float(sb["x_max"]),
+        float(sb["y_min"]), float(sb["y_max"]),
+        float(sb["z_min"]), float(sb["z_max"]),
+    )
+    # Full USB-C shell (X in [5.90, 13.88]) for standalone clearance check against Layer 1 housing
+    ref_xiao_usbc_full = _make_box_from_bbox(
+        float(sb["x_min"]), float(sb["x_max"]),
+        float(sb["y_min"]), float(sb["y_max"]),
+        float(sb["z_min"]), float(sb["z_max"]),
+    )
+    ref_xiao_tm5020a = _make_box_from_bbox(
+        float(tb["x_min"]), float(tb["x_max"]),
+        float(tb["y_min"]), float(tb["y_max"]),
+        float(tb["z_min"]) - eps, float(tb["z_max"]) - eps,
+    )
+    ref_m2_screws_xiao = _make_m2_screws_mesh(
+        bolt_coords,
+        z_l1_rear=float(l1_env["z_rear_exterior_mm"]),
+        z_l4_rear=float(asm_a["layer4_meta"]["z_rear_body"]),
+        mp=mp,
+    )
+
+    # 1. Full Variant 3 single-module assembly (Layer 1 XIAO + Variant 3 PCBA + Approach A2 Layers 2-4)
+    v3_meshes: Dict[str, trimesh.Trimesh] = {
+        "layer1_pcb_carrier_xiao": l1_xiao,
+        "ref_xiao_module": ref_xiao_module,
+        "ref_xiao_usbc_shell_protruding": ref_xiao_usbc_protruding,
+        "ref_xiao_tm5020a": ref_xiao_tm5020a,
+        "ref_m2_screws_xiao": ref_m2_screws_xiao,
+    }
+    for pname in asm_a["printable_parts"]:
+        if pname == "layer1_pcb_carrier":
+            continue
+        v3_meshes[pname] = trimesh.load(manifest["printable_parts"][pname]["stl"], force="mesh")
+    for rname, rpath in asm_a["reference_parts"].items():
+        if rname in ("ref_rear_ic", "ref_cascade_headers", "ref_m2_screws"):
+            continue
+        v3_meshes[rname] = trimesh.load(rpath, force="mesh")
+
+    v3_col = check_pairwise_collisions(v3_meshes, label="variant3_aio_xiao_typec_full_module")
+
+    # 2. Explicit Right-Side (+X) USB-C Cutout & 12.0 x 6.5 mm Plug Overmold Clearance Check
+    m_l1 = _trimesh_to_manifold(l1_xiao)
+    m_l2 = _trimesh_to_manifold(l2_baffle)
+    m_shell = _trimesh_to_manifold(ref_xiao_usbc_full)
+
+    # Dovetail keys placed in both +X rear dovetails (X = +outer_x/2 = +14.75, Y = +/-12.8)
+    ox = float(l1_env["outer_x_mm"])
+    rear_key = trimesh.load(manifest["printable_parts"]["ganging_dovetail_key_rear"]["stl"], force="mesh")
+    dt_keys: List[trimesh.Trimesh] = []
+    for dy in xiao_meta["dovetail_ys"]:
+        k = rear_key.copy()
+        k.apply_translation([ox / 2.0, float(dy), 0.0])
+        dt_keys.append(k)
+    m_dt_keys = _trimesh_to_manifold(trimesh.util.concatenate(dt_keys))
+
+    shell_overlap_mm3 = float((m_l1 ^ m_shell).volume())
+
+    # Standard 12.0 x 6.5 mm USB-C plug overmold seated flush at shell tip (X in [13.90, 29.90]):
+    # Test BOTH coaxial with USB-C shell (Z_center = -4.65 -> Z in [-7.90, -1.40])
+    # AND centered on nominal cutout (Z_center = -5.00 -> Z in [-8.25, -1.75]),
+    # modeled as a worst-case sharp rectangular prism 12.0 x 6.5 mm!
+    plug_w_y = 12.0
+    plug_h_z = 6.5
+    plug_x0 = float(sb["x_max"]) + eps  # 13.90 mm
+    plug_x1 = plug_x0 + 16.0
+    plug_yc = float(cut_spec["y_center"])
+    shell_zc = 0.5 * (float(sb["z_min"]) + float(sb["z_max"]))
+    cut_zc = float(cut_spec["z_center"])
+
+    plug_coaxial = _make_box_from_bbox(
+        plug_x0, plug_x1,
+        plug_yc - plug_w_y / 2.0, plug_yc + plug_w_y / 2.0,
+        shell_zc - plug_h_z / 2.0, shell_zc + plug_h_z / 2.0,
+    )
+    plug_cutout_centered = _make_box_from_bbox(
+        plug_x0, plug_x1,
+        plug_yc - plug_w_y / 2.0, plug_yc + plug_w_y / 2.0,
+        cut_zc - plug_h_z / 2.0, cut_zc + plug_h_z / 2.0,
+    )
+    m_plug_coax = _trimesh_to_manifold(plug_coaxial)
+    m_plug_cut = _trimesh_to_manifold(plug_cutout_centered)
+
+    plug_coax_vs_l1 = float((m_l1 ^ m_plug_coax).volume())
+    plug_coax_vs_l2 = float((m_l2 ^ m_plug_coax).volume())
+    plug_coax_vs_dt = float((m_dt_keys ^ m_plug_coax).volume())
+    plug_cut_vs_l1 = float((m_l1 ^ m_plug_cut).volume())
+    plug_cut_vs_l2 = float((m_l2 ^ m_plug_cut).volume())
+    plug_cut_vs_dt = float((m_dt_keys ^ m_plug_cut).volume())
+
+    # Analytical clearances (all strictly positive!)
+    ostep = xiao_meta["usbc_cutout_outer_step_mm"]
+    ic_in = xiao_meta["usbc_cutout_inner_mm"]
+    lower_dt_slot_y_max = -12.8 + mp.dovetail_tip_w / 2.0  # -10.90 mm
+    upper_dt_slot_y_min = +12.8 - mp.dovetail_tip_w / 2.0  # +10.90 mm
+    lower_boss_y_max = -16.8 + mp.boss_outer_dia / 2.0     # -14.10 mm
+    upper_boss_y_min = +16.8 - mp.boss_outer_dia / 2.0     # +14.10 mm
+
+    clearances_mm = {
+        "xiao_to_cavity_floor_z_mm": round(float(xb["z_min"]) - float(l1_env["z_cavity_floor_mm"]), 3),
+        "xiao_pcb_x_to_inner_wall_mm": round(env["pocket_x"] / 2.0 - float(xb["x_max"]), 3),
+        "rf_left_pocket_width_x_mm": round(float(xb["x_min"]) - (-env["pocket_x"] / 2.0), 3),
+        "usbc_shell_to_inner_cutout_y_mm": round(
+            min(float(sb["y_min"]) - float(ic_in["y_min"]), float(ic_in["y_max"]) - float(sb["y_max"])), 3
+        ),
+        "usbc_shell_to_inner_cutout_z_min_mm": round(float(sb["z_min"]) - float(ic_in["z_min"]), 3),
+        "usbc_shell_to_inner_cutout_z_max_mm": round(float(ic_in["z_max"]) - float(sb["z_max"]), 3),
+        "overmold_12x6p5_coaxial_to_outer_step_y_mm": round(
+            min((plug_yc - plug_w_y / 2.0) - float(ostep["y_min"]), float(ostep["y_max"]) - (plug_yc + plug_w_y / 2.0)), 3
+        ),
+        "overmold_12x6p5_coaxial_to_outer_step_z_min_mm": round((shell_zc - plug_h_z / 2.0) - float(ostep["z_min"]), 3),
+        "overmold_12x6p5_coaxial_to_outer_step_z_max_mm": round(float(ostep["z_max"]) - (shell_zc + plug_h_z / 2.0), 3),
+        "overmold_axial_to_inner_step_x_mm": round(float(sb["x_max"]) - float(ostep["x_start"]), 3),
+        "outer_chamfer_to_lower_dovetail_slot_y_mm": round(float(ostep["outer_chamfer_y_range"][0]) - lower_dt_slot_y_max, 3),
+        "outer_chamfer_to_upper_dovetail_slot_y_mm": round(upper_dt_slot_y_min - float(ostep["outer_chamfer_y_range"][1]), 3),
+        "outer_chamfer_to_lower_m2_boss_y_mm": round(float(ostep["outer_chamfer_y_range"][0]) - lower_boss_y_max, 3),
+        "outer_chamfer_to_upper_m2_boss_y_mm": round(upper_boss_y_min - float(ostep["outer_chamfer_y_range"][1]), 3),
+    }
+
+    # Dense 10-slice wall check + support-free bridge span audit on layer1_pcb_carrier_xiao
+    pm = _orient_for_printing(l1_xiao, "rear_down_z_up")
+    ext = pm.extents
+    dense_slices_ok = True
+    for zs in np.linspace(0.5, ext[2] - 0.5, 10):
+        sec = pm.section(plane_origin=[0, 0, float(zs)], plane_normal=[0, 0, 1])
+        if sec is None:
+            continue
+        p2d, _ = sec.to_2D()
+        polys = [p for p in p2d.polygons_full if p.area > 0.2]
+        if not polys:
+            continue
+        rem_area = sum(p.buffer(-0.38).area for p in polys if not p.buffer(-0.38).is_empty)
+        if rem_area <= 0.05:
+            dense_slices_ok = False
+
+    inner_bridge_span_mm = round(float(cut_spec["width_y"]) - 2.0 * float(cut_spec["corner_radius"]), 3)
+    support_free_ok = inner_bridge_span_mm <= 15.0 and dense_slices_ok
+
+    usbc_overlaps_zero = all(
+        v <= INTERSECTION_VOL_TOL_MM3
+        for v in (
+            shell_overlap_mm3,
+            plug_coax_vs_l1,
+            plug_coax_vs_l2,
+            plug_coax_vs_dt,
+            plug_cut_vs_l1,
+            plug_cut_vs_l2,
+            plug_cut_vs_dt,
+        )
+    )
+    all_clearances_positive = all(v > 0.0 for v in clearances_mm.values())
+
+    usbc_report = {
+        "usbc_shell_vs_layer1_overlap_mm3": round(shell_overlap_mm3, 4),
+        "overmold_12x6p5_coaxial_vs_layer1_mm3": round(plug_coax_vs_l1, 4),
+        "overmold_12x6p5_coaxial_vs_layer2_mm3": round(plug_coax_vs_l2, 4),
+        "overmold_12x6p5_coaxial_vs_dovetail_keys_mm3": round(plug_coax_vs_dt, 4),
+        "overmold_12x6p5_cutout_centered_vs_layer1_mm3": round(plug_cut_vs_l1, 4),
+        "overmold_12x6p5_cutout_centered_vs_layer2_mm3": round(plug_cut_vs_l2, 4),
+        "overmold_12x6p5_cutout_centered_vs_dovetail_keys_mm3": round(plug_cut_vs_dt, 4),
+        "clearances_mm": clearances_mm,
+        "printability": {
+            "orientation": "rear_down_z_up",
+            "usbc_top_bridge_span_mm": inner_bridge_span_mm,
+            "supports_required": 0 if support_free_ok else 1,
+            "dense_10slice_wall_ge_080_ok": dense_slices_ok,
+            "support_free_ok": support_free_ok,
+        },
+        "passed": bool(usbc_overlaps_zero and all_clearances_positive and support_free_ok),
+    }
+    return v3_col, usbc_report
+
+
 def run_verification() -> Dict[str, Any]:
     manifest_path = MECHANICAL_DIR / "assembly_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     pcb = load_pcb_spec()
+    xiao_spec = load_xiao_interface_spec()
     opt_a = load_optical_spec("approach_a", pcb)
     opt_b = load_optical_spec("approach_b", pcb)
     mp = MechanicalParams()
@@ -457,7 +724,7 @@ def run_verification() -> Dict[str, Any]:
         )
 
     print("\n=== [2/4] Wall Thickness & FDM Clearance Fit Checks ===")
-    wc_res = check_clearances_and_walls(pcb, opt_a, opt_b, mp, env)
+    wc_res = check_clearances_and_walls(pcb, opt_a, opt_b, mp, env, manifest=manifest)
     print(f"  Min wall = {wc_res['min_wall_mm']:.2f} mm (gate >= 0.80 mm) -> {'PASS' if wc_res['walls_ge_080_ok'] else 'FAIL'}")
     print(f"  Clearances = {wc_res['clearances_mm']} -> {'PASS' if wc_res['clearances_fdm_ok'] else 'FAIL'}")
 
@@ -580,7 +847,36 @@ def run_verification() -> Dict[str, Any]:
         for c in aio_col["collisions"]:
             print(f"      COLLISION: {c['part_a']} <-> {c['part_b']} = {c['intersection_volume_mm3']} mm^3")
 
-    overall_pass = bool(all_meshes_ok and wc_res["passed"] and all_collisions_ok and all_optics_ok)
+    # Variant 3 Slim Seeed XIAO Horizontal Castellated SMD + Right-Side USB-C Verification
+    variant3_usbc_res: Dict[str, Any] = {"passed": True}
+    if "layer1_pcb_carrier_xiao" in manifest["printable_parts"]:
+        v3_col, variant3_usbc_res = check_variant3_xiao_assembly_and_usbc(
+            manifest, xiao_spec, mp, env
+        )
+        collision_results["variant3_aio_xiao_typec"] = v3_col
+        all_collisions_ok &= v3_col["passed"]
+        print(
+            f"  [{'PASS' if v3_col['passed'] else 'FAIL'}] variant3 XIAO full: {v3_col['part_count']} parts, "
+            f"{v3_col['total_pairs']} pairs ({v3_col['aabb_overlapping_pairs']} AABB-tested) -> "
+            f"{v3_col['collision_count']} collisions"
+        )
+        for c in v3_col["collisions"]:
+            print(f"      COLLISION: {c['part_a']} <-> {c['part_b']} = {c['intersection_volume_mm3']} mm^3")
+        print(
+            f"  [{'PASS' if variant3_usbc_res['passed'] else 'FAIL'}] variant3 USB-C shell & 12x6.5mm overmold clearance: "
+            f"shell_ovl={variant3_usbc_res['usbc_shell_vs_layer1_overlap_mm3']} mm^3, "
+            f"plug_coax_ovl={variant3_usbc_res['overmold_12x6p5_coaxial_vs_layer1_mm3']} mm^3, "
+            f"supports={variant3_usbc_res['printability']['supports_required']}, "
+            f"bridge={variant3_usbc_res['printability']['usbc_top_bridge_span_mm']} mm"
+        )
+
+    overall_pass = bool(
+        all_meshes_ok
+        and wc_res["passed"]
+        and all_collisions_ok
+        and all_optics_ok
+        and variant3_usbc_res["passed"]
+    )
     print(f"\n=== OVERALL MECHANICAL VERIFICATION: {'PASS' if overall_pass else 'FAIL'} ===")
 
     report = {
@@ -589,6 +885,7 @@ def run_verification() -> Dict[str, Any]:
         "mesh_integrity": mesh_results,
         "walls_and_clearances": wc_res,
         "collisions": collision_results,
+        "variant3_usbc_clearance": variant3_usbc_res,
         "optical_clearance": optical_results,
     }
     out_path = MECHANICAL_DIR / "verification_report.json"

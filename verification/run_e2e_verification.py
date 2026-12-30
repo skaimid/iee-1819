@@ -146,6 +146,7 @@ def verify_optics_a2() -> Dict[str, Any]:
 
 def verify_cross_subsystem_alignment() -> Dict[str, Any]:
     pcb = json.loads((HW_DIR / "pcb_mechanical_interface.json").read_text(encoding="utf-8"))
+    pcb_xiao = json.loads((HW_DIR / "pcb_xiao_mechanical_interface.json").read_text(encoding="utf-8"))
     opt = json.loads((OPT_A_DIR / "optical_interface.json").read_text(encoding="utf-8"))
     mech = json.loads((MECH_DIR / "assembly_manifest.json").read_text(encoding="utf-8"))
 
@@ -155,11 +156,26 @@ def verify_cross_subsystem_alignment() -> Dict[str, Any]:
         err = math.hypot(led["x_mm"] - och["x"], led["y_mm"] - och["y"])
         max_xy_err = max(max_xy_err, err)
 
+    # 1b. Exact 12-LED XY alignment between Variant 3 XIAO PCB and Optics A2
+    max_xiao_xy_err = 0.0
+    for led, och in zip(pcb_xiao["leds"], opt["channels"]):
+        err = math.hypot(led["x_mm"] - och["x"], led["y_mm"] - och["y"])
+        max_xiao_xy_err = max(max_xiao_xy_err, err)
+
     # 2. Exact Z-stack sync between Optics A2 and Mechanical CAD manifest
     asm_a = mech["assemblies"]["approach_a"]
     z_film_err = abs(asm_a["layer2_meta"]["z_film_seat"] + 0.02 - opt["z_coordinates_from_pcb_front_mm"]["film_plane"])
     z_scr_err = abs(asm_a["layer4_meta"]["z_screen_in"] - opt["z_coordinates_from_pcb_front_mm"]["screen_matte_surface"])
-    synced_flags_ok = bool(mech["synced"]["pcb"] and mech["synced"]["approach_a"])
+    synced_flags_ok = bool(mech["synced"]["pcb"] and mech["synced"]["approach_a"] and mech["synced"].get("pcb_xiao", False))
+
+    # 2b. Variant 3 Layer 1 XIAO cavity & rear envelope sync against pcb_xiao_mechanical_interface.json
+    xiao_part = mech["printable_parts"].get("layer1_pcb_carrier_xiao", {})
+    xiao_meta = xiao_part.get("meta", {})
+    xiao_env = pcb_xiao["rear_carrier_layer1_xiao_envelope"]
+    xiao_z_sync = (
+        abs(float(xiao_meta.get("z_cavity_floor", 0.0)) - float(xiao_env["z_cavity_floor_mm"])) < 1e-4
+        and abs(float(xiao_meta.get("z_min", 0.0)) - float(xiao_env["z_rear_exterior_mm"])) < 1e-4
+    )
 
     # 3. Verify integrated anti-ghosting front baffle flag in Layer 3
     l3_seats = asm_a["layer3_meta"]["lens_seats"]
@@ -167,7 +183,9 @@ def verify_cross_subsystem_alignment() -> Dict[str, Any]:
 
     checks = [
         {"gate": "pcb_vs_optics_12led_xy_alignment", "max_err_mm": round(max_xy_err, 6), "passed": max_xy_err < 1e-4},
+        {"gate": "variant3_xiao_pcb_vs_optics_12led_xy_alignment", "max_err_mm": round(max_xiao_xy_err, 6), "passed": max_xiao_xy_err < 1e-4},
         {"gate": "optics_vs_cad_z_stack_alignment", "z_film_err_mm": round(z_film_err, 4), "z_screen_err_mm": round(z_scr_err, 4), "synced": synced_flags_ok, "passed": synced_flags_ok and z_film_err < 0.05 and z_scr_err < 0.05},
+        {"gate": "variant3_xiao_cad_envelope_sync", "z_cavity_floor_mm": xiao_meta.get("z_cavity_floor"), "z_rear_mm": xiao_meta.get("z_min"), "passed": xiao_z_sync},
         {"gate": "cad_includes_front_antighost_baffle", "passed": has_front_baffle},
     ]
     return {"passed": all(c["passed"] for c in checks), "checks": checks}
@@ -178,6 +196,9 @@ def verify_mechanical_assembly() -> Dict[str, Any]:
     rep = json.loads(rep_p.read_text(encoding="utf-8"))
     col_a = rep["collisions"]["approach_a"]
     col_4d = rep["collisions"]["ganged_4digit"]
+    col_v3 = rep["collisions"]["variant3_aio_xiao_typec"]
+    v3_usbc = rep["variant3_usbc_clearance"]
+    v3_mesh = rep["mesh_integrity"]["layer1_pcb_carrier_xiao"]
     opt_clr = rep["optical_clearance"]["approach_a"]
     wc = rep["walls_and_clearances"]
     all_wt = all(m["watertight"] and m["manifold_edges_ok"] and m["fits_fdm_bed"] for m in rep["mesh_integrity"].values())
@@ -187,6 +208,9 @@ def verify_mechanical_assembly() -> Dict[str, Any]:
         {"gate": "min_wall_ge_080_and_fdm_clearances", "min_wall_mm": wc["min_wall_mm"], "passed": wc["passed"]},
         {"gate": "single_module_a2_zero_collisions", "pairs_checked": col_a["total_pairs"], "collisions": col_a["collision_count"], "passed": col_a["passed"]},
         {"gate": "ganged_4digit_cradle_zero_collisions", "pairs_checked": col_4d["total_pairs"], "collisions": col_4d["collision_count"], "passed": col_4d["passed"]},
+        {"gate": "variant3_xiao_stl_watertight_and_support_free", "watertight": v3_mesh["watertight"], "overhang_pct": v3_mesh["overhang_pct"], "supports_required": v3_usbc["printability"]["supports_required"], "passed": v3_mesh["passed"] and v3_usbc["printability"]["support_free_ok"]},
+        {"gate": "variant3_xiao_full_assembly_zero_collisions", "part_count": col_v3["part_count"], "pairs_checked": col_v3["total_pairs"], "collisions": col_v3["collision_count"], "passed": col_v3["passed"]},
+        {"gate": "variant3_xiao_usbc_shell_and_overmold_clearance", "shell_overlap_mm3": v3_usbc["usbc_shell_vs_layer1_overlap_mm3"], "overmold_overlap_mm3": v3_usbc["overmold_12x6p5_coaxial_vs_layer1_mm3"], "passed": v3_usbc["passed"]},
         {"gate": "3d_optical_cone_and_100pct_baffle_blocking", "blocked_active": opt_clr["active_rays_blocked"], "xtalk_blocked_pct": opt_clr["crosstalk_blocked_pct"], "passed": opt_clr["passed"]},
     ]
     return {"passed": all(c["passed"] for c in checks) and rep["overall_pass"], "checks": checks}

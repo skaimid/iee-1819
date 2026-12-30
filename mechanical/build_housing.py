@@ -28,6 +28,8 @@ from cad_common import (
     extrude_frustum,
     extrude_rect_tube,
     extrude_rounded_box,
+    extrude_rounded_box_x,
+    loft_rounded_box_x,
     make_bowtie_dovetail_key,
     make_dovetail_half_slot_x,
     make_spherical_lens_solid,
@@ -41,6 +43,7 @@ from config_loader import (
     compute_housing_envelope,
     load_optical_spec,
     load_pcb_spec,
+    load_xiao_interface_spec,
 )
 
 
@@ -354,6 +357,245 @@ def build_layer1_pcb_carrier_aio_esp32(
         "z_max": z_rim_top + mp.rabbet_depth - 0.20,
         "z_cavity_floor": z_cavity_floor,
         "z_pcb_seat": z_pcb_rear - EPS_CONTACT,
+    }
+    return body, meta
+
+
+def build_layer1_pcb_carrier_xiao(
+    pcb: PCBSpec, mp: MechanicalParams, env: Dict[str, Any], xiao_spec: Dict[str, Any]
+) -> Tuple[cq.Workplane, Dict[str, Any]]:
+    """
+    Layer 1 Variant 3: Rear PCB Carrier for Seeed Studio XIAO Horizontal Castellated SMD
+    Backplane (`AIO_XIAO_TypeC`, 25.0 x 38.0 mm) with Right-Side (+X) USB Type-C Cutout.
+    Drop-in replacement for Layer 1 — 100% compatible with identical Approach A2 Layers 2, 3, and 4!
+
+    All critical dimensions are read dynamically from `hardware/pcb_xiao_mechanical_interface.json`:
+      - Deep 6.80 mm rear cavity (z_cavity_floor = -8.40 mm, z_rear = -10.40 mm) clearing
+        the 5.0 mm tall castellated XIAO module with 1.80 mm rear margin.
+      - Right (+X) side USB Type-C cable-boot cutout (Y in [-9.00, +4.00], Z in [-8.40, -1.60],
+        R = 1.2 mm) plus an outer stepped/chamfered boot relief so thick 12.0 x 6.5 mm USB-C
+        plug overmolds seat completely flush against the protruding XIAO USB-C shell (X=+13.88 mm)
+        without hitting any housing wall, M2 corner boss, or dovetail slot.
+      - Full left (-X) RF/IPEX antenna clearance inside cavity (X in [-12.75, -8.50]) and smooth
+        flat bottom interior zone (Y in [-15.5, -11.8]) for optional FPC Wi-Fi antenna.
+      - Light-trapped rear thermal/RF ventilation slots behind the solid 1.6 mm FR4 PCB.
+      - Side interlocking half-dovetail slots at Y = +/-12.8 mm with 0.95 mm backing wall.
+    Print orientation: Rear exterior face (-Z) flat on build plate, ZERO supports required.
+    """
+    l1_env = xiao_spec["rear_carrier_layer1_xiao_envelope"]
+    ox = float(l1_env["outer_x_mm"])
+    oy = float(l1_env["outer_y_mm"])
+    px, py = env["pocket_x"], env["pocket_y"]
+    bolt_coords = [
+        (float(h["x_mm"]), float(h["y_mm"])) for h in xiao_spec["mounting_holes"]
+    ]
+    boss_dia = float(xiao_spec["mounting_holes"][0].get("housing_boss_dia_mm", mp.boss_outer_dia))
+
+    z_pcb_rear = float(l1_env["z_pcb_rear_mm"])       # -1.60 mm
+    z_cavity_floor = float(l1_env["z_cavity_floor_mm"])  # -8.40 mm
+    z_rear = float(l1_env["z_rear_exterior_mm"])      # -10.40 mm
+    z_rim_top = 0.0
+
+    # 1. Outer solid shell from z_rear to z_rim_top
+    body = extrude_rounded_box(ox, oy, z_rear, z_rim_top, radius=1.2)
+
+    # 2. Full unobstructed rear cavity & PCB pocket (25.5 x 38.5 mm -> 2.00 mm perimeter walls).
+    # Keeping full px x py all the way to z_cavity_floor clears the XIAO +X edge (X=+12.50 mm)
+    # by +0.25 mm AND maximizes left (-X) RF/u.FL coax clearance (X in [-12.75, -8.50] mm).
+    body = body.cut(
+        extrude_rounded_box(px, py, z_cavity_floor, z_rim_top + 0.1, radius=0.3)
+    )
+
+    # 3. Four corner M2 PCB support standoffs (rise from z_cavity_floor to z_pcb_rear - EPS)
+    for bx, by in bolt_coords:
+        body = body.union(
+            extrude_cylinder(
+                bx, by, z_cavity_floor - 0.1, z_pcb_rear - EPS_CONTACT, boss_dia
+            )
+        )
+
+    # 4. Male light-trap tongue on front (+Z) face mating identically into Approach A2 Layer 2
+    body = _add_male_tongue(body, ox, oy, z_rim_top, mp)
+
+    # 5. Side interlocking half-dovetail slots at Y = +/-12.8 mm (clear of USB-C cutout & XIAO PCB)
+    # Use a slim 2.15 mm backing boss (X in [+/-12.60, +/-14.75], Y span 5.4 mm -> Y in [-15.5, -10.1]
+    # and [+10.1, +15.5]) so remaining wall behind the 1.20 mm dovetail slot is 0.95 mm (>= 0.80 mm)
+    # while staying +0.10 mm clear of XIAO PCB (X_max=+12.50) and +1.10 mm clear of USB-C cutout!
+    dovetail_ys = [-12.8, +12.8]
+    dt_z0 = z_rear
+    dt_z1 = z_pcb_rear - 0.4
+    dt_boss_w = mp.dovetail_depth + 0.95  # 2.15 mm -> 0.95 mm wall behind slot
+    dt_boss_h = 5.40                      # Y in [dy - 2.70, dy + 2.70]
+    for dy in dovetail_ys:
+        for side in (-1, +1):
+            boss_cx = side * (ox / 2.0 - dt_boss_w / 2.0)
+            body = body.union(
+                extrude_rounded_box(
+                    dt_boss_w, dt_boss_h, dt_z0, dt_z1, radius=0.25, center=(boss_cx, dy)
+                )
+            )
+            body = body.cut(
+                make_dovetail_half_slot_x(
+                    side=side,
+                    outer_x=ox,
+                    y_center=dy,
+                    z0=dt_z0 - 0.1,
+                    z1=dt_z1 + 0.1,
+                    depth=mp.dovetail_depth,
+                    neck_w=mp.dovetail_base_w,
+                    back_w=mp.dovetail_tip_w,
+                )
+            )
+
+    # 6. Right (+X) side USB Type-C cable-boot cutout + stepped/chamfered outer plug-overmold relief
+    usbc_cut = xiao_spec["usb_c_port"]["housing_cutout_mm"]
+    usbc_shell = xiao_spec["usb_c_port"]["shell_bbox_mm"]
+    cut_yc = float(usbc_cut["y_center"])          # -2.50 mm
+    cut_wy = float(usbc_cut["width_y"])           # 13.00 mm (Y in [-9.00, +4.00])
+    cut_z0 = float(usbc_cut["z_min"])             # -8.40 mm
+    cut_z1 = float(usbc_cut["z_max"])             # -1.60 mm
+    cut_zc = 0.5 * (cut_z0 + cut_z1)              # -5.00 mm
+    cut_hz = cut_z1 - cut_z0                      # 6.80 mm
+    cut_r = float(usbc_cut["corner_radius"])      # 1.20 mm
+
+    shell_x_max = float(usbc_shell["x_max"])      # 13.88 mm
+    shell_zc = 0.5 * (float(usbc_shell["z_min"]) + float(usbc_shell["z_max"]))  # -4.65 mm
+
+    # 6a. Exact inner through-wall cutout matching pcb_xiao_mechanical_interface.json
+    body = body.cut(
+        extrude_rounded_box_x(
+            x0=px / 2.0 - 0.50,
+            x1=ox / 2.0 + 0.50,
+            width_y=cut_wy,
+            height_z=cut_hz,
+            radius=cut_r,
+            center_yz=(cut_yc, cut_zc),
+        )
+    )
+
+    # 6b. Stepped outer overmold pocket + 45-deg entry chamfer on exterior face of +X wall:
+    # Starts at step_x0 = 13.80 mm (0.08 mm inside USB-C shell tip X=13.88 mm, leaving 1.05 mm
+    # solid inner wall X in [12.75, 13.80] >= 0.80 mm & 100% light-tight above Z=-1.60 mm!).
+    # Clears a 12.0 x 6.5 mm USB-C plug overmold centered coaxially on the receptacle (Z=-4.65 mm
+    # -> Z in [-7.90, -1.40], Y in [-8.50, +3.50]) while keeping >= 0.80 mm top/bottom wall rim!
+    step_x0 = min(round(shell_x_max - 0.08, 3), round(ox / 2.0 - 0.95, 3))  # 13.80 mm
+    cham_depth = 0.20
+    cham_x0 = round(ox / 2.0 - cham_depth, 3)                                # 14.55 mm
+    step_wy = cut_wy + 0.60                                                  # 13.60 mm (Y in [-9.30, +4.30])
+    step_z0 = cut_z0 - 0.30                                                  # -8.70 mm (1.70 mm above rear)
+    step_z1 = min(-1.10, max(cut_z1 + 0.50, round(shell_zc + 3.25 + 0.30, 3)))  # -1.10 mm (1.10 mm below Z=0)
+    step_zc = 0.5 * (step_z0 + step_z1)                                      # -4.90 mm
+    step_hz = step_z1 - step_z0                                              # 7.60 mm
+
+    body = body.cut(
+        extrude_rounded_box_x(
+            x0=step_x0,
+            x1=ox / 2.0 + 0.50,
+            width_y=step_wy,
+            height_z=step_hz,
+            radius=cut_r,
+            center_yz=(cut_yc, step_zc),
+        )
+    )
+    # 45-degree entry chamfer from cham_x0 (14.55) to outer wall face (14.75):
+    # expands +0.20 mm on all 4 sides -> outer rim at X=14.75 has Z in [-8.90, -0.90] (>=0.90 mm wall!)
+    # and Y in [-9.50, +4.50] (+0.60 mm clear of lower dovetail boss at Y=-10.10 mm!).
+    cham_wy = step_wy + 2.0 * cham_depth                                     # 14.00 mm
+    cham_hz = step_hz + 2.0 * cham_depth                                     # 8.00 mm
+    cham_r = cut_r + cham_depth                                              # 1.40 mm
+    body = body.cut(
+        loft_rounded_box_x(
+            x0=cham_x0,
+            x1=ox / 2.0,
+            w0_y=step_wy,
+            h0_z=step_hz,
+            r0=cut_r,
+            w1_y=cham_wy,
+            h1_z=cham_hz,
+            r1=cham_r,
+            center_yz=(cut_yc, step_zc),
+        )
+    )
+    # Clean overshoot cut outside X = ox/2 so outer face triangles stay crisp
+    body = body.cut(
+        extrude_rounded_box_x(
+            x0=ox / 2.0 - 0.01,
+            x1=ox / 2.0 + 0.50,
+            width_y=cham_wy,
+            height_z=cham_hz,
+            radius=cham_r,
+            center_yz=(cut_yc, step_zc),
+        )
+    )
+
+    # 7. Subtle light-trapped rear thermal/RF ventilation slots (shielded from LEDs by solid 1.6mm FR4).
+    # Leaves bottom FPC antenna adhesion zone (Y in [-15.5, -11.8]) completely smooth and flat!
+    # 7a. Two upper thermal exhaust slots behind TM5020A (Y = +13.0 and +9.2 mm) + internal light-trap fin
+    vent_w = 12.0
+    vent_h = 1.8
+    for vy in (+13.0, +9.2):
+        body = body.cut(
+            extrude_rounded_box(
+                vent_w, vent_h, z_rear - 0.2, z_cavity_floor + 0.2, radius=0.5, center=(0.0, vy)
+            )
+        )
+    # Internal light-trap fin centered between the two upper vents (0-deg overhang, clears TM5020A by 3.75mm)
+    body = body.union(
+        extrude_rounded_box(
+            vent_w + 1.0,
+            1.0,
+            z_cavity_floor - 0.1,
+            z_cavity_floor + 1.3,
+            radius=0.2,
+            center=(0.0, +11.1),
+        )
+    )
+    # 7b. Left (-X) RF/thermal intake slot aligned with the left RF keepout zone (X in [-11.1, -9.3], Y in [-7.5, +2.5])
+    body = body.cut(
+        extrude_rounded_box(
+            1.8, 10.0, z_rear - 0.2, z_cavity_floor + 0.2, radius=0.5, center=(-10.2, cut_yc)
+        )
+    )
+
+    # 8. Four corner M2 clearance holes + rear counterbores for M2 SHCS heads
+    body = _cut_corner_holes(body, bolt_coords, z_rear, z_rim_top + mp.rabbet_depth, mp.screw_clearance_dia)
+    for bx, by in bolt_coords:
+        body = body.cut(
+            extrude_cylinder(
+                bx, by, z_rear - 0.1, z_rear + mp.screw_head_depth, mp.screw_head_dia
+            )
+        )
+
+    meta = {
+        "variant": "aio_xiao_typec",
+        "z_min": z_rear,
+        "z_max": z_rim_top + mp.rabbet_depth - 0.20,
+        "z_cavity_floor": z_cavity_floor,
+        "z_pcb_seat": z_pcb_rear - EPS_CONTACT,
+        "dovetail_ys": dovetail_ys,
+        "dovetail_z0": dt_z0,
+        "dovetail_z1": dt_z1,
+        "dovetail_backing_wall_mm": round(dt_boss_w - mp.dovetail_depth, 3),
+        "usbc_cutout_inner_mm": {
+            "y_min": round(cut_yc - cut_wy / 2.0, 3),
+            "y_max": round(cut_yc + cut_wy / 2.0, 3),
+            "z_min": cut_z0,
+            "z_max": cut_z1,
+            "corner_radius": cut_r,
+        },
+        "usbc_cutout_outer_step_mm": {
+            "x_start": step_x0,
+            "x_chamfer_start": cham_x0,
+            "inner_wall_step_mm": round(step_x0 - px / 2.0, 3),
+            "y_min": round(cut_yc - step_wy / 2.0, 3),
+            "y_max": round(cut_yc + step_wy / 2.0, 3),
+            "z_min": step_z0,
+            "z_max": step_z1,
+            "outer_chamfer_y_range": [round(cut_yc - cham_wy / 2.0, 3), round(cut_yc + cham_wy / 2.0, 3)],
+            "outer_chamfer_z_range": [round(step_zc - cham_hz / 2.0, 3), round(step_zc + cham_hz / 2.0, 3)],
+            "top_rim_min_wall_mm": round(z_rim_top - (step_zc + cham_hz / 2.0), 3),
+            "bottom_rim_min_wall_mm": round((step_zc - cham_hz / 2.0) - z_rear, 3),
+        },
     }
     return body, meta
 
@@ -1245,12 +1487,14 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
     ref_stl_dir.mkdir(parents=True, exist_ok=True)
 
     pcb = load_pcb_spec()
+    xiao_spec = load_xiao_interface_spec()
     opt_a = load_optical_spec("approach_a", pcb)
     opt_b = load_optical_spec("approach_b", pcb)
     mp = MechanicalParams()
     env = compute_housing_envelope(pcb, mp)
 
     print(f"[build_housing] PCB synced={pcb.synced} ({pcb.width}x{pcb.height}x{pcb.thickness}mm, pitch={pcb.pitch_x}x{pcb.pitch_y}mm)")
+    print(f"[build_housing] Variant 3 XIAO spec synced=True (cavity_floor={xiao_spec['rear_carrier_layer1_xiao_envelope']['z_cavity_floor_mm']}mm, z_rear={xiao_spec['rear_carrier_layer1_xiao_envelope']['z_rear_exterior_mm']}mm)")
     print(f"[build_housing] Optics A synced={opt_a.synced} (z_film={opt_a.z_film}, z_screen={opt_a.z_screen_inner})")
     print(f"[build_housing] Optics B synced={opt_b.synced} (z_film={opt_b.z_film}, z_screen={opt_b.z_screen_inner})")
     print(f"[build_housing] Outer module envelope: {env['outer_x']:.2f} x {env['outer_y']:.2f} mm")
@@ -1258,6 +1502,7 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "synced": {
             "pcb": pcb.synced,
+            "pcb_xiao": True,
             "approach_a": opt_a.synced,
             "approach_b": opt_b.synced,
         },
@@ -1287,6 +1532,18 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
         "step": str(p_aio_step) if p_aio_step else None,
         "print_orientation": "rear_down_z_up",
         "meta": l1_aio_meta,
+    }
+
+    # Layer 1 Variant 3 (Slim Seeed XIAO Horizontal Castellated SMD Rear Carrier with Right +X USB-C)
+    l1_xiao_solid, l1_xiao_meta = build_layer1_pcb_carrier_xiao(pcb, mp, env, xiao_spec)
+    p_xiao_stl, p_xiao_step = export_part(
+        l1_xiao_solid, "layer1_pcb_carrier_xiao", stl_dir, step_dir, export_step=export_step
+    )
+    manifest["printable_parts"]["layer1_pcb_carrier_xiao"] = {
+        "stl": str(p_xiao_stl),
+        "step": str(p_xiao_step) if p_xiao_step else None,
+        "print_orientation": "rear_down_z_up",
+        "meta": l1_xiao_meta,
     }
 
     # Build locked Approach A2 assembly (user confirmed A2 as production optical architecture!)

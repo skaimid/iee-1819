@@ -297,9 +297,11 @@ for (const k of Object.keys(netLengthsMm)) {
 const files = [];
 if (args.exportArtifacts !== false) {
   try {
+    const activeTab = await eda.dmt_EditorControl.openDocument(args.pcbUuid);
+    if (activeTab) await eda.dmt_EditorControl.waitForDocumentReady(activeTab);
     await eda.pcb_Document.zoomToBoardOutline();
-    await sleep(500);
-    const img = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(pcbTabId);
+    await sleep(2000);
+    const img = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(activeTab || pcbTabId);
     if (img) files.push({ name: args.boardName + '_PCB.png', b64: await toB64(img) });
   } catch (e) {}
 

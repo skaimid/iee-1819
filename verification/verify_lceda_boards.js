@@ -240,7 +240,7 @@ for (const b of boardsInfo) {
     } catch (e) {}
 
     // Compute per-net trace metrics for USB nets and critical nets
-    const usbNets = (allNetNames || []).filter((n) => /USB|DP|DN|D\+|D-|CC1|CC2|REXT/i.test(n));
+    const usbNets = (allNetNames || []).filter((n) => /USB|DP|DN|D\+|D-|CC1|CC2|REXT|\+5V|\+3V3|OE_N|SPI_/i.test(n));
     const netMetrics = {};
     for (const net of usbNets) {
       let apiLenMil = null;
@@ -301,7 +301,7 @@ for (const b of boardsInfo) {
     }));
 
     // Antenna keepout audit if U1 is ESP32-C3-MINI-1-N4
-    const esp32 = comps.find((c) => /ESP32/i.test(c.name) || c.supplierId === 'C2838502');
+    const esp32 = comps.find((c) => c.supplierId === 'C2838502' || /ESP32-C3-MINI/i.test(c.name));
     let antennaAudit = null;
     if (esp32) {
       // LCEDA Bottom-layer (layerId=2) mirror flips across X axis (y -> -y) before rotation,
@@ -369,6 +369,107 @@ for (const b of boardsInfo) {
       };
     }
 
+    // XIAO Castellated SMD & RF Keepout Audit (Board 4: AIO_XIAO_TypeC)
+    let xiaoAudit = null;
+    if (/XIAO/i.test(bName) || /XIAO/i.test((schInfo && schInfo.name) || '') || /XIAO/i.test((pcbInfo && pcbInfo.name) || '')) {
+      const xiaoComp = comps.find((c) => c.designator === 'U1');
+      // Helper: segment-vs-AABB intersection check
+      function segIntersectsBox(x1, y1, x2, y2, minX, maxX, minY, maxY) {
+        const eps = 1e-4;
+        if (Math.max(x1, x2) < minX + eps || Math.min(x1, x2) > maxX - eps ||
+            Math.max(y1, y2) < minY + eps || Math.min(y1, y2) > maxY - eps) return false;
+        // Sample 20 points along segment for exact interior hit
+        for (let k = 0; k <= 20; k++) {
+          const t = k / 20;
+          const px = x1 + (x2 - x1) * t;
+          const py = y1 + (y2 - y1) * t;
+          if (px > minX + eps && px < maxX - eps && py > minY + eps && py < maxY - eps) return true;
+        }
+        return false;
+      }
+
+      // 1) Strict B.Cu keepout under XIAO: X in [-7.50, +11.50], Y in [-9.50, +4.50]
+      const bMinX = -7.5, bMaxX = 11.5, bMinY = -9.5, bMaxY = 4.5;
+      const botLinesInXiaoKeepout = [];
+      for (const l of allLines) {
+        if (safeCall(l, 'getState_Layer') !== 2) continue;
+        const x1 = safeCall(l, 'getState_StartX') * MIL_TO_MM - boardCenterX;
+        const y1 = safeCall(l, 'getState_StartY') * MIL_TO_MM - boardCenterY;
+        const x2 = safeCall(l, 'getState_EndX') * MIL_TO_MM - boardCenterX;
+        const y2 = safeCall(l, 'getState_EndY') * MIL_TO_MM - boardCenterY;
+        if (segIntersectsBox(x1, y1, x2, y2, bMinX, bMaxX, bMinY, bMaxY)) {
+          botLinesInXiaoKeepout.push({ net: safeCall(l, 'getState_Net'), x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2) });
+        }
+      }
+      const viasInXiaoKeepout = [];
+      for (const v of allVias) {
+        const vx = safeCall(v, 'getState_X') * MIL_TO_MM - boardCenterX;
+        const vy = safeCall(v, 'getState_Y') * MIL_TO_MM - boardCenterY;
+        if (vx > bMinX && vx < bMaxX && vy > bMinY && vy < bMaxY) {
+          viasInXiaoKeepout.push({ net: safeCall(v, 'getState_Net'), x: r3(vx), y: r3(vy) });
+        }
+      }
+      const botPadsInXiaoKeepout = standalonePads.filter((p) =>
+        (p.layer === 2 || p.layer === 12) &&
+        p.xRelMm > bMinX && p.xRelMm < bMaxX && p.yRelMm > bMinY && p.yRelMm < bMaxY
+      );
+
+      // 2) Left -X RF/IPEX clearance zone: X in [-12.50, -8.50], Y in [-11.40, +6.40]
+      const rfMinX = -12.5, rfMaxX = -8.5, rfMinY = -11.4, rfMaxY = 6.4;
+      const botLinesInRfKeepout = [];
+      const topLinesInRfKeepout = [];
+      for (const l of allLines) {
+        const lay = safeCall(l, 'getState_Layer');
+        const x1 = safeCall(l, 'getState_StartX') * MIL_TO_MM - boardCenterX;
+        const y1 = safeCall(l, 'getState_StartY') * MIL_TO_MM - boardCenterY;
+        const x2 = safeCall(l, 'getState_EndX') * MIL_TO_MM - boardCenterX;
+        const y2 = safeCall(l, 'getState_EndY') * MIL_TO_MM - boardCenterY;
+        if (segIntersectsBox(x1, y1, x2, y2, rfMinX, rfMaxX, rfMinY, rfMaxY)) {
+          const item = { net: safeCall(l, 'getState_Net'), layer: lay, x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2) };
+          if (lay === 2) botLinesInRfKeepout.push(item);
+          else if (lay === 1) topLinesInRfKeepout.push(item);
+        }
+      }
+      const viasInRfKeepout = [];
+      for (const v of allVias) {
+        const vx = safeCall(v, 'getState_X') * MIL_TO_MM - boardCenterX;
+        const vy = safeCall(v, 'getState_Y') * MIL_TO_MM - boardCenterY;
+        if (vx > rfMinX && vx < rfMaxX && vy > rfMinY && vy < rfMaxY) {
+          viasInRfKeepout.push({ net: safeCall(v, 'getState_Net'), x: r3(vx), y: r3(vy) });
+        }
+      }
+
+      // Extract U1's exact pads directly via getAllPinsByPrimitiveId if available
+      let u1Pins = [];
+      if (xiaoComp && xiaoComp.id) {
+        try {
+          const rawPins = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(xiaoComp.id);
+          u1Pins = (rawPins || []).map((p) => ({
+            padNumber: safeCall(p, 'getState_PadNumber'),
+            net: safeCall(p, 'getState_Net'),
+            layer: safeCall(p, 'getState_Layer'),
+            xRelMm: r3(safeCall(p, 'getState_X') * MIL_TO_MM - boardCenterX),
+            yRelMm: r3(safeCall(p, 'getState_Y') * MIL_TO_MM - boardCenterY),
+            pad: safeCall(p, 'getState_Pad'),
+          }));
+        } catch (e) {}
+      }
+
+      xiaoAudit = {
+        xiaoComp,
+        u1PinCount: u1Pins.length,
+        u1Pins,
+        bCuKeepoutBoxMm: { minX: bMinX, maxX: bMaxX, minY: bMinY, maxY: bMaxY },
+        botLinesInXiaoKeepout,
+        viasInXiaoKeepout,
+        botPadsInXiaoKeepout,
+        rfKeepoutBoxMm: { minX: rfMinX, maxX: rfMaxX, minY: rfMinY, maxY: rfMaxY },
+        botLinesInRfKeepout,
+        topLinesInRfKeepout,
+        viasInRfKeepout,
+      };
+    }
+
     // Summarize DRC detailed errors cleanly
     let drcSummary = null;
     if (drcDetailed && typeof drcDetailed === 'object') {
@@ -419,6 +520,7 @@ for (const b of boardsInfo) {
       diffPairs,
       usbAndCriticalNetMetrics: netMetrics,
       antennaAudit,
+      xiaoAudit,
     };
   }
 

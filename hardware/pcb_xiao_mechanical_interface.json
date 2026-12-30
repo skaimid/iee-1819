@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0.0",
+  "variant": "aio_xiao_typec",
+  "description": "Variant 3: Hand-solder-friendly 25.0 x 38.0 mm single-module backplane using a horizontally castellated-SMD Seeed Studio XIAO (ESP32C3 / ESP32C6 / ESP32S3 pin-compatible) with right-edge (+X) USB Type-C exit",
+  "width_mm": 25.0,
+  "height_mm": 38.0,
+  "thickness_mm": 1.6,
+  "solder_mask": "matte_black",
+  "top_component_max_height_mm": 0.7,
+  "rear_component_max_height_mm": 5.2,
+  "leds": [
+    {
+      "index": 0,
+      "ref": "D1",
+      "channel": 0,
+      "driver_pin": "OUT0",
+      "label": "0",
+      "row": 0,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 1,
+      "ref": "D2",
+      "channel": 1,
+      "driver_pin": "OUT1",
+      "label": "1",
+      "row": 0,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 2,
+      "ref": "D3",
+      "channel": 2,
+      "driver_pin": "OUT2",
+      "label": "2",
+      "row": 0,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": 9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 3,
+      "ref": "D4",
+      "channel": 3,
+      "driver_pin": "OUT3",
+      "label": "3",
+      "row": 1,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 4,
+      "ref": "D5",
+      "channel": 4,
+      "driver_pin": "OUT4",
+      "label": "4",
+      "row": 1,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 5,
+      "ref": "D6",
+      "channel": 5,
+      "driver_pin": "OUT5",
+      "label": "5",
+      "row": 1,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": 3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 6,
+      "ref": "D7",
+      "channel": 6,
+      "driver_pin": "OUT6",
+      "label": "6",
+      "row": 2,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 7,
+      "ref": "D8",
+      "channel": 7,
+      "driver_pin": "OUT7",
+      "label": "7",
+      "row": 2,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 8,
+      "ref": "D9",
+      "channel": 8,
+      "driver_pin": "OUT8",
+      "label": "8",
+      "row": 2,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": -3.25,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 9,
+      "ref": "D10",
+      "channel": 9,
+      "driver_pin": "OUT9",
+      "label": "9",
+      "row": 3,
+      "col": 0,
+      "x_mm": -6.5,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 10,
+      "ref": "D11",
+      "channel": 10,
+      "driver_pin": "OUT10",
+      "label": ".",
+      "row": 3,
+      "col": 1,
+      "x_mm": 0.0,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    },
+    {
+      "index": 11,
+      "ref": "D12",
+      "channel": 11,
+      "driver_pin": "OUT11",
+      "label": "-",
+      "row": 3,
+      "col": 2,
+      "x_mm": 6.5,
+      "y_mm": -9.75,
+      "width_mm": 2.8,
+      "length_mm": 3.5,
+      "height_mm": 0.7,
+      "layer": "F.Cu"
+    }
+  ],
+  "mounting_holes": [
+    {
+      "name": "H1",
+      "x_mm": -10.3,
+      "y_mm": -16.8,
+      "diameter_mm": 2.2,
+      "keepout_dia_mm": 4.5,
+      "housing_boss_dia_mm": 5.4
+    },
+    {
+      "name": "H2",
+      "x_mm": 10.3,
+      "y_mm": -16.8,
+      "diameter_mm": 2.2,
+      "keepout_dia_mm": 4.5,
+      "housing_boss_dia_mm": 5.4
+    },
+    {
+      "name": "H3",
+      "x_mm": -10.3,
+      "y_mm": 16.8,
+      "diameter_mm": 2.2,
+      "keepout_dia_mm": 4.5,
+      "housing_boss_dia_mm": 5.4
+    },
+    {
+      "name": "H4",
+      "x_mm": 10.3,
+      "y_mm": 16.8,
+      "diameter_mm": 2.2,
+      "keepout_dia_mm": 4.5,
+      "housing_boss_dia_mm": 5.4
+    }
+  ],
+  "xiao_module": {
+    "ref": "U1",
+    "compatible_models": [
+      "Seeed Studio XIAO ESP32C3 (113991054, LCSC C18212168)",
+      "Seeed Studio XIAO ESP32C6 (113991254)",
+      "Seeed Studio XIAO ESP32S3 (113991114, LCSC C20467913)"
+    ],
+    "layer": "B.Cu",
+    "mounting": "castellated_smd_14pin",
+    "orientation": "horizontal_usbc_right_+X",
+    "body_center_x_mm": 2.0,
+    "body_center_y_mm": -2.5,
+    "pcb_length_x_mm": 21.0,
+    "pcb_width_y_mm": 17.8,
+    "pcb_thickness_mm": 1.6,
+    "total_height_z_mm": 5.0,
+    "pcb_bbox_mm": {
+      "x_min": -8.5,
+      "x_max": 12.5,
+      "y_min": -11.4,
+      "y_max": 6.4,
+      "z_min": -6.6,
+      "z_max": -1.6
+    },
+    "castellated_pads_bbox_mm": {
+      "x_min": -6.47,
+      "x_max": 10.47,
+      "y_min": -12.64,
+      "y_max": 7.64,
+      "pin_pitch_mm": 2.54,
+      "row_center_spacing_mm": 17.28,
+      "pad_length_y_mm": 3.0,
+      "pad_width_x_mm": 1.7,
+      "top_row_+Y_pins_left_to_right": ["D7(8)", "D8(9)", "D9(10)", "D10(11)", "3V3(12)", "GND(13)", "5V(14)"],
+      "bottom_row_-Y_pins_left_to_right": ["D6(7)", "D5(6)", "D4(5)", "D3(4)", "D2(3)", "D1(2)", "D0(1)"]
+    },
+    "bottom_copper_keepout_mm": {
+      "layer": "B.Cu",
+      "x_min": -7.5,
+      "x_max": 11.5,
+      "y_min": -9.5,
+      "y_max": 4.5,
+      "rule": "Zero exposed copper, zero untented vias, zero components; fully solder-mask covered to prevent shorting XIAO C3/C6/S3 underside BAT+/BAT-/JTAG/BOOT/D+/D- pads"
+    },
+    "usbc_shield_leg_slot_required": false,
+    "usbc_shield_leg_note": "Official XIAO ESP32C3/C6/S3 use single-sided SMD USB-C receptacles with flat underside; no PCB slot required."
+  },
+  "usb_c_port": {
+    "name": "U1_XIAO_USBC",
+    "side": "right",
+    "x_xiao_edge_mm": 12.5,
+    "usbc_protrusion_past_pcb_mm": 1.38,
+    "shell_bbox_mm": {
+      "x_min": 5.9,
+      "x_max": 13.88,
+      "y_min": -7.0,
+      "y_max": 2.0,
+      "z_min": -6.5,
+      "z_max": -2.8
+    },
+    "housing_cutout_mm": {
+      "wall": "+X (outer X = +14.75mm, wall X in [+12.75, +14.75]mm)",
+      "y_center": -2.5,
+      "width_y": 13.0,
+      "y_min": -9.0,
+      "y_max": 4.0,
+      "z_center": -5.0,
+      "height_z": 6.8,
+      "z_min": -8.4,
+      "z_max": -1.6,
+      "corner_radius": 1.2,
+      "cable_overmold_clearance_note": "Clears standard 12.0 x 6.5 mm molded USB-C plug boots; stays 0.70 mm clear of lower dovetail boss (Y=-9.70mm) and 5.70 mm clear of upper dovetail boss (Y=+9.70mm)."
+    }
+  },
+  "ipex_antenna_pocket": {
+    "side": "left (-X end of XIAO)",
+    "rf_keepout_all_layers_mm": {
+      "x_min": -12.5,
+      "x_max": -8.0,
+      "y_min": -11.4,
+      "y_max": 6.4,
+      "note": "Keep copper-free on B.Cu (and minimal copper on F.Cu clear of LEDs) for XIAO ESP32C6 onboard ceramic antenna; provides 4.0 mm coax bend radius for XIAO ESP32C3/S3 u.FL pigtail."
+    },
+    "internal_fpc_antenna_zone_mm": {
+      "location": "Interior rear wall of Layer 1 PETG carrier (Z = -8.4 mm)",
+      "x_min": -11.5,
+      "x_max": 11.5,
+      "y_min": -15.5,
+      "y_max": -11.8,
+      "note": "Optional flat zone on inner rear PETG wall to adhere C3/S3 FPC Wi-Fi antenna clear of metal screws"
+    }
+  },
+  "tm5020a_placement": {
+    "ref": "U2",
+    "lcsc": "C2980109",
+    "layer": "B.Cu",
+    "x_mm": 0.0,
+    "y_mm": 13.0,
+    "rot_deg": 0,
+    "bbox_mm": {
+      "x_min": -4.35,
+      "x_max": 4.35,
+      "y_min": 10.0,
+      "y_max": 16.0,
+      "z_min": -3.35,
+      "z_max": -1.6
+    },
+    "passives_zone_mm": {
+      "decoupling_left_C1_C2_C3": {"x_min": -11.5, "x_max": -5.0, "y_min": 8.8, "y_max": 13.6},
+      "resistors_right_R1_R2": {"x_min": 5.0, "x_max": 11.5, "y_min": 8.8, "y_max": 13.6}
+    }
+  },
+  "rear_carrier_layer1_xiao_envelope": {
+    "outer_x_mm": 29.5,
+    "outer_y_mm": 42.5,
+    "z_pcb_rear_mm": -1.6,
+    "z_cavity_floor_mm": -8.4,
+    "z_rear_exterior_mm": -10.4,
+    "rear_wall_thickness_mm": 2.0,
+    "cavity_depth_behind_pcb_mm": 6.8,
+    "drop_in_compatible_layers": ["Layer 2 (honeycomb baffle + film)", "Layer 3 (lens barrel)", "Layer 4 (front bezel + screen)"]
+  },
+  "gpio_mapping_cross_model_safe": {
+    "OE_N_PWM": {"xiao_pin": "D1", "pad": 2, "c3_gpio": "GPIO3", "c6_gpio": "GPIO1", "s3_gpio": "GPIO2", "pullup": "10k to +3V3 (R2)"},
+    "SPI_LATCH": {"xiao_pin": "D3", "pad": 4, "c3_gpio": "GPIO5", "c6_gpio": "GPIO21", "s3_gpio": "GPIO4"},
+    "SPI_DATA": {"xiao_pin": "D4", "pad": 5, "c3_gpio": "GPIO6", "c6_gpio": "GPIO22", "s3_gpio": "GPIO5"},
+    "SPI_CLK": {"xiao_pin": "D5", "pad": 6, "c3_gpio": "GPIO7", "c6_gpio": "GPIO23", "s3_gpio": "GPIO6"}
+  },
+  "electrical_verification": {
+    "variant": "Variant 3 Hand-Solder-Friendly XIAO Backplane (25x38mm)",
+    "logic_interface": "Direct 3.3V XIAO GPIO -> TM5020A (VDD=3.3V, VIH=2.31V, zero level shifter)",
+    "led_anode_rail": "XIAO 5V (VBUS, ~4.6-4.9V under load)",
+    "r_ext_ohm": 910.0,
+    "r_ext_lcsc": "C23264",
+    "peak_led_current_ma": 19.45,
+    "tm5020a_vdd3v3_datasheet_limit_ma": 20.0,
+    "tm5020a_vout_withstand_v": 11.0,
+    "worst_case_2ch_crossfade_ma": 38.9,
+    "led_headroom_min_v": 1.7,
+    "nominal_pwm_duty_pct": 36.0,
+    "nominal_avg_led_current_ma": 7.0
+  }
+}

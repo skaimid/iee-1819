@@ -1,0 +1,51 @@
+{
+  "boardName": "AIO_XIAO_TypeC",
+  "placedCount": 19,
+  "routeStatus": {
+    "jobId": "autoroute-3",
+    "state": "completed",
+    "progress": 100
+  },
+  "drcBool": true,
+  "drcDetail": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798630963313
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "lineCount": 203,
+  "viaCount": 23,
+  "keepoutAudit": {
+    "badVias": 0,
+    "badBotLines": 0,
+    "rfBotLines": 0
+  },
+  "_files": [
+    {
+      "name": "AIO_XIAO_TypeC_PCB.png",
+      "bytes": 500909,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_PCB.png"
+    },
+    {
+      "name": "AIO_XIAO_TypeC_Gerber.zip",
+      "bytes": 37528,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_Gerber.zip"
+    },
+    {
+      "name": "AIO_XIAO_TypeC_CPL.csv",
+      "bytes": 9388,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_CPL.csv"
+    },
+    {
+      "name": "AIO_XIAO_TypeC_PCB_BOM.csv",
+      "bytes": 1538,
+      "path": "/Users/rico/Desktop/iee-1819/hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_PCB_BOM.csv"
+    }
+  ]
+}
