@@ -1136,19 +1136,19 @@ def build_layer3_monolithic_resin_optics(
     plate_h = inner_y - 2.0 * mp.clearance_rabbet  # 38.10 mm
 
     presc = mono_spec["monolithic_plate_prescription"]
-    z_rear_flat = float(presc["z_rear_flat_mm"])          # 22.8322 mm
-    z_front_flat = float(presc["z_front_flat_mm"])        # 23.8322 mm
-    substrate_t = float(presc["substrate_thickness_mm"])  # 1.0000 mm
-    dome_dia = float(presc["dome_diameter_mm"])           # 4.0000 mm
-    R_abs = abs(float(presc["R2_mm"]))                    # 5.1230 mm
+    z_rear_flat = float(presc["z_rear_flat_mm"])          # 22.0822 mm
+    z_front_flat = float(presc["z_front_flat_mm"])        # 23.8322 mm (UNCHANGED -> untouched cover clamps it!)
+    substrate_t = float(presc["substrate_thickness_mm"])  # 1.7500 mm
+    dome_dia = float(presc["dome_diameter_mm"])           # 3.8000 mm
+    alpha_mono = float(presc["decenter_scale_alpha"])     # 0.79713
+    R_abs = abs(float(presc["R2_mm"]))                    # 5.0259 mm
     r_opt = dome_dia / 2.0
     sag = R_abs - math.sqrt(R_abs * R_abs - r_opt * r_opt)
     z_dome_apex = z_front_flat + sag
     z_sph_c = z_dome_apex - R_abs
 
-    array_lens = next(l for l in opt.lenses if l.kind == "array_lenslet")
-    positions = array_lens.positions
-    lip_d = dome_dia - 0.60  # 3.40 mm clear aperture matching lenslet_cover
+    positions = [(round(led.x * alpha_mono, 5), round(led.y * alpha_mono, 5)) for led in pcb.leds]
+    lip_d = 3.40  # Ø3.40 mm clear aperture matching untouched lenslet_cover & baffle exit
 
     # 1. Monolithic Clear-Resin 3x4 Micro-Lens Array Plate (exact analytical NURBS spheres!)
     # Flat -Z rear optical face at z_rear_flat, 1.00 mm warp-resistant substrate to z_front_flat,
@@ -1229,9 +1229,12 @@ def build_layer3_monolithic_resin_optics(
         "Vd": mono_spec["material"]["Vd"],
         "dome_count": len(positions),
         "dome_diameter_mm": dome_dia,
+        "decenter_scale_alpha": alpha_mono,
+        "dome_positions_mm": [[round(x, 5), round(y, 5)] for x, y in positions],
         "R2_mm": -round(R_abs, 4),
         "dome_sag_mm": round(sag, 5),
         "substrate_thickness_mm": substrate_t,
+        "total_z_height_mm": round(substrate_t + sag, 5),
         "z_rear_flat_mm": z_rear_flat,
         "z_front_flat_mm": z_front_flat,
         "z_dome_apex_mm": round(z_dome_apex, 5),

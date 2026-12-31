@@ -425,8 +425,8 @@
       "non_manifold_edges": 0,
       "connected_bodies": 1,
       "single_body_ok": true,
-      "volume_mm3": 891.6,
-      "triangles": 18620,
+      "volume_mm3": 1531.76,
+      "triangles": 18572,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -437,14 +437,14 @@
           19.05
         ],
         "z": [
-          22.832,
-          24.238
+          22.082,
+          24.204
         ]
       },
       "print_extents_mm": [
         25.1,
         38.1,
-        1.41
+        2.12
       ],
       "fits_fdm_bed": true,
       "overhang_area_mm2": 0.0,
@@ -462,8 +462,8 @@
       "non_manifold_edges": 0,
       "connected_bodies": 1,
       "single_body_ok": true,
-      "volume_mm3": 5436.51,
-      "triangles": 13736,
+      "volume_mm3": 4950.37,
+      "triangles": 13638,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -475,13 +475,13 @@
         ],
         "z": [
           14.37,
-          22.812
+          22.062
         ]
       },
       "print_extents_mm": [
         25.1,
         38.1,
-        8.44
+        7.69
       ],
       "fits_fdm_bed": true,
       "overhang_area_mm2": 0.0,
@@ -617,7 +617,7 @@
       "xiao_usbc_inner_step_wall_mm": 1.05,
       "xiao_usbc_top_rim_min_wall_mm": 0.9,
       "xiao_usbc_bottom_rim_min_wall_mm": 1.5,
-      "monolithic_resin_substrate_mm": 1.0,
+      "monolithic_resin_substrate_mm": 1.75,
       "monolithic_front_baffle_min_wall_mm": 1.1
     },
     "min_wall_mm": 0.9,
@@ -721,59 +721,61 @@
       {
         "id": 0,
         "dx_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
         "dy_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
-        "z_max": 24.2379,
+        "z_max": 24.2045,
         "ok": true
       },
       {
         "id": 1,
         "dx_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
         "dy_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
-        "z_max": 24.2379,
+        "z_max": 24.2045,
         "ok": true
       },
       {
         "id": 2,
         "dx_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
         "dy_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
-        "z_max": 24.2379,
+        "z_max": 24.2045,
         "ok": true
       },
       {
         "id": 3,
         "dx_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
         "dy_range": [
-          -1.834,
-          1.834
+          -1.742,
+          1.742
         ],
-        "z_max": 24.2379,
+        "z_max": 24.2045,
         "ok": true
       }
     ],
+    "jlc3dp_min_extent_mm": 2.12,
+    "jlc3dp_min_dim_ge_2mm_ok": true,
     "lenslet_array_watertight": true,
     "lenslet_array_connected_bodies": 1,
-    "lenslet_array_triangles": 18620,
+    "lenslet_array_triangles": 18572,
     "lenslet_array_overhang_pct": 0.0,
     "front_baffle_watertight": true,
     "front_baffle_connected_bodies": 1,

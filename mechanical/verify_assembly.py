@@ -926,17 +926,22 @@ def run_verification() -> Dict[str, Any]:
         mb_mesh_rep = mesh_results["layer3_approach_a_front_baffle_monolithic"]
         supports_zero = (ml_mesh_rep["overhang_pct"] <= 0.1) and (mb_mesh_rep["overhang_pct"] <= 0.1)
 
-        # Full 360-degree dome circularity & symmetry check across all 12 domes
+        # Full 360-degree dome circularity & symmetry check across all 12 domes + JLC3DP SLA 8001 >= 2.0 mm gate!
         ml_mesh = m_meshes["layer3_approach_a_monolithic_lenslet_array"]
         ml_verts = ml_mesh.vertices
         z_front_flat = float(ml_info["meta"]["z_front_flat_mm"])
         z_dome_apex = float(ml_info["meta"]["z_dome_apex_mm"])
-        array_lens = next(l for l in opt_a.lenses if l.kind == "array_lenslet")
+        dome_dia = float(ml_info["meta"].get("dome_diameter_mm", 3.8))
+        dome_positions = ml_info["meta"].get("dome_positions_mm")
+        if dome_positions is None:
+            array_lens = next(l for l in opt_a.lenses if l.kind == "array_lenslet")
+            dome_positions = array_lens.positions
+        sym_min_r = (dome_dia / 2.0) * 0.72  # >= 1.37 mm for Ø3.80mm dome at z_front_flat + 0.05
         dome_symmetry_details: List[Dict[str, Any]] = []
         all_12_domes_symmetric = True
-        for d_idx, (lx, ly) in enumerate(array_lens.positions):
+        for d_idx, (lx, ly) in enumerate(dome_positions):
             d_mask = (ml_verts[:, 2] > z_front_flat + 0.05) & (
-                np.hypot(ml_verts[:, 0] - lx, ml_verts[:, 1] - ly) <= 2.2
+                np.hypot(ml_verts[:, 0] - lx, ml_verts[:, 1] - ly) <= (dome_dia / 2.0 + 0.25)
             )
             dv = ml_verts[d_mask]
             if len(dv) == 0:
@@ -949,10 +954,10 @@ def run_verification() -> Dict[str, Any]:
             dy_max = float(np.max(dv[:, 1] - ly))
             dz_max = float(np.max(dv[:, 2]))
             d_ok = bool(
-                dx_min < -1.5
-                and dx_max > 1.5
-                and dy_min < -1.5
-                and dy_max > 1.5
+                dx_min < -sym_min_r
+                and dx_max > sym_min_r
+                and dy_min < -sym_min_r
+                and dy_max > sym_min_r
                 and dz_max >= z_dome_apex - 0.01
             )
             all_12_domes_symmetric &= d_ok
@@ -964,10 +969,17 @@ def run_verification() -> Dict[str, Any]:
                 "ok": d_ok,
             })
 
+        # Official JLC3DP SLA 8001 minimum printable dimension rule: min(L, W, H) >= 2.00 mm!
+        ml_ext = ml_mesh_rep["print_extents_mm"]
+        jlc3dp_min_extent_mm = round(float(min(ml_ext)), 3)
+        jlc3dp_min_dim_ge_2mm_ok = jlc3dp_min_extent_mm >= 2.00
+
         monolithic_resin_res = {
             "step_spherical_surface_count": sph_count,
             "all_12_domes_symmetric_360": all_12_domes_symmetric,
             "dome_symmetry_sample": dome_symmetry_details[:4],
+            "jlc3dp_min_extent_mm": jlc3dp_min_extent_mm,
+            "jlc3dp_min_dim_ge_2mm_ok": jlc3dp_min_dim_ge_2mm_ok,
             "lenslet_array_watertight": ml_mesh_rep["watertight"],
             "lenslet_array_connected_bodies": ml_mesh_rep["connected_bodies"],
             "lenslet_array_triangles": ml_mesh_rep["triangles"],
@@ -982,6 +994,7 @@ def run_verification() -> Dict[str, Any]:
             "passed": bool(
                 sph_count == 12
                 and all_12_domes_symmetric
+                and jlc3dp_min_dim_ge_2mm_ok
                 and ml_mesh_rep["passed"]
                 and mb_mesh_rep["passed"]
                 and supports_zero
@@ -990,8 +1003,9 @@ def run_verification() -> Dict[str, Any]:
             ),
         }
         print(
-            f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/symmetry/printability: "
+            f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/symmetry/JLC3DP/printability: "
             f"SPHERICAL_SURFACE={sph_count}/12, domes_360_sym={all_12_domes_symmetric}, "
+            f"min_ext={jlc3dp_min_extent_mm:.2f}mm (>=2.0mm:{jlc3dp_min_dim_ge_2mm_ok}), "
             f"bodies={ml_mesh_rep['connected_bodies']}/{mb_mesh_rep['connected_bodies']}, "
             f"tris={ml_mesh_rep['triangles']}, lens_OH={ml_mesh_rep['overhang_pct']}%, "
             f"baffle_OH={mb_mesh_rep['overhang_pct']}%, supports={monolithic_resin_res['supports_required']}"

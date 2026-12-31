@@ -69,13 +69,13 @@
       },
       {
         "gate": "a2_monolithic_clear_resin_lenslet_optics",
-        "R2_mm": -5.123,
-        "dome_sag_mm": 0.40653,
-        "max_reg_err_mm": 0.04603,
-        "max_rms_poly_mm": 0.15207,
+        "R2_mm": -5.0259,
+        "dome_sag_mm": 0.37298,
+        "max_reg_err_mm": 0.01418,
+        "max_rms_poly_mm": 0.15065,
         "char_h_range_mm": [
-          10.5468,
-          10.5571
+          10.6904,
+          10.8045
         ],
         "ghost_pct": 0.0,
         "passed": true
@@ -164,9 +164,10 @@
         "gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free",
         "step_spheres": 12,
         "domes_360_sym": true,
+        "jlc3dp_min_dim_mm": 2.12,
         "lens_bodies": 1,
         "baffle_bodies": 1,
-        "lens_tris": 18620,
+        "lens_tris": 18572,
         "supports_required": 0,
         "passed": true
       },

@@ -331,15 +331,67 @@
         "nd": 1.512,
         "Vd": 52.0,
         "dome_count": 12,
-        "dome_diameter_mm": 4.0,
-        "R2_mm": -5.123,
-        "dome_sag_mm": 0.40653,
-        "substrate_thickness_mm": 1.0,
-        "z_rear_flat_mm": 22.8322,
+        "dome_diameter_mm": 3.8,
+        "decenter_scale_alpha": 0.79713,
+        "dome_positions_mm": [
+          [
+            -5.18135,
+            7.77202
+          ],
+          [
+            0.0,
+            7.77202
+          ],
+          [
+            5.18135,
+            7.77202
+          ],
+          [
+            -5.18135,
+            2.59067
+          ],
+          [
+            0.0,
+            2.59067
+          ],
+          [
+            5.18135,
+            2.59067
+          ],
+          [
+            -5.18135,
+            -2.59067
+          ],
+          [
+            0.0,
+            -2.59067
+          ],
+          [
+            5.18135,
+            -2.59067
+          ],
+          [
+            -5.18135,
+            -7.77202
+          ],
+          [
+            0.0,
+            -7.77202
+          ],
+          [
+            5.18135,
+            -7.77202
+          ]
+        ],
+        "R2_mm": -5.0259,
+        "dome_sag_mm": 0.37298,
+        "substrate_thickness_mm": 1.75,
+        "total_z_height_mm": 2.12298,
+        "z_rear_flat_mm": 22.0822,
         "z_front_flat_mm": 23.8322,
-        "z_dome_apex_mm": 24.23873,
+        "z_dome_apex_mm": 24.20518,
         "front_baffle_z0_mm": 14.37,
-        "front_baffle_z1_mm": 22.8122,
+        "front_baffle_z1_mm": 22.0622,
         "front_baffle_exit_aperture_dia_mm": 3.4,
         "front_baffle_min_wall_mm": 1.1,
         "analytical_spherical_surfaces_in_step": 12,
@@ -353,7 +405,7 @@
       "print_orientation": "rear_down_z_up",
       "meta": {
         "z_min": 14.37,
-        "z_max": 22.8122,
+        "z_max": 22.0622,
         "exit_aperture_dia_mm": 3.4,
         "min_wall_mm": 1.1
       }
@@ -529,15 +581,67 @@
         "nd": 1.512,
         "Vd": 52.0,
         "dome_count": 12,
-        "dome_diameter_mm": 4.0,
-        "R2_mm": -5.123,
-        "dome_sag_mm": 0.40653,
-        "substrate_thickness_mm": 1.0,
-        "z_rear_flat_mm": 22.8322,
+        "dome_diameter_mm": 3.8,
+        "decenter_scale_alpha": 0.79713,
+        "dome_positions_mm": [
+          [
+            -5.18135,
+            7.77202
+          ],
+          [
+            0.0,
+            7.77202
+          ],
+          [
+            5.18135,
+            7.77202
+          ],
+          [
+            -5.18135,
+            2.59067
+          ],
+          [
+            0.0,
+            2.59067
+          ],
+          [
+            5.18135,
+            2.59067
+          ],
+          [
+            -5.18135,
+            -2.59067
+          ],
+          [
+            0.0,
+            -2.59067
+          ],
+          [
+            5.18135,
+            -2.59067
+          ],
+          [
+            -5.18135,
+            -7.77202
+          ],
+          [
+            0.0,
+            -7.77202
+          ],
+          [
+            5.18135,
+            -7.77202
+          ]
+        ],
+        "R2_mm": -5.0259,
+        "dome_sag_mm": 0.37298,
+        "substrate_thickness_mm": 1.75,
+        "total_z_height_mm": 2.12298,
+        "z_rear_flat_mm": 22.0822,
         "z_front_flat_mm": 23.8322,
-        "z_dome_apex_mm": 24.23873,
+        "z_dome_apex_mm": 24.20518,
         "front_baffle_z0_mm": 14.37,
-        "front_baffle_z1_mm": 22.8122,
+        "front_baffle_z1_mm": 22.0622,
         "front_baffle_exit_aperture_dia_mm": 3.4,
         "front_baffle_min_wall_mm": 1.1,
         "analytical_spherical_surfaces_in_step": 12,
