@@ -118,8 +118,9 @@
     "passed": true,
     "checks": [
       {
-        "gate": "all_stls_watertight_manifold_bedfit",
+        "gate": "all_stls_watertight_manifold_single_body_bedfit",
         "part_count": 16,
+        "max_bodies": 1,
         "passed": true
       },
       {
@@ -162,7 +163,10 @@
       {
         "gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free",
         "step_spheres": 12,
-        "lens_tris": 12268,
+        "domes_360_sym": true,
+        "lens_bodies": 1,
+        "baffle_bodies": 1,
+        "lens_tris": 18620,
         "supports_required": 0,
         "passed": true
       },

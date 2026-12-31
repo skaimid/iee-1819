@@ -87,6 +87,10 @@ def check_mesh_integrity_and_printability(
     _, counts = np.unique(edges_sorted, axis=0, return_counts=True)
     non_manifold_edges = int(np.sum(counts != 2))
 
+    # Strict single connected solid body check (0 floating slivers/islands, 0 trapped voids!)
+    connected_bodies = int(len(mesh.split(only_watertight=False)))
+    single_body_ok = connected_bodies == 1
+
     # Print orientation & bed fit
     pm = _orient_for_printing(mesh, orientation)
     ext = pm.extents
@@ -144,6 +148,7 @@ def check_mesh_integrity_and_printability(
         and mesh.is_winding_consistent
         and mesh.volume > 0
         and non_manifold_edges == 0
+        and single_body_ok
         and fits_bed
         and min_slice_survives_078
     )
@@ -156,6 +161,8 @@ def check_mesh_integrity_and_printability(
         "winding_consistent": bool(mesh.is_winding_consistent),
         "manifold_edges_ok": non_manifold_edges == 0,
         "non_manifold_edges": non_manifold_edges,
+        "connected_bodies": connected_bodies,
+        "single_body_ok": single_body_ok,
         "volume_mm3": round(float(mesh.volume), 2),
         "triangles": int(len(mesh.faces)),
         "bbox_assembled_mm": {
@@ -724,7 +731,7 @@ def run_verification() -> Dict[str, Any]:
         status = "PASS" if res["passed"] else "FAIL"
         print(
             f"  [{status}] {pname:34s} | vol={res['volume_mm3']:8.1f} mm3 | "
-            f"ext={res['print_extents_mm']} | WT={res['watertight']} | "
+            f"ext={res['print_extents_mm']} | WT={res['watertight']} | bodies={res['connected_bodies']} | "
             f"OH={res['overhang_pct']:4.1f}% | wall>=0.8={res['wall_ge_080_slices_ok']}"
         )
 
@@ -909,7 +916,8 @@ def run_verification() -> Dict[str, Any]:
             f"{m_opt_chk['crosstalk_blocked_pct']:.1f}% neighbor crosstalk blocked"
         )
 
-        # Verify analytical SPHERICAL_SURFACE count in STEP & zero supports on both new parts
+        # Verify analytical SPHERICAL_SURFACE count in STEP, full 360-deg symmetry of all 12 domes,
+        # strictly 1 connected solid body, and zero supports on both new parts!
         ml_info = manifest["printable_parts"]["layer3_approach_a_monolithic_lenslet_array"]
         mb_info = manifest["printable_parts"]["layer3_approach_a_front_baffle_monolithic"]
         step_txt = Path(ml_info["step"]).read_text(encoding="utf-8", errors="ignore")
@@ -917,12 +925,55 @@ def run_verification() -> Dict[str, Any]:
         ml_mesh_rep = mesh_results["layer3_approach_a_monolithic_lenslet_array"]
         mb_mesh_rep = mesh_results["layer3_approach_a_front_baffle_monolithic"]
         supports_zero = (ml_mesh_rep["overhang_pct"] <= 0.1) and (mb_mesh_rep["overhang_pct"] <= 0.1)
+
+        # Full 360-degree dome circularity & symmetry check across all 12 domes
+        ml_mesh = m_meshes["layer3_approach_a_monolithic_lenslet_array"]
+        ml_verts = ml_mesh.vertices
+        z_front_flat = float(ml_info["meta"]["z_front_flat_mm"])
+        z_dome_apex = float(ml_info["meta"]["z_dome_apex_mm"])
+        array_lens = next(l for l in opt_a.lenses if l.kind == "array_lenslet")
+        dome_symmetry_details: List[Dict[str, Any]] = []
+        all_12_domes_symmetric = True
+        for d_idx, (lx, ly) in enumerate(array_lens.positions):
+            d_mask = (ml_verts[:, 2] > z_front_flat + 0.05) & (
+                np.hypot(ml_verts[:, 0] - lx, ml_verts[:, 1] - ly) <= 2.2
+            )
+            dv = ml_verts[d_mask]
+            if len(dv) == 0:
+                all_12_domes_symmetric = False
+                dome_symmetry_details.append({"id": d_idx, "ok": False})
+                continue
+            dx_min = float(np.min(dv[:, 0] - lx))
+            dx_max = float(np.max(dv[:, 0] - lx))
+            dy_min = float(np.min(dv[:, 1] - ly))
+            dy_max = float(np.max(dv[:, 1] - ly))
+            dz_max = float(np.max(dv[:, 2]))
+            d_ok = bool(
+                dx_min < -1.5
+                and dx_max > 1.5
+                and dy_min < -1.5
+                and dy_max > 1.5
+                and dz_max >= z_dome_apex - 0.01
+            )
+            all_12_domes_symmetric &= d_ok
+            dome_symmetry_details.append({
+                "id": d_idx,
+                "dx_range": [round(dx_min, 3), round(dx_max, 3)],
+                "dy_range": [round(dy_min, 3), round(dy_max, 3)],
+                "z_max": round(dz_max, 4),
+                "ok": d_ok,
+            })
+
         monolithic_resin_res = {
             "step_spherical_surface_count": sph_count,
+            "all_12_domes_symmetric_360": all_12_domes_symmetric,
+            "dome_symmetry_sample": dome_symmetry_details[:4],
             "lenslet_array_watertight": ml_mesh_rep["watertight"],
+            "lenslet_array_connected_bodies": ml_mesh_rep["connected_bodies"],
             "lenslet_array_triangles": ml_mesh_rep["triangles"],
             "lenslet_array_overhang_pct": ml_mesh_rep["overhang_pct"],
             "front_baffle_watertight": mb_mesh_rep["watertight"],
+            "front_baffle_connected_bodies": mb_mesh_rep["connected_bodies"],
             "front_baffle_overhang_pct": mb_mesh_rep["overhang_pct"],
             "supports_required": 0 if supports_zero else 1,
             "collision_count": m_col["collision_count"],
@@ -930,6 +981,7 @@ def run_verification() -> Dict[str, Any]:
             "crosstalk_blocked_pct": m_opt_chk["crosstalk_blocked_pct"],
             "passed": bool(
                 sph_count == 12
+                and all_12_domes_symmetric
                 and ml_mesh_rep["passed"]
                 and mb_mesh_rep["passed"]
                 and supports_zero
@@ -938,10 +990,11 @@ def run_verification() -> Dict[str, Any]:
             ),
         }
         print(
-            f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/printability: "
-            f"SPHERICAL_SURFACE={sph_count}/12, tris={ml_mesh_rep['triangles']}, "
-            f"lens_OH={ml_mesh_rep['overhang_pct']}%, baffle_OH={mb_mesh_rep['overhang_pct']}%, "
-            f"supports={monolithic_resin_res['supports_required']}"
+            f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/symmetry/printability: "
+            f"SPHERICAL_SURFACE={sph_count}/12, domes_360_sym={all_12_domes_symmetric}, "
+            f"bodies={ml_mesh_rep['connected_bodies']}/{mb_mesh_rep['connected_bodies']}, "
+            f"tris={ml_mesh_rep['triangles']}, lens_OH={ml_mesh_rep['overhang_pct']}%, "
+            f"baffle_OH={mb_mesh_rep['overhang_pct']}%, supports={monolithic_resin_res['supports_required']}"
         )
 
     overall_pass = bool(

@@ -228,17 +228,20 @@ def verify_mechanical_assembly() -> Dict[str, Any]:
     opt_clr = rep["optical_clearance"]["approach_a"]
     opt_mono_clr = rep["optical_clearance"]["approach_a_monolithic_resin"]
     wc = rep["walls_and_clearances"]
-    all_wt = all(m["watertight"] and m["manifold_edges_ok"] and m["fits_fdm_bed"] for m in rep["mesh_integrity"].values())
+    all_wt = all(
+        m["watertight"] and m["manifold_edges_ok"] and m.get("single_body_ok", False) and m["fits_fdm_bed"]
+        for m in rep["mesh_integrity"].values()
+    )
 
     checks = [
-        {"gate": "all_stls_watertight_manifold_bedfit", "part_count": len(rep["mesh_integrity"]), "passed": all_wt},
+        {"gate": "all_stls_watertight_manifold_single_body_bedfit", "part_count": len(rep["mesh_integrity"]), "max_bodies": max(m.get("connected_bodies", 0) for m in rep["mesh_integrity"].values()), "passed": all_wt},
         {"gate": "min_wall_ge_080_and_fdm_clearances", "min_wall_mm": wc["min_wall_mm"], "passed": wc["passed"]},
         {"gate": "single_module_a2_zero_collisions", "pairs_checked": col_a["total_pairs"], "collisions": col_a["collision_count"], "passed": col_a["passed"]},
         {"gate": "ganged_4digit_cradle_zero_collisions", "pairs_checked": col_4d["total_pairs"], "collisions": col_4d["collision_count"], "passed": col_4d["passed"]},
         {"gate": "variant3_xiao_stl_watertight_and_support_free", "watertight": v3_mesh["watertight"], "overhang_pct": v3_mesh["overhang_pct"], "supports_required": v3_usbc["printability"]["supports_required"], "passed": v3_mesh["passed"] and v3_usbc["printability"]["support_free_ok"]},
         {"gate": "variant3_xiao_full_assembly_zero_collisions", "part_count": col_v3["part_count"], "pairs_checked": col_v3["total_pairs"], "collisions": col_v3["collision_count"], "passed": col_v3["passed"]},
         {"gate": "variant3_xiao_usbc_shell_and_overmold_clearance", "shell_overlap_mm3": v3_usbc["usbc_shell_vs_layer1_overlap_mm3"], "overmold_overlap_mm3": v3_usbc["overmold_12x6p5_coaxial_vs_layer1_mm3"], "passed": v3_usbc["passed"]},
-        {"gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free", "step_spheres": mono_ver["step_spherical_surface_count"], "lens_tris": mono_ver["lenslet_array_triangles"], "supports_required": mono_ver["supports_required"], "passed": mono_ver["passed"]},
+        {"gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free", "step_spheres": mono_ver["step_spherical_surface_count"], "domes_360_sym": mono_ver["all_12_domes_symmetric_360"], "lens_bodies": mono_ver["lenslet_array_connected_bodies"], "baffle_bodies": mono_ver["front_baffle_connected_bodies"], "lens_tris": mono_ver["lenslet_array_triangles"], "supports_required": mono_ver["supports_required"], "passed": mono_ver["passed"]},
         {"gate": "monolithic_resin_full_assembly_zero_collisions", "part_count": col_mono["part_count"], "pairs_checked": col_mono["total_pairs"], "collisions": col_mono["collision_count"], "passed": col_mono["passed"]},
         {"gate": "monolithic_resin_optical_cone_and_baffle_blocking", "blocked_active": opt_mono_clr["active_rays_blocked"], "xtalk_blocked_pct": opt_mono_clr["crosstalk_blocked_pct"], "passed": opt_mono_clr["passed"]},
         {"gate": "3d_optical_cone_and_100pct_baffle_blocking", "blocked_active": opt_clr["active_rays_blocked"], "xtalk_blocked_pct": opt_clr["crosstalk_blocked_pct"], "passed": opt_clr["passed"]},

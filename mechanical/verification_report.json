@@ -16,6 +16,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 4338.78,
       "triangles": 9036,
       "bbox_assembled_mm": {
@@ -51,6 +53,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 4750.59,
       "triangles": 8416,
       "bbox_assembled_mm": {
@@ -86,6 +90,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 4916.03,
       "triangles": 10642,
       "bbox_assembled_mm": {
@@ -121,6 +127,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 10302.84,
       "triangles": 9804,
       "bbox_assembled_mm": {
@@ -156,6 +164,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 169.88,
       "triangles": 896,
       "bbox_assembled_mm": {
@@ -191,6 +201,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 5247.43,
       "triangles": 4000,
       "bbox_assembled_mm": {
@@ -226,6 +238,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 192.36,
       "triangles": 896,
       "bbox_assembled_mm": {
@@ -261,8 +275,10 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
-      "volume_mm3": 5979.29,
-      "triangles": 12900,
+      "connected_bodies": 1,
+      "single_body_ok": true,
+      "volume_mm3": 5978.48,
+      "triangles": 12532,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -284,7 +300,7 @@
       ],
       "fits_fdm_bed": true,
       "overhang_area_mm2": 29.83,
-      "overhang_pct": 0.65,
+      "overhang_pct": 0.66,
       "wall_ge_080_slices_ok": true,
       "passed": true
     },
@@ -296,8 +312,10 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
-      "volume_mm3": 669.82,
-      "triangles": 11428,
+      "connected_bodies": 1,
+      "single_body_ok": true,
+      "volume_mm3": 669.74,
+      "triangles": 11060,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -331,6 +349,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 77.18,
       "triangles": 832,
       "bbox_assembled_mm": {
@@ -366,8 +386,10 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
-      "volume_mm3": 15817.34,
-      "triangles": 11218,
+      "connected_bodies": 1,
+      "single_body_ok": true,
+      "volume_mm3": 15872.68,
+      "triangles": 9314,
       "bbox_assembled_mm": {
         "x": [
           -14.75,
@@ -388,8 +410,8 @@
         35.38
       ],
       "fits_fdm_bed": true,
-      "overhang_area_mm2": 911.6,
-      "overhang_pct": 7.13,
+      "overhang_area_mm2": 910.92,
+      "overhang_pct": 7.35,
       "wall_ge_080_slices_ok": true,
       "passed": true
     },
@@ -401,8 +423,10 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
-      "volume_mm3": 876.22,
-      "triangles": 12268,
+      "connected_bodies": 1,
+      "single_body_ok": true,
+      "volume_mm3": 891.6,
+      "triangles": 18620,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -436,8 +460,10 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
-      "volume_mm3": 5437.24,
-      "triangles": 14104,
+      "connected_bodies": 1,
+      "single_body_ok": true,
+      "volume_mm3": 5436.51,
+      "triangles": 13736,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -471,6 +497,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 31.86,
       "triangles": 20,
       "bbox_assembled_mm": {
@@ -506,6 +534,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 40.5,
       "triangles": 20,
       "bbox_assembled_mm": {
@@ -541,6 +571,8 @@
       "winding_consistent": true,
       "manifold_edges_ok": true,
       "non_manifold_edges": 0,
+      "connected_bodies": 1,
+      "single_body_ok": true,
       "volume_mm3": 57915.54,
       "triangles": 5388,
       "bbox_assembled_mm": {
@@ -684,10 +716,67 @@
   },
   "monolithic_resin_verification": {
     "step_spherical_surface_count": 12,
+    "all_12_domes_symmetric_360": true,
+    "dome_symmetry_sample": [
+      {
+        "id": 0,
+        "dx_range": [
+          -1.834,
+          1.834
+        ],
+        "dy_range": [
+          -1.834,
+          1.834
+        ],
+        "z_max": 24.2379,
+        "ok": true
+      },
+      {
+        "id": 1,
+        "dx_range": [
+          -1.834,
+          1.834
+        ],
+        "dy_range": [
+          -1.834,
+          1.834
+        ],
+        "z_max": 24.2379,
+        "ok": true
+      },
+      {
+        "id": 2,
+        "dx_range": [
+          -1.834,
+          1.834
+        ],
+        "dy_range": [
+          -1.834,
+          1.834
+        ],
+        "z_max": 24.2379,
+        "ok": true
+      },
+      {
+        "id": 3,
+        "dx_range": [
+          -1.834,
+          1.834
+        ],
+        "dy_range": [
+          -1.834,
+          1.834
+        ],
+        "z_max": 24.2379,
+        "ok": true
+      }
+    ],
     "lenslet_array_watertight": true,
-    "lenslet_array_triangles": 12268,
+    "lenslet_array_connected_bodies": 1,
+    "lenslet_array_triangles": 18620,
     "lenslet_array_overhang_pct": 0.0,
     "front_baffle_watertight": true,
+    "front_baffle_connected_bodies": 1,
     "front_baffle_overhang_pct": 0.0,
     "supports_required": 0,
     "collision_count": 0,

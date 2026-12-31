@@ -59,10 +59,60 @@ def _add_corner_bosses_solid(
     z0: float,
     z1: float,
     boss_dia: float,
+    corner_fill_inner_xy: Tuple[float, float] | None = None,
 ) -> cq.Workplane:
     for bx, by in bolt_coords:
         base = base.union(extrude_cylinder(bx, by, z0, z1, boss_dia))
+        if corner_fill_inner_xy is not None:
+            ix, iy = corner_fill_inner_xy
+            sx = 1.0 if bx > 0 else -1.0
+            sy = 1.0 if by > 0 else -1.0
+            x_edge = sx * (ix / 2.0 + 0.30)
+            y_edge = sy * (iy / 2.0 + 0.30)
+            base = base.union(
+                extrude_rounded_box(
+                    abs(x_edge - bx),
+                    abs(y_edge - by),
+                    z0,
+                    z1,
+                    radius=0.0,
+                    center=(0.5 * (bx + x_edge), 0.5 * (by + y_edge)),
+                )
+            )
     return base
+
+
+def _cut_corner_boss_notches(
+    part: cq.Workplane,
+    bolt_coords: List[Tuple[float, float]],
+    z0: float,
+    z1: float,
+    dia: float,
+    plate_w: float,
+    plate_h: float,
+) -> cq.Workplane:
+    """
+    Cut smooth concave corner clearance notches around the 4 M2 corner bosses.
+    Removes BOTH the circular boss clearance AND the outer corner quadrant past
+    (±plate_w/2, ±plate_h/2) so ZERO disconnected floating corner slivers remain!
+    """
+    for bx, by in bolt_coords:
+        part = part.cut(extrude_cylinder(bx, by, z0 - 0.2, z1 + 0.2, dia))
+        sx = 1.0 if bx > 0 else -1.0
+        sy = 1.0 if by > 0 else -1.0
+        x_out = sx * (plate_w / 2.0 + 1.0)
+        y_out = sy * (plate_h / 2.0 + 1.0)
+        part = part.cut(
+            extrude_rounded_box(
+                abs(x_out - bx),
+                abs(y_out - by),
+                z0 - 0.2,
+                z1 + 0.2,
+                radius=0.0,
+                center=(0.5 * (bx + x_out), 0.5 * (by + y_out)),
+            )
+        )
+    return part
 
 
 def _cut_corner_holes(
@@ -803,7 +853,11 @@ def build_layer3_optics_cartridge(
     )
 
     # Four corner tie-bolt bosses running full height inside the 4 corners of the barrel
-    barrel = _add_corner_bosses_solid(barrel, bolt_coords, z_start + 2.0, z_end - 2.0, mp.boss_outer_dia)
+    # (filled to outer wall corners so zero trapped internal corner air voids remain!)
+    barrel = _add_corner_bosses_solid(
+        barrel, bolt_coords, z_start + 2.0, z_end - 2.0, mp.boss_outer_dia,
+        corner_fill_inner_xy=(inner_x, inner_y),
+    )
 
     parts: Dict[str, cq.Workplane] = {}
     lens_seats_meta: List[Dict[str, Any]] = []
@@ -903,11 +957,10 @@ def build_layer3_optics_cartridge(
 
             # Build monolithic tapered front baffle + micro-lens carrier plate
             plate = extrude_rounded_box(plate_w, plate_h, plate_z0, plate_z1, radius=0.4)
-            # Cut corner clearance notches around the 4 corner tie-bolt bosses
-            for bx, by in bolt_coords:
-                plate = plate.cut(
-                    extrude_cylinder(bx, by, plate_z0 - 0.2, plate_z1 + 0.2, mp.boss_outer_dia + 0.5)
-                )
+            # Cut smooth corner clearance notches around the 4 corner tie-bolt bosses (0 floating slivers!)
+            plate = _cut_corner_boss_notches(
+                plate, bolt_coords, plate_z0, plate_z1, mp.boss_outer_dia + 0.5, plate_w, plate_h
+            )
 
             bore_d = lens.diameter + 2.0 * mp.clearance_lens_rad  # 4.30mm for Ø4.0mm lens
             lip_d = lens.diameter - 0.60  # 3.40mm clear aperture lip
@@ -942,10 +995,9 @@ def build_layer3_optics_cartridge(
             cover_z0 = round(z_edge_f + EPS_CONTACT, 3)
             cover_z1 = round(cover_z0 + 0.90, 3)
             cover = extrude_rounded_box(plate_w, plate_h, cover_z0, cover_z1, radius=0.4)
-            for bx, by in bolt_coords:
-                cover = cover.cut(
-                    extrude_cylinder(bx, by, cover_z0 - 0.2, cover_z1 + 0.2, mp.boss_outer_dia + 0.5)
-                )
+            cover = _cut_corner_boss_notches(
+                cover, bolt_coords, cover_z0, cover_z1, mp.boss_outer_dia + 0.5, plate_w, plate_h
+            )
             cover_cuts = None
             for lx, ly in lens.positions:
                 c_thru = extrude_cylinder(lx, ly, cover_z0 - 0.2, cover_z1 + 0.2, lip_d)
@@ -1102,10 +1154,9 @@ def build_layer3_monolithic_resin_optics(
     # Flat -Z rear optical face at z_rear_flat, 1.00 mm warp-resistant substrate to z_front_flat,
     # zero recessed pockets around domes so JLC3DP polishing & clear-coating reaches every surface!
     lens_plate = extrude_rounded_box(plate_w, plate_h, z_rear_flat, z_front_flat, radius=0.4)
-    for bx, by in bolt_coords:
-        lens_plate = lens_plate.cut(
-            extrude_cylinder(bx, by, z_rear_flat - 0.2, z_front_flat + 0.2, mp.boss_outer_dia + 0.5)
-        )
+    lens_plate = _cut_corner_boss_notches(
+        lens_plate, bolt_coords, z_rear_flat, z_front_flat, mp.boss_outer_dia + 0.5, plate_w, plate_h
+    )
     # Subtle perimeter orientation notch on +X/+Y edge (clear of all domes, cover, & M2 bosses)
     notch_cut = extrude_rounded_box(
         1.20, 1.20, z_rear_flat - 0.2, z_front_flat + 0.2,
@@ -1113,16 +1164,27 @@ def build_layer3_monolithic_resin_optics(
     )
     lens_plate = lens_plate.cut(notch_cut)
 
-    # Singularity-free rotated analytical sphere (poles along +/-Y outside dome cap!) ->
-    # yields 12 exact SPHERICAL_SURFACE entities in STEP and 0 non-manifold edges in STL!
-    sph = cq.Solid.makeSphere(R_abs, cq.Vector(0.0, 0.0, z_sph_c), cq.Vector(0.0, 1.0, 0.0))
-    trim_box = cq.Solid.makeBox(
-        2.0 * R_abs + 2.0,
-        2.0 * R_abs + 2.0,
-        (z_dome_apex + 1.0) - (z_front_flat - 0.30),
-        cq.Vector(-R_abs - 1.0, -R_abs - 1.0, z_front_flat - 0.30),
+    # Full 360-deg analytical sphere with poles rotated 90 deg around X to Y=+/-R (outside dome cap!):
+    # yields 12 exact full circular SPHERICAL_SURFACE entities in STEP and 0 non-manifold edges in STL!
+    full_sphere = (
+        cq.Workplane("XY")
+        .workplane(offset=z_sph_c)
+        .sphere(R_abs)
+        .rotate((0.0, 0.0, z_sph_c), (1.0, 0.0, z_sph_c), 90.0)
     )
-    dome_proto = cq.Workplane(obj=sph.intersect(trim_box))
+    trim_box = (
+        cq.Workplane("XY")
+        .workplane(offset=z_front_flat - 0.15)
+        .rect(2.0 * R_abs + 2.0, 2.0 * R_abs + 2.0)
+        .extrude((z_dome_apex + 1.0) - (z_front_flat - 0.15))
+    )
+    dome_proto = full_sphere.intersect(trim_box)
+    # Sanity-assert exact circularity & symmetry of dome prototype!
+    dbb = dome_proto.val().BoundingBox()
+    assert abs(dbb.xmin + dbb.xmax) < 1e-4 and abs(dbb.ymin + dbb.ymax) < 1e-4, f"Asymmetric dome: {dbb}"
+    assert dbb.xmax > r_opt and dbb.ymax > r_opt, f"Dome radius too small: {dbb}"
+    assert abs(dbb.zmax - z_dome_apex) < 1e-4, f"Dome apex mismatch: {dbb.zmax} vs {z_dome_apex}"
+
     for lx, ly in positions:
         lens_plate = lens_plate.union(dome_proto.translate((lx, ly, 0.0)))
 
@@ -1135,10 +1197,9 @@ def build_layer3_monolithic_resin_optics(
     baffle_h = baffle_z1 - plate_z0
 
     front_baffle = extrude_rounded_box(plate_w, plate_h, plate_z0, baffle_z1, radius=0.4)
-    for bx, by in bolt_coords:
-        front_baffle = front_baffle.cut(
-            extrude_cylinder(bx, by, plate_z0 - 0.2, baffle_z1 + 0.2, mp.boss_outer_dia + 0.5)
-        )
+    front_baffle = _cut_corner_boss_notches(
+        front_baffle, bolt_coords, plate_z0, baffle_z1, mp.boss_outer_dia + 0.5, plate_w, plate_h
+    )
     front_baffle = front_baffle.cut(
         extrude_rounded_box(
             1.20, 1.20, plate_z0 - 0.2, baffle_z1 + 0.2,
