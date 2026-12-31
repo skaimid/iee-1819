@@ -25,6 +25,7 @@ PCB_JSON_PATH = PROJECT_ROOT / "hardware" / "pcb_mechanical_interface.json"
 XIAO_JSON_PATH = PROJECT_ROOT / "hardware" / "pcb_xiao_mechanical_interface.json"
 OPTICS_A_JSON_PATH = PROJECT_ROOT / "optics" / "approach_a" / "optical_interface.json"
 OPTICS_B_JSON_PATH = PROJECT_ROOT / "optics" / "approach_b" / "optical_interface.json"
+MONOLITHIC_RESIN_JSON_PATH = PROJECT_ROOT / "optics" / "approach_a" / "monolithic_resin_optical_report.json"
 
 
 @dataclass
@@ -547,6 +548,13 @@ def load_xiao_interface_spec(path: Path = XIAO_JSON_PATH) -> Dict[str, Any]:
     """Load hardware/pcb_xiao_mechanical_interface.json for Variant 3 (AIO_XIAO_TypeC)."""
     if not path.exists():
         raise FileNotFoundError(f"Variant 3 XIAO mechanical interface JSON not found: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_monolithic_resin_spec(path: Path = MONOLITHIC_RESIN_JSON_PATH) -> Dict[str, Any]:
+    """Load optics/approach_a/monolithic_resin_optical_report.json for drop-in clear-resin 3x4 lenslet."""
+    if not path.exists():
+        raise FileNotFoundError(f"Monolithic resin optical report not found: {path}")
     return json.loads(path.read_text(encoding="utf-8"))
 
 

@@ -19,6 +19,8 @@ import numpy as np
 MATERIALS: Dict[str, Dict[str, float]] = {
     "PMMA": {"nd": 1.4917, "nF": 1.4978, "nC": 1.4892, "Vd": 57.4},
     "N-BK7": {"nd": 1.5168, "nF": 1.5224, "nC": 1.5143, "Vd": 64.17},
+    # JLC3DP 8001 / Somos WaterShed XC 11122 clear SLA resin (nd=1.512, Vd=52, Cauchy F/d/C)
+    "SLA_8001_RESIN": {"nd": 1.5120, "nF": 1.5189, "nC": 1.5090, "Vd": 52.0},
 }
 
 

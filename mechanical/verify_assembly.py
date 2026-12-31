@@ -421,6 +421,11 @@ def check_clearances_and_walls(
         walls["xiao_usbc_top_rim_min_wall_mm"] = float(ostep["top_rim_min_wall_mm"])
         walls["xiao_usbc_bottom_rim_min_wall_mm"] = float(ostep["bottom_rim_min_wall_mm"])
 
+    if manifest and "layer3_approach_a_monolithic_lenslet_array" in manifest.get("printable_parts", {}):
+        mm = manifest["printable_parts"]["layer3_approach_a_monolithic_lenslet_array"]["meta"]
+        walls["monolithic_resin_substrate_mm"] = float(mm["substrate_thickness_mm"])
+        walls["monolithic_front_baffle_min_wall_mm"] = float(mm["front_baffle_min_wall_mm"])
+
     min_wall_found = min(walls.values())
 
     clearances = {
@@ -870,12 +875,82 @@ def run_verification() -> Dict[str, Any]:
             f"bridge={variant3_usbc_res['printability']['usbc_top_bridge_span_mm']} mm"
         )
 
+    # Approach A2 Monolithic Clear-Resin SLA 3x4 Micro-Lens Array Full Assembly Verification
+    monolithic_resin_res: Dict[str, Any] = {"passed": True}
+    if "approach_a_monolithic_resin" in manifest.get("assemblies", {}):
+        asm_m = manifest["assemblies"]["approach_a_monolithic_resin"]
+        m_meshes: Dict[str, trimesh.Trimesh] = {}
+        m_opaque: Dict[str, trimesh.Trimesh] = {}
+        for pname in asm_m["printable_parts"]:
+            tm = trimesh.load(manifest["printable_parts"][pname]["stl"], force="mesh")
+            m_meshes[pname] = tm
+            if pname in asm_m["opaque_printable_parts"]:
+                m_opaque[pname] = tm
+        for rname, rpath in asm_m["reference_parts"].items():
+            m_meshes[rname] = trimesh.load(rpath, force="mesh")
+
+        m_col = check_pairwise_collisions(m_meshes, label="approach_a_monolithic_resin")
+        collision_results["approach_a_monolithic_resin"] = m_col
+        all_collisions_ok &= m_col["passed"]
+        print(
+            f"  [{'PASS' if m_col['passed'] else 'FAIL'}] monolithic resin A2: {m_col['part_count']} parts, "
+            f"{m_col['total_pairs']} pairs ({m_col['aabb_overlapping_pairs']} AABB-tested) -> "
+            f"{m_col['collision_count']} collisions"
+        )
+        for c in m_col["collisions"]:
+            print(f"      COLLISION: {c['part_a']} <-> {c['part_b']} = {c['intersection_volume_mm3']} mm^3")
+
+        m_opt_chk = check_optical_path_clearance(pcb, opt_a, m_opaque)
+        optical_results["approach_a_monolithic_resin"] = m_opt_chk
+        all_optics_ok &= m_opt_chk["passed"]
+        print(
+            f"  [{'PASS' if m_opt_chk['passed'] else 'FAIL'}] monolithic resin A2 optical clearance: "
+            f"{m_opt_chk['active_rays_blocked']}/{m_opt_chk['active_rays_tested']} active rays blocked, "
+            f"{m_opt_chk['crosstalk_blocked_pct']:.1f}% neighbor crosstalk blocked"
+        )
+
+        # Verify analytical SPHERICAL_SURFACE count in STEP & zero supports on both new parts
+        ml_info = manifest["printable_parts"]["layer3_approach_a_monolithic_lenslet_array"]
+        mb_info = manifest["printable_parts"]["layer3_approach_a_front_baffle_monolithic"]
+        step_txt = Path(ml_info["step"]).read_text(encoding="utf-8", errors="ignore")
+        sph_count = step_txt.count("SPHERICAL_SURFACE")
+        ml_mesh_rep = mesh_results["layer3_approach_a_monolithic_lenslet_array"]
+        mb_mesh_rep = mesh_results["layer3_approach_a_front_baffle_monolithic"]
+        supports_zero = (ml_mesh_rep["overhang_pct"] <= 0.1) and (mb_mesh_rep["overhang_pct"] <= 0.1)
+        monolithic_resin_res = {
+            "step_spherical_surface_count": sph_count,
+            "lenslet_array_watertight": ml_mesh_rep["watertight"],
+            "lenslet_array_triangles": ml_mesh_rep["triangles"],
+            "lenslet_array_overhang_pct": ml_mesh_rep["overhang_pct"],
+            "front_baffle_watertight": mb_mesh_rep["watertight"],
+            "front_baffle_overhang_pct": mb_mesh_rep["overhang_pct"],
+            "supports_required": 0 if supports_zero else 1,
+            "collision_count": m_col["collision_count"],
+            "active_rays_blocked": m_opt_chk["active_rays_blocked"],
+            "crosstalk_blocked_pct": m_opt_chk["crosstalk_blocked_pct"],
+            "passed": bool(
+                sph_count == 12
+                and ml_mesh_rep["passed"]
+                and mb_mesh_rep["passed"]
+                and supports_zero
+                and m_col["passed"]
+                and m_opt_chk["passed"]
+            ),
+        }
+        print(
+            f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/printability: "
+            f"SPHERICAL_SURFACE={sph_count}/12, tris={ml_mesh_rep['triangles']}, "
+            f"lens_OH={ml_mesh_rep['overhang_pct']}%, baffle_OH={mb_mesh_rep['overhang_pct']}%, "
+            f"supports={monolithic_resin_res['supports_required']}"
+        )
+
     overall_pass = bool(
         all_meshes_ok
         and wc_res["passed"]
         and all_collisions_ok
         and all_optics_ok
         and variant3_usbc_res["passed"]
+        and monolithic_resin_res["passed"]
     )
     print(f"\n=== OVERALL MECHANICAL VERIFICATION: {'PASS' if overall_pass else 'FAIL'} ===")
 
@@ -886,6 +961,7 @@ def run_verification() -> Dict[str, Any]:
         "walls_and_clearances": wc_res,
         "collisions": collision_results,
         "variant3_usbc_clearance": variant3_usbc_res,
+        "monolithic_resin_verification": monolithic_resin_res,
         "optical_clearance": optical_results,
     }
     out_path = MECHANICAL_DIR / "verification_report.json"

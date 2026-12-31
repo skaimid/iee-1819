@@ -2,6 +2,7 @@
   "synced": {
     "pcb": true,
     "pcb_xiao": true,
+    "monolithic_resin_optics": true,
     "approach_a": true,
     "approach_b": true
   },
@@ -320,6 +321,43 @@
         ]
       }
     },
+    "layer3_approach_a_monolithic_lenslet_array": {
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer3_approach_a_monolithic_lenslet_array.stl",
+      "step": "/Users/rico/Desktop/iee-1819/mechanical/step/layer3_approach_a_monolithic_lenslet_array.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "variant": "monolithic_clear_resin_sla_8001",
+        "material": "JLC3DP 8001 / Somos WaterShed XC 11122",
+        "nd": 1.512,
+        "Vd": 52.0,
+        "dome_count": 12,
+        "dome_diameter_mm": 4.0,
+        "R2_mm": -5.123,
+        "dome_sag_mm": 0.40653,
+        "substrate_thickness_mm": 1.0,
+        "z_rear_flat_mm": 22.8322,
+        "z_front_flat_mm": 23.8322,
+        "z_dome_apex_mm": 24.23873,
+        "front_baffle_z0_mm": 14.37,
+        "front_baffle_z1_mm": 22.8122,
+        "front_baffle_exit_aperture_dia_mm": 3.4,
+        "front_baffle_min_wall_mm": 1.1,
+        "analytical_spherical_surfaces_in_step": 12,
+        "stl_tolerance_mm": 0.005,
+        "stl_angular_tol_rad": 0.05
+      }
+    },
+    "layer3_approach_a_front_baffle_monolithic": {
+      "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/layer3_approach_a_front_baffle_monolithic.stl",
+      "step": "/Users/rico/Desktop/iee-1819/mechanical/step/layer3_approach_a_front_baffle_monolithic.step",
+      "print_orientation": "rear_down_z_up",
+      "meta": {
+        "z_min": 14.37,
+        "z_max": 22.8122,
+        "exit_aperture_dia_mm": 3.4,
+        "min_wall_mm": 1.1
+      }
+    },
     "ganging_dovetail_key_rear": {
       "stl": "/Users/rico/Desktop/iee-1819/mechanical/stl/ganging_dovetail_key_rear.stl",
       "step": "/Users/rico/Desktop/iee-1819/mechanical/step/ganging_dovetail_key_rear.step",
@@ -441,6 +479,70 @@
         ],
         "dovetail_z0": 47.8,
         "dovetail_z1": 55.599999999999994
+      }
+    },
+    "approach_a_monolithic_resin": {
+      "total_dimensions_mm": {
+        "width_x": 29.5,
+        "height_y": 42.5,
+        "length_z": 64.2,
+        "z_min": -8.2,
+        "z_max": 56.0
+      },
+      "printable_parts": [
+        "layer1_pcb_carrier",
+        "layer2_approach_a_honeycomb_baffle",
+        "layer2_approach_a_film_clamp",
+        "layer4_approach_a_front_bezel",
+        "layer4_approach_a_screen_retainer",
+        "layer3_approach_a_lenslet_cover",
+        "layer3_approach_a_main_retainer",
+        "layer3_approach_a_barrel",
+        "layer3_approach_a_front_baffle_monolithic",
+        "layer3_approach_a_monolithic_lenslet_array"
+      ],
+      "opaque_printable_parts": [
+        "layer1_pcb_carrier",
+        "layer2_approach_a_honeycomb_baffle",
+        "layer2_approach_a_film_clamp",
+        "layer4_approach_a_front_bezel",
+        "layer4_approach_a_screen_retainer",
+        "layer3_approach_a_lenslet_cover",
+        "layer3_approach_a_main_retainer",
+        "layer3_approach_a_barrel",
+        "layer3_approach_a_front_baffle_monolithic"
+      ],
+      "reference_parts": {
+        "ref_pcb": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_pcb.stl",
+        "ref_leds": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_leds.stl",
+        "ref_rear_ic": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_rear_ic.stl",
+        "ref_cascade_headers": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_cascade_headers.stl",
+        "ref_film_mask": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_film_mask.stl",
+        "ref_lens_main_objective_a": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_lens_main_objective_a.stl",
+        "ref_frosted_screen": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_frosted_screen.stl",
+        "ref_m2_inserts": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_m2_inserts.stl",
+        "ref_m2_screws": "/Users/rico/Desktop/iee-1819/mechanical/stl/reference/approach_a_ref_m2_screws.stl"
+      },
+      "monolithic_optics_meta": {
+        "variant": "monolithic_clear_resin_sla_8001",
+        "material": "JLC3DP 8001 / Somos WaterShed XC 11122",
+        "nd": 1.512,
+        "Vd": 52.0,
+        "dome_count": 12,
+        "dome_diameter_mm": 4.0,
+        "R2_mm": -5.123,
+        "dome_sag_mm": 0.40653,
+        "substrate_thickness_mm": 1.0,
+        "z_rear_flat_mm": 22.8322,
+        "z_front_flat_mm": 23.8322,
+        "z_dome_apex_mm": 24.23873,
+        "front_baffle_z0_mm": 14.37,
+        "front_baffle_z1_mm": 22.8122,
+        "front_baffle_exit_aperture_dia_mm": 3.4,
+        "front_baffle_min_wall_mm": 1.1,
+        "analytical_spherical_surfaces_in_step": 12,
+        "stl_tolerance_mm": 0.005,
+        "stl_angular_tol_rad": 0.05
       }
     }
   }

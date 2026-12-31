@@ -66,6 +66,19 @@
       {
         "gate": "a2_mask_artwork_exists",
         "passed": true
+      },
+      {
+        "gate": "a2_monolithic_clear_resin_lenslet_optics",
+        "R2_mm": -5.123,
+        "dome_sag_mm": 0.40653,
+        "max_reg_err_mm": 0.04603,
+        "max_rms_poly_mm": 0.15207,
+        "char_h_range_mm": [
+          10.5468,
+          10.5571
+        ],
+        "ghost_pct": 0.0,
+        "passed": true
       }
     ]
   },
@@ -106,7 +119,7 @@
     "checks": [
       {
         "gate": "all_stls_watertight_manifold_bedfit",
-        "part_count": 14,
+        "part_count": 16,
         "passed": true
       },
       {
@@ -144,6 +157,26 @@
         "gate": "variant3_xiao_usbc_shell_and_overmold_clearance",
         "shell_overlap_mm3": 0.0,
         "overmold_overlap_mm3": 0.0,
+        "passed": true
+      },
+      {
+        "gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free",
+        "step_spheres": 12,
+        "lens_tris": 12268,
+        "supports_required": 0,
+        "passed": true
+      },
+      {
+        "gate": "monolithic_resin_full_assembly_zero_collisions",
+        "part_count": 19,
+        "pairs_checked": 171,
+        "collisions": 0,
+        "passed": true
+      },
+      {
+        "gate": "monolithic_resin_optical_cone_and_baffle_blocking",
+        "blocked_active": 0,
+        "xtalk_blocked_pct": 100.0,
         "passed": true
       },
       {

@@ -141,6 +141,30 @@ def verify_optics_a2() -> Dict[str, Any]:
         "passed": (OPT_A_DIR / "mask_artwork_a.svg").exists() and (OPT_A_DIR / "mask_artwork_a.png").exists(),
     })
 
+    # 3. Audit drop-in Monolithic Clear-Resin SLA 3x4 Micro-Lens Array optical report
+    mono_p = OPT_A_DIR / "monolithic_resin_optical_report.json"
+    mono_fig = OPT_A_DIR / "fig_monolithic_resin_verification.png"
+    mono_rep = json.loads(mono_p.read_text(encoding="utf-8")) if mono_p.exists() else {}
+    ms = mono_rep.get("summary_metrics", {})
+    mp_res = mono_rep.get("monolithic_plate_prescription", {})
+    mono_ok = bool(
+        mono_rep.get("passed", False)
+        and mono_fig.exists()
+        and float(ms.get("max_reg_err_mm", 99.0)) <= 0.05
+        and float(ms.get("max_rms_center_poly_mm", 99.0)) <= 0.20
+        and float(ms.get("with_monolithic_front_baffle_ghost_pct", 99.0)) <= 0.05
+    )
+    checks.append({
+        "gate": "a2_monolithic_clear_resin_lenslet_optics",
+        "R2_mm": mp_res.get("R2_mm"),
+        "dome_sag_mm": mp_res.get("dome_sag_mm"),
+        "max_reg_err_mm": ms.get("max_reg_err_mm"),
+        "max_rms_poly_mm": ms.get("max_rms_center_poly_mm"),
+        "char_h_range_mm": ms.get("char_h_range_mm"),
+        "ghost_pct": ms.get("with_monolithic_front_baffle_ghost_pct"),
+        "passed": mono_ok,
+    })
+
     return {"passed": all(c["passed"] for c in checks), "checks": checks}
 
 
@@ -197,9 +221,12 @@ def verify_mechanical_assembly() -> Dict[str, Any]:
     col_a = rep["collisions"]["approach_a"]
     col_4d = rep["collisions"]["ganged_4digit"]
     col_v3 = rep["collisions"]["variant3_aio_xiao_typec"]
+    col_mono = rep["collisions"]["approach_a_monolithic_resin"]
     v3_usbc = rep["variant3_usbc_clearance"]
     v3_mesh = rep["mesh_integrity"]["layer1_pcb_carrier_xiao"]
+    mono_ver = rep["monolithic_resin_verification"]
     opt_clr = rep["optical_clearance"]["approach_a"]
+    opt_mono_clr = rep["optical_clearance"]["approach_a_monolithic_resin"]
     wc = rep["walls_and_clearances"]
     all_wt = all(m["watertight"] and m["manifold_edges_ok"] and m["fits_fdm_bed"] for m in rep["mesh_integrity"].values())
 
@@ -211,6 +238,9 @@ def verify_mechanical_assembly() -> Dict[str, Any]:
         {"gate": "variant3_xiao_stl_watertight_and_support_free", "watertight": v3_mesh["watertight"], "overhang_pct": v3_mesh["overhang_pct"], "supports_required": v3_usbc["printability"]["supports_required"], "passed": v3_mesh["passed"] and v3_usbc["printability"]["support_free_ok"]},
         {"gate": "variant3_xiao_full_assembly_zero_collisions", "part_count": col_v3["part_count"], "pairs_checked": col_v3["total_pairs"], "collisions": col_v3["collision_count"], "passed": col_v3["passed"]},
         {"gate": "variant3_xiao_usbc_shell_and_overmold_clearance", "shell_overlap_mm3": v3_usbc["usbc_shell_vs_layer1_overlap_mm3"], "overmold_overlap_mm3": v3_usbc["overmold_12x6p5_coaxial_vs_layer1_mm3"], "passed": v3_usbc["passed"]},
+        {"gate": "monolithic_resin_lenslet_and_baffle_step_stl_support_free", "step_spheres": mono_ver["step_spherical_surface_count"], "lens_tris": mono_ver["lenslet_array_triangles"], "supports_required": mono_ver["supports_required"], "passed": mono_ver["passed"]},
+        {"gate": "monolithic_resin_full_assembly_zero_collisions", "part_count": col_mono["part_count"], "pairs_checked": col_mono["total_pairs"], "collisions": col_mono["collision_count"], "passed": col_mono["passed"]},
+        {"gate": "monolithic_resin_optical_cone_and_baffle_blocking", "blocked_active": opt_mono_clr["active_rays_blocked"], "xtalk_blocked_pct": opt_mono_clr["crosstalk_blocked_pct"], "passed": opt_mono_clr["passed"]},
         {"gate": "3d_optical_cone_and_100pct_baffle_blocking", "blocked_active": opt_clr["active_rays_blocked"], "xtalk_blocked_pct": opt_clr["crosstalk_blocked_pct"], "passed": opt_clr["passed"]},
     ]
     return {"passed": all(c["passed"] for c in checks) and rep["overall_pass"], "checks": checks}

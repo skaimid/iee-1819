@@ -41,6 +41,7 @@ from config_loader import (
     OpticalSpec,
     PCBSpec,
     compute_housing_envelope,
+    load_monolithic_resin_spec,
     load_optical_spec,
     load_pcb_spec,
     load_xiao_interface_spec,
@@ -1060,6 +1061,130 @@ def build_layer3_optics_cartridge(
     return parts, meta
 
 
+def build_layer3_monolithic_resin_optics(
+    pcb: PCBSpec,
+    opt: OpticalSpec,
+    mp: MechanicalParams,
+    env: Dict[str, Any],
+    mono_spec: Dict[str, Any],
+) -> Tuple[cq.Workplane, cq.Workplane, Dict[str, Any]]:
+    """
+    Build the drop-in low-cost Monolithic Clear-Resin SLA 3x4 Micro-Lens Array Plate
+    (`layer3_approach_a_monolithic_lenslet_array`) and matching matte-black 3x4 Tapered
+    Front Anti-Ghosting Baffle (`layer3_approach_a_front_baffle_monolithic`).
+
+    Drop-in compatible with ZERO changes to Layer 1 (all 3 PCB variants), Layer 2,
+    Layer 3 barrel / lenslet_cover / main_retainer, Layer 4, or mask_artwork_a.svg!
+    """
+    ox, oy = env["outer_x"], env["outer_y"]
+    bolt_coords = env["bolt_coords"]
+    inner_x = ox - 2.0 * mp.wall_side_x
+    inner_y = oy - 2.0 * mp.wall_top_y
+    plate_w = inner_x - 2.0 * mp.clearance_rabbet  # 25.10 mm
+    plate_h = inner_y - 2.0 * mp.clearance_rabbet  # 38.10 mm
+
+    presc = mono_spec["monolithic_plate_prescription"]
+    z_rear_flat = float(presc["z_rear_flat_mm"])          # 22.8322 mm
+    z_front_flat = float(presc["z_front_flat_mm"])        # 23.8322 mm
+    substrate_t = float(presc["substrate_thickness_mm"])  # 1.0000 mm
+    dome_dia = float(presc["dome_diameter_mm"])           # 4.0000 mm
+    R_abs = abs(float(presc["R2_mm"]))                    # 5.1230 mm
+    r_opt = dome_dia / 2.0
+    sag = R_abs - math.sqrt(R_abs * R_abs - r_opt * r_opt)
+    z_dome_apex = z_front_flat + sag
+    z_sph_c = z_dome_apex - R_abs
+
+    array_lens = next(l for l in opt.lenses if l.kind == "array_lenslet")
+    positions = array_lens.positions
+    lip_d = dome_dia - 0.60  # 3.40 mm clear aperture matching lenslet_cover
+
+    # 1. Monolithic Clear-Resin 3x4 Micro-Lens Array Plate (exact analytical NURBS spheres!)
+    # Flat -Z rear optical face at z_rear_flat, 1.00 mm warp-resistant substrate to z_front_flat,
+    # zero recessed pockets around domes so JLC3DP polishing & clear-coating reaches every surface!
+    lens_plate = extrude_rounded_box(plate_w, plate_h, z_rear_flat, z_front_flat, radius=0.4)
+    for bx, by in bolt_coords:
+        lens_plate = lens_plate.cut(
+            extrude_cylinder(bx, by, z_rear_flat - 0.2, z_front_flat + 0.2, mp.boss_outer_dia + 0.5)
+        )
+    # Subtle perimeter orientation notch on +X/+Y edge (clear of all domes, cover, & M2 bosses)
+    notch_cut = extrude_rounded_box(
+        1.20, 1.20, z_rear_flat - 0.2, z_front_flat + 0.2,
+        radius=0.25, center=(plate_w / 2.0, 12.0),
+    )
+    lens_plate = lens_plate.cut(notch_cut)
+
+    # Singularity-free rotated analytical sphere (poles along +/-Y outside dome cap!) ->
+    # yields 12 exact SPHERICAL_SURFACE entities in STEP and 0 non-manifold edges in STL!
+    sph = cq.Solid.makeSphere(R_abs, cq.Vector(0.0, 0.0, z_sph_c), cq.Vector(0.0, 1.0, 0.0))
+    trim_box = cq.Solid.makeBox(
+        2.0 * R_abs + 2.0,
+        2.0 * R_abs + 2.0,
+        (z_dome_apex + 1.0) - (z_front_flat - 0.30),
+        cq.Vector(-R_abs - 1.0, -R_abs - 1.0, z_front_flat - 0.30),
+    )
+    dome_proto = cq.Workplane(obj=sph.intersect(trim_box))
+    for lx, ly in positions:
+        lens_plate = lens_plate.union(dome_proto.translate((lx, ly, 0.0)))
+
+    # 2. Matching Matte-Black 3x4 Tapered Front Anti-Ghosting Baffle (`layer3_approach_a_front_baffle_monolithic`)
+    # Sits on identical barrel ledges at plate_z0 = 14.37 mm, ending flat at z_rear_flat - EPS_CONTACT (22.8122 mm)
+    # with 12x Ø3.40 mm circular exit apertures blocking 100% of neighbor crosstalk & lateral substrate light-piping!
+    z_l2_tongue_top = opt.z_film + mp.rabbet_depth - 0.20
+    plate_z0 = round(z_l2_tongue_top + 0.15 + 0.80 + EPS_CONTACT, 3)  # 14.37 mm (exact match to barrel ledges)
+    baffle_z1 = round(z_rear_flat - EPS_CONTACT, 4)                   # 22.8122 mm
+    baffle_h = baffle_z1 - plate_z0
+
+    front_baffle = extrude_rounded_box(plate_w, plate_h, plate_z0, baffle_z1, radius=0.4)
+    for bx, by in bolt_coords:
+        front_baffle = front_baffle.cut(
+            extrude_cylinder(bx, by, plate_z0 - 0.2, baffle_z1 + 0.2, mp.boss_outer_dia + 0.5)
+        )
+    front_baffle = front_baffle.cut(
+        extrude_rounded_box(
+            1.20, 1.20, plate_z0 - 0.2, baffle_z1 + 0.2,
+            radius=0.25, center=(plate_w / 2.0, 12.0),
+        )
+    )
+
+    tunnels_union = None
+    for led, (lx, ly) in zip(pcb.leds, positions):
+        t_loft = (
+            cq.Workplane("XY")
+            .workplane(offset=plate_z0 - 0.20)
+            .center(led.x, led.y)
+            .rect(5.40, 5.40)
+            .workplane(offset=baffle_h + 0.40)
+            .center(lx - led.x, ly - led.y)
+            .circle(lip_d / 2.0)
+            .loft(combine=True, ruled=True)
+        )
+        tunnels_union = t_loft if tunnels_union is None else tunnels_union.union(t_loft)
+    front_baffle = front_baffle.cut(tunnels_union)
+
+    meta = {
+        "variant": "monolithic_clear_resin_sla_8001",
+        "material": mono_spec["material"]["name"],
+        "nd": mono_spec["material"]["nd"],
+        "Vd": mono_spec["material"]["Vd"],
+        "dome_count": len(positions),
+        "dome_diameter_mm": dome_dia,
+        "R2_mm": -round(R_abs, 4),
+        "dome_sag_mm": round(sag, 5),
+        "substrate_thickness_mm": substrate_t,
+        "z_rear_flat_mm": z_rear_flat,
+        "z_front_flat_mm": z_front_flat,
+        "z_dome_apex_mm": round(z_dome_apex, 5),
+        "front_baffle_z0_mm": plate_z0,
+        "front_baffle_z1_mm": baffle_z1,
+        "front_baffle_exit_aperture_dia_mm": lip_d,
+        "front_baffle_min_wall_mm": round(pcb.pitch_x - 5.40, 3),
+        "analytical_spherical_surfaces_in_step": len(positions),
+        "stl_tolerance_mm": 0.005,
+        "stl_angular_tol_rad": 0.05,
+    }
+    return lens_plate, front_baffle, meta
+
+
 def build_layer4_front_bezel(
     opt: OpticalSpec, mp: MechanicalParams, env: Dict[str, Any]
 ) -> Tuple[cq.Workplane, cq.Workplane, Dict[str, Any]]:
@@ -1488,6 +1613,7 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
 
     pcb = load_pcb_spec()
     xiao_spec = load_xiao_interface_spec()
+    mono_spec = load_monolithic_resin_spec()
     opt_a = load_optical_spec("approach_a", pcb)
     opt_b = load_optical_spec("approach_b", pcb)
     mp = MechanicalParams()
@@ -1495,6 +1621,7 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
 
     print(f"[build_housing] PCB synced={pcb.synced} ({pcb.width}x{pcb.height}x{pcb.thickness}mm, pitch={pcb.pitch_x}x{pcb.pitch_y}mm)")
     print(f"[build_housing] Variant 3 XIAO spec synced=True (cavity_floor={xiao_spec['rear_carrier_layer1_xiao_envelope']['z_cavity_floor_mm']}mm, z_rear={xiao_spec['rear_carrier_layer1_xiao_envelope']['z_rear_exterior_mm']}mm)")
+    print(f"[build_housing] Monolithic Clear-Resin Lenslet synced=True (R2={mono_spec['monolithic_plate_prescription']['R2_mm']}mm, sag={mono_spec['monolithic_plate_prescription']['dome_sag_mm']}mm)")
     print(f"[build_housing] Optics A synced={opt_a.synced} (z_film={opt_a.z_film}, z_screen={opt_a.z_screen_inner})")
     print(f"[build_housing] Optics B synced={opt_b.synced} (z_film={opt_b.z_film}, z_screen={opt_b.z_screen_inner})")
     print(f"[build_housing] Outer module envelope: {env['outer_x']:.2f} x {env['outer_y']:.2f} mm")
@@ -1503,6 +1630,7 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
         "synced": {
             "pcb": pcb.synced,
             "pcb_xiao": True,
+            "monolithic_resin_optics": True,
             "approach_a": opt_a.synced,
             "approach_b": opt_b.synced,
         },
@@ -1599,6 +1727,65 @@ def build_all(export_step: bool = True) -> Dict[str, Any]:
             "layer3_meta": l3_meta,
             "layer4_meta": l4_meta,
         }
+
+    # Drop-in Monolithic Clear-Resin SLA 3x4 Micro-Lens Array Plate + Matching Matte-Black Front Baffle
+    mono_lens_solid, mono_baffle_solid, mono_meta = build_layer3_monolithic_resin_optics(
+        pcb, opt_a, mp, env, mono_spec
+    )
+    ml_stl, ml_step = export_part(
+        mono_lens_solid,
+        "layer3_approach_a_monolithic_lenslet_array",
+        stl_dir,
+        step_dir,
+        stl_tolerance=0.005,
+        stl_angular_tol=0.05,
+        export_step=export_step,
+    )
+    manifest["printable_parts"]["layer3_approach_a_monolithic_lenslet_array"] = {
+        "stl": str(ml_stl),
+        "step": str(ml_step) if ml_step else None,
+        "print_orientation": "rear_down_z_up",
+        "meta": mono_meta,
+    }
+    mb_stl, mb_step = export_part(
+        mono_baffle_solid,
+        "layer3_approach_a_front_baffle_monolithic",
+        stl_dir,
+        step_dir,
+        export_step=export_step,
+    )
+    manifest["printable_parts"]["layer3_approach_a_front_baffle_monolithic"] = {
+        "stl": str(mb_stl),
+        "step": str(mb_step) if mb_step else None,
+        "print_orientation": "rear_down_z_up",
+        "meta": {
+            "z_min": mono_meta["front_baffle_z0_mm"],
+            "z_max": mono_meta["front_baffle_z1_mm"],
+            "exit_aperture_dia_mm": mono_meta["front_baffle_exit_aperture_dia_mm"],
+            "min_wall_mm": mono_meta["front_baffle_min_wall_mm"],
+        },
+    }
+
+    # Register Approach A2 Monolithic Clear-Resin assembly (100% drop-in with untouched Layers 1, 2, 3-barrel/cover, 4)
+    asm_a = manifest["assemblies"]["approach_a"]
+    mono_printable = [
+        p for p in asm_a["printable_parts"] if p != "layer3_approach_a_lenslet_plate"
+    ] + [
+        "layer3_approach_a_front_baffle_monolithic",
+        "layer3_approach_a_monolithic_lenslet_array",
+    ]
+    mono_refs = {
+        k: v for k, v in asm_a["reference_parts"].items() if k != "ref_lens_micro_lenslet_array"
+    }
+    manifest["assemblies"]["approach_a_monolithic_resin"] = {
+        "total_dimensions_mm": asm_a["total_dimensions_mm"],
+        "printable_parts": mono_printable,
+        "opaque_printable_parts": [
+            p for p in mono_printable if p != "layer3_approach_a_monolithic_lenslet_array"
+        ],
+        "reference_parts": mono_refs,
+        "monolithic_optics_meta": mono_meta,
+    }
 
     # Ganging bowtie dovetail lock keys (use Approach A l4_meta as canonical front depth)
     l4_a_meta = manifest["assemblies"]["approach_a"]["layer4_meta"]
