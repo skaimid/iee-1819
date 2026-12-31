@@ -18,13 +18,25 @@
 
 ## 视觉预览
 
-### 1. 方案 A2 3D 斯涅尔光追磨砂屏成像模拟（2700K 暖钨丝）
+### 1. Blender 5.3 Cycles 3D 产品渲染与真实物理折射光路仿真
+所有以下 4 张渲染均由无头 Blender Cycles 脚本 [mechanical/blender_sim.py](mechanical/blender_sim.py) 直接读取仓库真实 3D 打印 STL 与解析球面光学模型生成（光路成像采用 CPU + OpenPGL Path Guiding 512 spp 真实双镜片折射光线追迹，未做贴图合成）：
+
+- **4 层三明治暗盒全零件爆炸图（Variant 3 Seeed XIAO 右出线背盖 + 8001 单片透明微透镜板）**：
+  ![Blender Cycles 4 层三明治全零件爆炸图](mechanical/renders/blender_exploded_view.png)
+- **装配纵剖面透视图（清晰展示 LED → 菲林 → 单片 3×4 微透镜板 → Ø20 主物镜 → 磨砂屏光路与铜螺母）**：
+  ![Blender Cycles 纵剖面结构与光路透视图](mechanical/renders/blender_cutaway_section.png)
+- **Cycles 真实双折射透镜物理光学投影仿真（中心通道 `'4'` / 极限边角 `'0'` / 经典钨丝交叉过渡 `'4'+'0'`）**：
+  ![Blender Cycles 真实双镜片物理折射光学投影仿真](mechanical/renders/blender_optical_projection_sim.png)
+- **Variant 3 Seeed XIAO 整机桌面实物渲染（右侧 `+X` Type-C 水平出线平放桌面 + 2700K 暖钨丝背投效果）**：
+  ![Blender Cycles 整机桌面渲染图](mechanical/renders/blender_assembled_hero.png)
+
+### 2. 方案 A2 3D 斯涅尔光追磨砂屏成像模拟（全 12 通道，2700K 暖钨丝）
 ![方案 A2 全 12 通道磨砂屏仿真成像](optics/approach_a/fig_a_screen_simulation.png)
 
-### 2. 光学 + 机械一体化纵横剖面图
+### 3. 光学 + 机械一体化纵横剖面图
 ![方案 A2 垂直与水平工程剖面图](mechanical/renders/cross_section_approach_a.png)
 
-### 3. 嘉立创EDA(专业版) 原生 4 板工程（`IEE-1819B-Replica`，全 0 DRC / 0 飞线）
+### 4. 嘉立创EDA(专业版) 原生 4 板工程（`IEE-1819B-Replica`，全 0 DRC / 0 飞线）
 - **Board 1 `Backplane_Cascade`（25×38 mm，款式 1 级联背板）**：
   ![Backplane_Cascade PCB](hardware/lceda_pro/backplane_cascade/Backplane_Cascade_PCB.png)
 - **Board 2 `Master_ESP32C3_TypeC`（72×32 mm，款式 1 ESP32-C3 + USB Type-C 主控底板，`|ΔL|=0.016 mm`）**：
@@ -34,14 +46,14 @@
 - **Board 4 `AIO_XIAO_TypeC`（25×38 mm，款式 3 手焊友好型 Seeed XIAO 邮票孔横向贴焊 + 右侧 USB Type-C 出线，仅 19 颗器件）**：
   ![AIO_XIAO_TypeC PCB](hardware/lceda_pro/aio_xiao_typec/AIO_XIAO_TypeC_PCB.png)
 
-### 4. OpenPE / ngspice-47 钨丝余晖瞬态仿真与参考布局
+### 5. OpenPE / ngspice-47 钨丝余晖瞬态仿真与参考布局
 - **款式 1（多位级联版：驱动背板 + 独立 ESP32 主控底板）**：
 ![款式 1 PCB 正反面与主控底板布局](hardware/fig_pcb_layout.png)
 - **款式 2（低成本单模块独立版：25×38 mm 一体内置 ESP32-C3 + USB-C）**：
 ![款式 2 内置 ESP32-C3 一体化单模块背板布局](hardware/fig_pcb_aio_esp32.png)
 ![OpenPE ngspice-47 钨丝灯 150ms/100ms 交叉过渡仿真](hardware/fig_ngspice_pwm_thermal.png)
 
-### 5. 四位并联桌面时钟整机与 ESP32 主控底座
+### 6. 四位并联桌面时钟整机与 ESP32 主控底座
 ![4 位并联桌面时钟与主控底座](mechanical/renders/ganged_4digit_clock.png)
 
 ---
@@ -81,9 +93,11 @@
 │   ├── build_housing.py               # 参数化生成全部 16 个 3D 打印零件（含 3 款 Layer 1 背盖与单片透明 SLA 微透镜板）
 │   ├── verify_assembly.py             # manifold3d 碰撞检测 + 壁厚/悬垂 + 3D 光路净空 + USB-C 护套/单片透明板验证
 │   ├── render_views.py                # 无头 Z-buffer 3D 渲染与 2D 工程剖面生成器
+│   ├── blender_sim.py                 # 无头 Blender Cycles 3D 产品渲染与双折射透镜物理光学投影仿真脚本
+│   ├── compose_blender_renders.py     # Blender 爆炸图标注与三联真实物理光路投影对比图合成脚本
 │   ├── stl/                           # 可直接切片打印的 16 个 watertight STL
 │   ├── step/                          # 工业级 B-Rep STEP 源文件（含 12 解析球面单片微透镜板 STEP）
-│   └── renders/                       # 装配图、爆炸图、剖面图、4 位时钟图
+│   └── renders/                       # Cycles 3D 渲染/光路仿真、装配图、爆炸图、剖面图、4 位时钟图
 └── verification/                      # 跨子系统端到端自动核验（27/27 PASS）& 嘉立创EDA 专业版 4 板独立审计
     ├── run_e2e_verification.py
     ├── final_verification_report.md
@@ -155,6 +169,10 @@ python3 mechanical/build_housing.py
 python3 mechanical/verify_assembly.py
 python3 mechanical/render_views.py
 
-# 4. 运行跨子系统端到端验证矩阵
+# 4. 运行 Blender Cycles 3D 渲染与真实物理折射光路投影仿真（需安装 Blender）
+/Applications/Blender.app/Contents/MacOS/Blender -b -P mechanical/blender_sim.py -- --render all
+python3 mechanical/compose_blender_renders.py
+
+# 5. 运行跨子系统端到端验证矩阵
 python3 verification/run_e2e_verification.py
 ```
