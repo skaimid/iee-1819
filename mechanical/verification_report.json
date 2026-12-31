@@ -314,8 +314,8 @@
       "non_manifold_edges": 0,
       "connected_bodies": 1,
       "single_body_ok": true,
-      "volume_mm3": 669.74,
-      "triangles": 11060,
+      "volume_mm3": 1528.66,
+      "triangles": 14876,
       "bbox_assembled_mm": {
         "x": [
           -12.55,
@@ -327,13 +327,13 @@
         ],
         "z": [
           23.852,
-          24.752
+          25.952
         ]
       },
       "print_extents_mm": [
         25.1,
         38.1,
-        0.9
+        2.1
       ],
       "fits_fdm_bed": true,
       "overhang_area_mm2": 0.0,
@@ -388,7 +388,7 @@
       "non_manifold_edges": 0,
       "connected_bodies": 1,
       "single_body_ok": true,
-      "volume_mm3": 15872.68,
+      "volume_mm3": 15122.97,
       "triangles": 9314,
       "bbox_assembled_mm": {
         "x": [
@@ -410,8 +410,8 @@
         35.38
       ],
       "fits_fdm_bed": true,
-      "overhang_area_mm2": 910.92,
-      "overhang_pct": 7.35,
+      "overhang_area_mm2": 897.67,
+      "overhang_pct": 7.17,
       "wall_ge_080_slices_ok": true,
       "passed": true
     },
@@ -618,7 +618,8 @@
       "xiao_usbc_top_rim_min_wall_mm": 0.9,
       "xiao_usbc_bottom_rim_min_wall_mm": 1.5,
       "monolithic_resin_substrate_mm": 1.75,
-      "monolithic_front_baffle_min_wall_mm": 1.1
+      "monolithic_front_baffle_min_wall_mm": 1.1,
+      "lenslet_cover_inter_hole_min_wall_mm": 0.9465
     },
     "min_wall_mm": 0.9,
     "walls_ge_080_ok": true,
@@ -773,6 +774,8 @@
     ],
     "jlc3dp_min_extent_mm": 2.12,
     "jlc3dp_min_dim_ge_2mm_ok": true,
+    "cover_jlc3dp_min_extent_mm": 2.1,
+    "cover_jlc3dp_min_dim_ge_2mm_ok": true,
     "lenslet_array_watertight": true,
     "lenslet_array_connected_bodies": 1,
     "lenslet_array_triangles": 18572,
@@ -780,6 +783,7 @@
     "front_baffle_watertight": true,
     "front_baffle_connected_bodies": 1,
     "front_baffle_overhang_pct": 0.0,
+    "lenslet_cover_overhang_pct": 0.0,
     "supports_required": 0,
     "collision_count": 0,
     "active_rays_blocked": 0,

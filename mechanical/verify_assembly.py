@@ -432,6 +432,11 @@ def check_clearances_and_walls(
         mm = manifest["printable_parts"]["layer3_approach_a_monolithic_lenslet_array"]["meta"]
         walls["monolithic_resin_substrate_mm"] = float(mm["substrate_thickness_mm"])
         walls["monolithic_front_baffle_min_wall_mm"] = float(mm["front_baffle_min_wall_mm"])
+    if manifest and "layer3_approach_a_lenslet_cover" in manifest.get("printable_parts", {}):
+        l3_seats = manifest["printable_parts"]["layer3_approach_a_lenslet_cover"]["meta"].get("lens_seats", [])
+        for s in l3_seats:
+            if "cover_inter_hole_min_wall_mm" in s:
+                walls["lenslet_cover_inter_hole_min_wall_mm"] = float(s["cover_inter_hole_min_wall_mm"])
 
     min_wall_found = min(walls.values())
 
@@ -969,10 +974,16 @@ def run_verification() -> Dict[str, Any]:
                 "ok": d_ok,
             })
 
-        # Official JLC3DP SLA 8001 minimum printable dimension rule: min(L, W, H) >= 2.00 mm!
+        # Official JLC3DP SLA minimum printable dimension rule (min(L, W, H) >= 2.00 mm)
+        # for BOTH layer3_approach_a_monolithic_lenslet_array AND layer3_approach_a_lenslet_cover!
         ml_ext = ml_mesh_rep["print_extents_mm"]
         jlc3dp_min_extent_mm = round(float(min(ml_ext)), 3)
         jlc3dp_min_dim_ge_2mm_ok = jlc3dp_min_extent_mm >= 2.00
+
+        cov_mesh_rep = mesh_results["layer3_approach_a_lenslet_cover"]
+        cov_ext = cov_mesh_rep["print_extents_mm"]
+        cover_jlc3dp_min_extent_mm = round(float(min(cov_ext)), 3)
+        cover_jlc3dp_min_dim_ge_2mm_ok = cover_jlc3dp_min_extent_mm >= 2.00
 
         monolithic_resin_res = {
             "step_spherical_surface_count": sph_count,
@@ -980,6 +991,8 @@ def run_verification() -> Dict[str, Any]:
             "dome_symmetry_sample": dome_symmetry_details[:4],
             "jlc3dp_min_extent_mm": jlc3dp_min_extent_mm,
             "jlc3dp_min_dim_ge_2mm_ok": jlc3dp_min_dim_ge_2mm_ok,
+            "cover_jlc3dp_min_extent_mm": cover_jlc3dp_min_extent_mm,
+            "cover_jlc3dp_min_dim_ge_2mm_ok": cover_jlc3dp_min_dim_ge_2mm_ok,
             "lenslet_array_watertight": ml_mesh_rep["watertight"],
             "lenslet_array_connected_bodies": ml_mesh_rep["connected_bodies"],
             "lenslet_array_triangles": ml_mesh_rep["triangles"],
@@ -987,6 +1000,7 @@ def run_verification() -> Dict[str, Any]:
             "front_baffle_watertight": mb_mesh_rep["watertight"],
             "front_baffle_connected_bodies": mb_mesh_rep["connected_bodies"],
             "front_baffle_overhang_pct": mb_mesh_rep["overhang_pct"],
+            "lenslet_cover_overhang_pct": cov_mesh_rep["overhang_pct"],
             "supports_required": 0 if supports_zero else 1,
             "collision_count": m_col["collision_count"],
             "active_rays_blocked": m_opt_chk["active_rays_blocked"],
@@ -995,8 +1009,10 @@ def run_verification() -> Dict[str, Any]:
                 sph_count == 12
                 and all_12_domes_symmetric
                 and jlc3dp_min_dim_ge_2mm_ok
+                and cover_jlc3dp_min_dim_ge_2mm_ok
                 and ml_mesh_rep["passed"]
                 and mb_mesh_rep["passed"]
+                and cov_mesh_rep["passed"]
                 and supports_zero
                 and m_col["passed"]
                 and m_opt_chk["passed"]
@@ -1005,10 +1021,10 @@ def run_verification() -> Dict[str, Any]:
         print(
             f"  [{'PASS' if monolithic_resin_res['passed'] else 'FAIL'}] monolithic STEP/symmetry/JLC3DP/printability: "
             f"SPHERICAL_SURFACE={sph_count}/12, domes_360_sym={all_12_domes_symmetric}, "
-            f"min_ext={jlc3dp_min_extent_mm:.2f}mm (>=2.0mm:{jlc3dp_min_dim_ge_2mm_ok}), "
-            f"bodies={ml_mesh_rep['connected_bodies']}/{mb_mesh_rep['connected_bodies']}, "
+            f"lens_min={jlc3dp_min_extent_mm:.2f}mm, cover_min={cover_jlc3dp_min_extent_mm:.2f}mm (>=2.0mm:{jlc3dp_min_dim_ge_2mm_ok and cover_jlc3dp_min_dim_ge_2mm_ok}), "
+            f"bodies={ml_mesh_rep['connected_bodies']}/{mb_mesh_rep['connected_bodies']}/{cov_mesh_rep['connected_bodies']}, "
             f"tris={ml_mesh_rep['triangles']}, lens_OH={ml_mesh_rep['overhang_pct']}%, "
-            f"baffle_OH={mb_mesh_rep['overhang_pct']}%, supports={monolithic_resin_res['supports_required']}"
+            f"baffle_OH={mb_mesh_rep['overhang_pct']}%, cover_OH={cov_mesh_rep['overhang_pct']}%, supports={monolithic_resin_res['supports_required']}"
         )
 
     overall_pass = bool(

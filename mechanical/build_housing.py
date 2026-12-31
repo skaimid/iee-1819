@@ -870,8 +870,9 @@ def build_layer3_optics_cartridge(
             bore_d = lens.diameter + 2.0 * mp.clearance_lens_rad
             # Ensure clear aperture lip is conservative (radial shelf 0.85mm)
             lip_d = lens.diameter - 1.70
-            # Positive lens bulkhead spans from z_edge_r - 2.2 to z_edge_f + 2.2
-            z_bulk0 = max(z_start + 2.2, z_edge_r - 2.2)
+            # Positive lens bulkhead spans from z_edge_r - 1.30 to z_edge_f + 2.20
+            # (leaves +0.20mm clearance above the 2.10mm-thick JLC3DP-compliant lenslet_cover!)
+            z_bulk0 = max(z_start + 2.2, z_edge_r - 1.30)
             z_bulk1 = min(z_end - 2.2, z_edge_f + 2.2)
             # Bulkhead solid inside barrel
             bulk = extrude_rounded_box(inner_x + 0.6, inner_y + 0.6, z_bulk0, z_bulk1, radius=0.3)
@@ -889,8 +890,8 @@ def build_layer3_optics_cartridge(
             bulk = bulk.cut(
                 extrude_cylinder(0.0, 0.0, z_edge_r - EPS_CONTACT, z_bulk1 + 0.2, bore_d)
             )
-            # 45-deg self-supporting underside chamfer below bulkhead (strictly above lenslet_plate!)
-            chamfer_h = min(1.8, max(0.8, (min(inner_x, inner_y) - lip_d) / 2.0))
+            # Self-supporting underside chamfer below bulkhead (strictly above 2.10mm lenslet_cover at 25.952mm!)
+            chamfer_h = min(1.40, max(0.8, (min(inner_x, inner_y) - lip_d) / 2.0))
             z_cham0 = max(z_start + 2.0, z_bulk0 - chamfer_h)
             if z_bulk0 > z_cham0 + 0.4:
                 under = extrude_rounded_box(inner_x + 0.6, inner_y + 0.6, z_cham0, z_bulk0 + 0.05, radius=0.3)
@@ -990,10 +991,12 @@ def build_layer3_optics_cartridge(
 
             parts[f"{prefix}_lenslet_plate"] = plate
 
-            # NEW: 0.90mm-thick 12-hole Front Micro-Lens Retaining Cover Plate (100% glue-free clamping!)
-            # Print orientation: flat front face down -> ZERO overhangs, ZERO supports!
-            cover_z0 = round(z_edge_f + EPS_CONTACT, 3)
-            cover_z1 = round(cover_z0 + 0.90, 3)
+            # 2.10mm-thick 12-hole Front Micro-Lens Retaining Cover Plate (100% glue-free clamping,
+            # JLC3DP SLA >= 2.0mm min-dim & anti-warping compliant!)
+            # Print orientation: rear face down -> 0.0% overhang, ZERO supports!
+            cover_z0 = round(z_edge_f + EPS_CONTACT, 3)   # 23.852 mm
+            cover_z1 = round(cover_z0 + 2.10, 3)          # 25.952 mm (25.10 x 38.10 x 2.10 mm)
+            cover_top_flare_d = 4.20                      # Ø4.20mm top flare -> 0.946mm wall at 5.1465mm pitch!
             cover = extrude_rounded_box(plate_w, plate_h, cover_z0, cover_z1, radius=0.4)
             cover = _cut_corner_boss_notches(
                 cover, bolt_coords, cover_z0, cover_z1, mp.boss_outer_dia + 0.5, plate_w, plate_h
@@ -1001,13 +1004,18 @@ def build_layer3_optics_cartridge(
             cover_cuts = None
             for lx, ly in lens.positions:
                 c_thru = extrude_cylinder(lx, ly, cover_z0 - 0.2, cover_z1 + 0.2, lip_d)
+                dome_top = min(cover_z1 - 0.40, lens.z_front_vertex + 0.08)
                 if lens.z_front_vertex > z_edge_f + 0.03:
-                    # Conical clearance relief on lens-facing (-Z) side so convex dome clears plastic cleanly!
-                    dome_top = min(cover_z1 + 0.15, lens.z_front_vertex + 0.08)
+                    # Conical clearance relief on lens-facing (-Z) side so both glass & resin domes clear cleanly!
                     c_front_rel = extrude_frustum(
                         lx, ly, cover_z0 - 0.05, dome_top, lens.diameter - 0.06, lip_d
                     )
                     c_thru = c_thru.union(c_front_rel)
+                # Smooth outward optical flare toward +Z (Ø3.40 -> Ø4.20mm) -> 0/144 rays blocked & 0% overhang!
+                c_top_flare = extrude_frustum(
+                    lx, ly, dome_top - 0.02, cover_z1 + 0.05, lip_d, cover_top_flare_d
+                )
+                c_thru = c_thru.union(c_top_flare)
                 cover_cuts = c_thru if cover_cuts is None else cover_cuts.union(c_thru)
             cover = cover.cut(cover_cuts)
             parts[f"{prefix}_lenslet_cover"] = cover
@@ -1022,6 +1030,9 @@ def build_layer3_optics_cartridge(
                     "plate_z1": plate_z1,
                     "cover_z0": cover_z0,
                     "cover_z1": cover_z1,
+                    "cover_thickness_mm": round(cover_z1 - cover_z0, 3),
+                    "cover_top_flare_dia_mm": cover_top_flare_d,
+                    "cover_inter_hole_min_wall_mm": round(5.1465 - cover_top_flare_d, 4),
                     "integrated_front_anti_ghosting_baffle": True,
                     "glue_free_front_cover": True,
                 }
